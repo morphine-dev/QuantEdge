@@ -1,7 +1,7 @@
 /* QuantEdge Pro v4.6 — Auto-Updated Slate, HRB Odds, ESPN Headshots & Perf Baseline */
 window.QE_DATA = {
   "version": "4.6",
-  "snapshotTime": "Nov 28, 2026 \u2022 7:47 AM ET",
+  "snapshotTime": "Nov 28, 2026 \u2022 9:21 AM ET",
   "defaultApiKey": "83c9af42fb9a5f0fc23a9347f7a4a925",
   "nflGames": [
     {
@@ -156,7 +156,7 @@ window.QE_DATA = {
           "stat": "Rec Yds",
           "hrb": 19.5,
           "proj": 21.2,
-          "odds": -115,
+          "odds": -110,
           "fromLiveHrb": true
         },
         {
@@ -197,7 +197,7 @@ window.QE_DATA = {
           "stat": "Rush Yds",
           "hrb": 19.5,
           "proj": 20.2,
-          "odds": -110,
+          "odds": -115,
           "fromLiveHrb": true
         },
         {
@@ -304,7 +304,7 @@ window.QE_DATA = {
           "stat": "Rec Yds",
           "hrb": 7.5,
           "proj": 7.8,
-          "odds": -120,
+          "odds": -125,
           "fromLiveHrb": true
         },
         {
@@ -312,7 +312,7 @@ window.QE_DATA = {
           "player": "Nico Collins",
           "team": "HOU",
           "stat": "Rec Yds",
-          "hrb": 59.5,
+          "hrb": 60.5,
           "proj": 91.2,
           "odds": -115,
           "fromLiveHrb": true,
@@ -357,7 +357,7 @@ window.QE_DATA = {
           "stat": "Rec Yds",
           "hrb": 10.5,
           "proj": 10.9,
-          "odds": -120,
+          "odds": -115,
           "fromLiveHrb": true
         },
         {
@@ -396,9 +396,9 @@ window.QE_DATA = {
           "player": "Justice Hill",
           "team": "",
           "stat": "Rec Yds",
-          "hrb": 17.5,
+          "hrb": 18.5,
           "proj": 18.1,
-          "odds": -120,
+          "odds": -110,
           "fromLiveHrb": true
         },
         {
@@ -448,7 +448,7 @@ window.QE_DATA = {
           "stat": "Rush Yds",
           "hrb": 3.5,
           "proj": 3.6,
-          "odds": -120,
+          "odds": -125,
           "fromLiveHrb": true
         },
         {
@@ -715,9 +715,9 @@ window.QE_DATA = {
           "player": "Chimere Dike",
           "team": "",
           "stat": "Rec Yds",
-          "hrb": 29.5,
+          "hrb": 30.5,
           "proj": 30.5,
-          "odds": -115,
+          "odds": -110,
           "fromLiveHrb": true
         },
         {
@@ -847,9 +847,9 @@ window.QE_DATA = {
           "player": "Chris Rodriguez Jr.",
           "team": "",
           "stat": "Rec Yds",
-          "hrb": 8.5,
+          "hrb": 7.5,
           "proj": 8.8,
-          "odds": -115,
+          "odds": -120,
           "fromLiveHrb": true
         },
         {
@@ -957,7 +957,7 @@ window.QE_DATA = {
           "stat": "Rec Yds",
           "hrb": 27.5,
           "proj": 28.5,
-          "odds": -115,
+          "odds": -110,
           "fromLiveHrb": true
         },
         {
@@ -1028,7 +1028,7 @@ window.QE_DATA = {
           "stat": "Rec Yds",
           "hrb": 16.5,
           "proj": 17.1,
-          "odds": -115,
+          "odds": -120,
           "fromLiveHrb": true
         },
         {
@@ -1076,7 +1076,7 @@ window.QE_DATA = {
           "player": "Breece Hall",
           "team": "NYJ",
           "stat": "Rush Yds",
-          "hrb": 59.5,
+          "hrb": 60.5,
           "proj": 79.8,
           "odds": -115,
           "fromLiveHrb": true,
@@ -1087,9 +1087,9 @@ window.QE_DATA = {
           "player": "Braelon Allen",
           "team": "",
           "stat": "Rush Yds",
-          "hrb": 44.5,
+          "hrb": 43.5,
           "proj": 48.1,
-          "odds": -115,
+          "odds": -120,
           "fromLiveHrb": true
         },
         {
@@ -1100,6 +1100,16 @@ window.QE_DATA = {
           "hrb": 3.5,
           "proj": 3.6,
           "odds": -110,
+          "fromLiveHrb": true
+        },
+        {
+          "id": "hrb_jaylenwright_player_rush_yds",
+          "player": "Jaylen Wright",
+          "team": "",
+          "stat": "Rush Yds",
+          "hrb": 12.5,
+          "proj": 12.9,
+          "odds": -115,
           "fromLiveHrb": true
         }
       ],
@@ -1206,9 +1216,9 @@ window.QE_DATA = {
           "player": "Anthony Gould",
           "team": "",
           "stat": "Rec Yds",
-          "hrb": 17.5,
+          "hrb": 18.5,
           "proj": 19.1,
-          "odds": -120,
+          "odds": -115,
           "fromLiveHrb": true
         },
         {
@@ -2033,9 +2043,9 @@ window.QE_DATA = {
       "homeColor": "#BB0000",
       "homeEspnId": 194,
       "hrbSpread": -10.5,
-      "hrbTotal": 37.5,
+      "hrbTotal": 36.5,
       "hrbAwayML": 300,
-      "hrbHomeML": -425,
+      "hrbHomeML": -400,
       "modelSpread": -12.4,
       "modelTotal": 47.8,
       "modelHomeWP": 0.818,
@@ -2184,8 +2194,8 @@ window.QE_DATA = {
       "homeEspnId": 228,
       "hrbSpread": 6.5,
       "hrbTotal": 42.5,
-      "hrbAwayML": -220,
-      "hrbHomeML": 175,
+      "hrbAwayML": -230,
+      "hrbHomeML": 185,
       "modelSpread": -1.4,
       "modelTotal": 49.0,
       "modelHomeWP": 0.542,
@@ -2208,7 +2218,7 @@ window.QE_DATA = {
       "homeColor": "#630031",
       "homeEspnId": 259,
       "hrbSpread": -2.5,
-      "hrbTotal": 51.5,
+      "hrbTotal": 50.5,
       "hrbAwayML": 110,
       "hrbHomeML": -135,
       "modelSpread": -7.9,
@@ -2258,7 +2268,7 @@ window.QE_DATA = {
       "homeColor": "#2774AE",
       "homeEspnId": 26,
       "hrbSpread": 5.5,
-      "hrbTotal": 46.5,
+      "hrbTotal": 45.5,
       "hrbAwayML": -200,
       "hrbHomeML": 165,
       "modelSpread": 8.4,
@@ -2307,10 +2317,10 @@ window.QE_DATA = {
       "homeRec": "9-2",
       "homeColor": "#002E5D",
       "homeEspnId": 252,
-      "hrbSpread": -15.5,
+      "hrbSpread": -16.5,
       "hrbTotal": 55.5,
-      "hrbAwayML": 550,
-      "hrbHomeML": -850,
+      "hrbAwayML": 600,
+      "hrbHomeML": -1000,
       "modelSpread": -10.2,
       "modelTotal": 51.0,
       "modelHomeWP": 0.785,
@@ -2458,7 +2468,7 @@ window.QE_DATA = {
       "homeColor": "#C8102E",
       "homeEspnId": 248,
       "hrbSpread": -3.5,
-      "hrbTotal": 56.5,
+      "hrbTotal": 57.5,
       "hrbAwayML": 145,
       "hrbHomeML": -180,
       "modelSpread": -5.1,
