@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>QuantEdge Pro v4.6 — Real-Time Hard Rock Bet Quant Terminal</title>
+  <title>QuantEdge Pro v4.7 — Real-Time Hard Rock Bet Quant Terminal</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -12,7 +12,7 @@
       <div class="brand">
         <span class="brand-logo">QE</span>
         <div>
-          <div class="brand-title">QuantEdge Pro <span class="ver-badge">v4.6</span></div>
+          <div class="brand-title">QuantEdge Pro <span class="ver-badge">v4.7</span></div>
           <div class="brand-sub">Hard Rock Bet Exclusive • Real-Time Live Engine</div>
         </div>
       </div>
@@ -284,7 +284,18 @@
 
   <div class="toast hidden" id="toast"></div>
 
-  <script src="data.js"></script>
-  <script src="engine.js"></script>
+  <script>
+    (function () {
+      var v = Date.now();
+      var d = document.createElement("script");
+      d.src = "data.js?v=" + v;
+      d.onload = function () {
+        var e = document.createElement("script");
+        e.src = "engine.js?v=" + v;
+        document.body.appendChild(e);
+      };
+      document.body.appendChild(d);
+    })();
+  </script>
 </body>
 </html>

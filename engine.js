@@ -955,26 +955,48 @@
   }
 
   // ---------- REAL-TIME ESPN SCOREBOARD + AUTO-DISCOVERY ----------
+  function fmtEspnDate(d) {
+    return d.getFullYear().toString() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
+  }
+  function getFastCfbUrls() {
+    const now = new Date();
+    const yest = new Date(now.getTime() - 86400000);
+    return [
+      "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&limit=100",
+      `https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&limit=100&dates=${fmtEspnDate(yest)}`
+    ];
+  }
   function getRollingCfbUrl() {
     const now = new Date();
-    const fmt = d => d.getFullYear().toString() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
     const start = new Date(now.getTime() - 4 * 86400000);
     const end = new Date(now.getTime() + 3 * 86400000);
-    return `https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&limit=200&dates=${fmt(start)}-${fmt(end)}`;
+    return `https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&limit=200&dates=${fmtEspnDate(start)}-${fmtEspnDate(end)}`;
+  }
+  async function fetchJsonWithTimeout(url, ms) {
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), ms);
+    try {
+      const res = await fetch(url, { signal: ctrl.signal, cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    } finally {
+      clearTimeout(t);
+    }
   }
 
   async function syncLiveScores(silent) {
     const btn = document.getElementById("btnSyncLive");
     if (!silent && btn) btn.textContent = "⏳ Syncing...";
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 6500);
     let updated = 0, added = 0;
     const liveToBoxSync = [];
 
     try {
-      const [nflRes, cfbRes] = await Promise.allSettled([
-        fetch("https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard", { signal: ctrl.signal }).then(r => r.json()),
-        fetch(getRollingCfbUrl(), { signal: ctrl.signal }).then(r => r.json())
+      const [cfbTodayUrl, cfbYestUrl] = getFastCfbUrls();
+      const [nflRes, cfbTodayRes, cfbYestRes, cfbRollRes] = await Promise.allSettled([
+        fetchJsonWithTimeout("https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard", 15000),
+        fetchJsonWithTimeout(cfbTodayUrl, 15000),
+        fetchJsonWithTimeout(cfbYestUrl, 15000),
+        fetchJsonWithTimeout(getRollingCfbUrl(), 15000)
       ]);
 
       const processFeed = (res, targetArr, league) => {
@@ -994,7 +1016,10 @@
           const hRec = homeC.records && homeC.records[0] ? homeC.records[0].summary : "";
           const aRec = awayC.records && awayC.records[0] ? awayC.records[0].summary : "";
 
+          const hId = homeC.team.id ? String(homeC.team.id) : "";
+          const aId = awayC.team.id ? String(awayC.team.id) : "";
           let existing = targetArr.find(g =>
+            (hId && aId && String(g.homeEspnId || "") === hId && String(g.awayEspnId || "") === aId) ||
             (g.home === hAbbr && g.away === aAbbr) ||
             (g.homeName.toLowerCase().includes((homeC.team.shortDisplayName || "").toLowerCase()) &&
              g.awayName.toLowerCase().includes((awayC.team.shortDisplayName || "").toLowerCase()))
@@ -1030,7 +1055,9 @@
       };
 
       processFeed(nflRes, state.nflGames, "NFL");
-      processFeed(cfbRes, state.cfbGames, "CFB");
+      processFeed(cfbRollRes, state.cfbGames, "CFB");
+      processFeed(cfbYestRes, state.cfbGames, "CFB");
+      processFeed(cfbTodayRes, state.cfbGames, "CFB");
 
       // Fetch real-time boxscore yards & live player stats for active live games (up to 6 at once)
       if (liveToBoxSync.length) {
@@ -1045,7 +1072,6 @@
       document.getElementById("syncStatus").textContent = `Snapshot • ${DATA.snapshotTime}`;
       if (!silent) showToast("Live ESPN sync timed out — using verified snapshot");
     } finally {
-      clearTimeout(timer);
       if (!silent && btn) btn.textContent = "🔄 Sync Now";
     }
   }
