@@ -1,7 +1,7 @@
 /* QuantEdge Pro v4.5 — Auto-Updated Slate, HRB Odds, ESPN Headshots & Perf Baseline */
 window.QE_DATA = {
   "version": "4.5",
-  "snapshotTime": "Nov 27, 2026 \u2022 11:15 PM ET",
+  "snapshotTime": "Nov 27, 2026 \u2022 11:22 PM ET",
   "defaultApiKey": "83c9af42fb9a5f0fc23a9347f7a4a925",
   "nflGames": [
     {
@@ -1993,7 +1993,7 @@ window.QE_DATA = {
     {
       "id": "cfb_wvu_utah",
       "league": "CFB",
-      "time": "13:42 - 3rd",
+      "time": "10:22 - 3rd",
       "status": "live",
       "away": "WVU",
       "awayName": "West Virginia Mountaineers",
@@ -2010,7 +2010,7 @@ window.QE_DATA = {
       "awayYds": 94,
       "homeYds": 215,
       "hrbSpread": -51.5,
-      "hrbTotal": 80.5,
+      "hrbTotal": 79.5,
       "hrbAwayML": 285,
       "hrbHomeML": -360,
       "modelSpread": -11.4,
