@@ -1,0 +1,36 @@
+name: Update QuantEdge Pro Data
+
+on:
+  schedule:
+    # Daily morning refresh at 7:00 AM ET (12:00 UTC)
+    - cron: '0 12 * * *'
+    # Gameday pre-kickoff & evening refreshes on Thu, Sat, Sun (16:30 UTC & 23:30 UTC)
+    - cron: '30 16,23 * * 4,6,0'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-slate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run QuantEdge Pro Data Updater
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: python update_data.py
+
+      - name: Commit & Push updated data.js
+        run: |
+          git config user.name "QuantEdge Bot"
+          git config user.email "bot@quantedge.local"
+          git add data.js
+          git diff --staged --quiet || (git commit -m "chore: auto-update QuantEdge data.js" && git push)
