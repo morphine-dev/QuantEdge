@@ -5,7 +5,8 @@
   const STORE_KEYS = {
     API_KEY: "qe_odds_api_key",
     PROP_EDITS: "qe_hrb_prop_edits_v5",
-    PERF: "qe_perf_v52",
+    PERF: "qe_perf_v53",
+    HEADSHOTS: "qe_espn_headshots_v1",
     CLV: "qe_clv_v42",
     SLIP: "qe_slip_v42",
     BANKROLL: "qe_bankroll_v42"
@@ -32,7 +33,10 @@
     autoLive: true,
     pollTimer: null,
     perfLeague: "ALL",
+    perfBlend: "0.65",
     perfGame: "ALL",
+    headshots: safeStore.get("qe_espn_headshots_v1", {}),
+    rostersFetched: {},
     clvLeague: "ALL",
     bankroll: safeStore.get(STORE_KEYS.BANKROLL, 1000),
     kellyFrac: 0.25,
@@ -98,6 +102,53 @@
   function normName(str) {
     return String(str || "").toLowerCase().replace(/[^a-z0-9]/g, "");
   }
+  const ESPN_TEAM_SLUG = { WAS: "wsh" };
+  function getHeadshotUrl(p) {
+    const k = normName(p.player);
+    if (state.headshots[k]) return state.headshots[k];
+    if (p.espnId) return `https://a.espncdn.com/i/headshots/nfl/players/full/${p.espnId}.png`;
+    return "";
+  }
+  function renderPlayerPhoto(p, g) {
+    const url = getHeadshotUrl(p);
+    const bg = p.team === g.home ? g.homeColor : (p.team === g.away ? g.awayColor : "#334155");
+    const initials = (p.player || "?").split(" ").map(w => w[0]).slice(0, 2).join("").toUpperCase();
+    if (!url) return `<span class="prop-monogram" style="background:${bg}">${initials}</span>`;
+    return `<img class="player-headshot" src="${url}" alt="${p.player}" style="border-color:${bg}" data-fallback-abbr="${initials}" data-fallback-color="${bg}" data-fallback-cls="prop-monogram" />`;
+  }
+  async function ensureGameHeadshots(g) {
+    if (!g || g.league !== "NFL") return;
+    const teams = [g.away, g.home].filter(Boolean);
+    const needed = teams.filter(t => !state.rostersFetched[t]);
+    if (!needed.length) return;
+    let changed = false;
+    await Promise.allSettled(needed.map(async t => {
+      state.rostersFetched[t] = true;
+      const slug = (ESPN_TEAM_SLUG[t] || t).toLowerCase();
+      try {
+        const res = await fetch(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/${slug}/roster`);
+        if (!res.ok) return;
+        const data = await res.json();
+        (data.athletes || []).forEach(group => {
+          (group.items || []).forEach(ath => {
+            const nm = ath.fullName || ath.displayName;
+            const href = ath.headshot && ath.headshot.href;
+            if (nm && href) {
+              state.headshots[normName(nm)] = href;
+              changed = true;
+            }
+          });
+        });
+      } catch (_) {}
+    }));
+    if (changed) {
+      safeStore.set(STORE_KEYS.HEADSHOTS, state.headshots);
+      if (state.activeModalGameId === g.id && !document.getElementById("matchupModal").classList.contains("hidden")) {
+        renderModal();
+      }
+    }
+  }
+
 
   // ---------- Game Analytics ----------
   function getSigma(league) { return league === "CFB" ? 14.5 : 13.45; }
@@ -348,6 +399,7 @@
     state.activeModalTab = (g.league === "NFL" && g.props && g.props.length) ? "props" : "model";
     renderModal();
     document.getElementById("matchupModal").classList.remove("hidden");
+    ensureGameHeadshots(g);
   }
 
   function renderModal() {
@@ -403,7 +455,7 @@
               <div class="prop-card ${p.fromLiveHrb ? "live-hrb" : ""}">
                 <div class="prop-top">
                   <div class="prop-player">
-                    <span class="monogram" style="background:${p.team === g.home ? g.homeColor : g.awayColor}">${p.team || "NFL"}</span>
+                    ${renderPlayerPhoto(p, g)}
                     <div>
                       <div style="font-weight:800;font-size:13px;">${p.player}${p.fromLiveHrb ? `<span class="hrb-live-tag">HRB LIVE</span>` : ""}</div>
                       <div class="muted" style="font-size:11px;">${p.team || "Active"} • ${p.stat}</div>
@@ -559,7 +611,17 @@
       b.classList.toggle("active", b.dataset.league === state.perfLeague);
     });
 
-    const leagueFiltered = state.perf.filter(p => state.perfLeague === "ALL" || p.league === state.perfLeague);
+    const blendSel = document.getElementById("perfBlendFilter");
+    if (blendSel) blendSel.value = state.perfBlend;
+
+    const matchesBlend = (p) => {
+      if (state.perfBlend === "ALL") return true;
+      const bs = p.blends || (p.blend ? [String(p.blend)] : ["0.65"]);
+      return bs.includes(state.perfBlend);
+    };
+
+    const blendFiltered = state.perf.filter(matchesBlend);
+    const leagueFiltered = blendFiltered.filter(p => state.perfLeague === "ALL" || p.league === state.perfLeague);
     const gameSel = document.getElementById("perfGameFilter");
     const games = [...new Set(leagueFiltered.map(p => p.game))];
     if (state.perfGame !== "ALL" && !games.includes(state.perfGame)) state.perfGame = "ALL";
@@ -595,17 +657,17 @@
     const hitRate = graded ? (wins / graded) * 100 : 0;
     const roi = risked ? (netUnits / risked) * 100 : 0;
 
-    const nflGraded = state.perf.filter(p => p.league === "NFL" && (p.result === "W" || p.result === "L"));
+    const nflGraded = blendFiltered.filter(p => p.league === "NFL" && (p.result === "W" || p.result === "L"));
     const nflW = nflGraded.filter(p => p.result === "W").length;
     const nflU = nflGraded.reduce((s, p) => s + unitProfit(p.odds, p.stake, p.result), 0);
 
-    const cfbGraded = state.perf.filter(p => p.league === "CFB" && (p.result === "W" || p.result === "L"));
+    const cfbGraded = blendFiltered.filter(p => p.league === "CFB" && (p.result === "W" || p.result === "L"));
     const cfbW = cfbGraded.filter(p => p.result === "W").length;
     const cfbU = cfbGraded.reduce((s, p) => s + unitProfit(p.odds, p.stake, p.result), 0);
 
     document.getElementById("perfKpis").innerHTML = `
       <div class="kpi-card">
-        <div class="kpi-lbl">Record (${state.perfLeague})</div>
+        <div class="kpi-lbl">Record (${state.perfLeague} • ${state.perfBlend === "ALL" ? "All α" : "α=" + state.perfBlend})</div>
         <div class="kpi-val">${wins}-${losses}${pushes ? `-${pushes}` : ""}</div>
         <div class="kpi-sub">${pend} Pending</div>
       </div>
@@ -648,12 +710,13 @@
 
     document.getElementById("perfLogCount").textContent = `Showing ${list.length} picks`;
     document.getElementById("perfLogTable").innerHTML = `
-      <thead><tr><th>League</th><th>Game</th><th>Market</th><th>Pick</th><th>Odds</th><th>Units</th><th>Grade</th><th></th></tr></thead>
+      <thead><tr><th>League</th><th>α Blend</th><th>Game</th><th>Market</th><th>Pick</th><th>Odds</th><th>Units</th><th>Grade</th><th></th></tr></thead>
       <tbody>
         ${[...list].reverse().map(p => {
           const pr = unitProfit(p.odds, p.stake, p.result);
           return `<tr>
             <td><span class="line-chip">${p.league}</span></td>
+            <td class="muted">${(p.blends || [p.blend || "0.65"]).join(", ")}</td>
             <td>${p.game}</td>
             <td>${p.market}</td>
             <td><strong>${p.pick}</strong></td>
@@ -1173,7 +1236,7 @@
       const fd = new FormData(f);
       if (!fd.get("game") || !fd.get("pick")) { showToast("Enter Game and Pick first"); return; }
       state.perf.push({
-        id: "u_" + Date.now(), league: fd.get("league"), game: fd.get("game").trim(),
+        id: "u_" + Date.now(), league: fd.get("league"), blends: [fd.get("blend") || String(state.alpha)], game: fd.get("game").trim(),
         market: fd.get("market"), pick: fd.get("pick").trim(),
         odds: Number(fd.get("odds") || -110), stake: Number(fd.get("stake") || 1), result: fd.get("result")
       });
@@ -1213,7 +1276,7 @@
     } else if (act === "log-slip-perf") {
       state.slip.forEach((s, i) => {
         state.perf.push({
-          id: "sl_" + Date.now() + "_" + i, league: s.league, game: s.game,
+          id: "sl_" + Date.now() + "_" + i, league: s.league, blends: [String(state.alpha)], game: s.game,
           market: s.market, pick: s.pick, odds: s.odds, stake: 1.0, result: "PEND"
         });
       });
@@ -1260,6 +1323,10 @@
         document.getElementById("mcAltTotal").value = g.hrbTotal;
       }
       runMonteCarlo();
+    } else if (act === "perf-blend-filter") {
+      state.perfBlend = el.value;
+      state.perfGame = "ALL";
+      renderPerf();
     } else if (act === "perf-game-filter") {
       state.perfGame = el.value;
       renderPerf();
@@ -1302,7 +1369,7 @@
     const img = e.target;
     if (img.tagName === "IMG" && img.dataset.fallbackAbbr) {
       const span = document.createElement("span");
-      span.className = "monogram";
+      span.className = img.dataset.fallbackCls || "monogram";
       span.style.background = img.dataset.fallbackColor || "#334155";
       span.textContent = img.dataset.fallbackAbbr;
       img.replaceWith(span);

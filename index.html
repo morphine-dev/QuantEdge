@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>QuantEdge Pro v4.3 — Real-Time Hard Rock Bet Quant Terminal</title>
+  <title>QuantEdge Pro v4.4 — Real-Time Hard Rock Bet Quant Terminal</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -12,7 +12,7 @@
       <div class="brand">
         <span class="brand-logo">QE</span>
         <div>
-          <div class="brand-title">QuantEdge Pro <span class="ver-badge">v4.3</span></div>
+          <div class="brand-title">QuantEdge Pro <span class="ver-badge">v4.4</span></div>
           <div class="brand-sub">Hard Rock Bet Exclusive • Real-Time Live Engine</div>
         </div>
       </div>
@@ -106,7 +106,7 @@
         <div class="perf-header">
           <div>
             <h2>📈 Model Performance Tracker</h2>
-            <p class="muted small">Graded Hard Rock Bet outcomes • Separate NFL &amp; CFB analytics</p>
+            <p class="muted small">Graded Hard Rock Bet outcomes • Filter by League, α Blend &amp; Game</p>
           </div>
           <div class="perf-controls">
             <div class="filter-pills" id="perfLeagueFilter">
@@ -114,6 +114,12 @@
               <button class="filter-pill" data-act="perf-league" data-league="NFL">🏈 NFL</button>
               <button class="filter-pill" data-act="perf-league" data-league="CFB">🎓 CFB</button>
             </div>
+            <select id="perfBlendFilter" data-act="perf-blend-filter" title="Filter performance by α Blend">
+              <option value="0.65" selected>α Blend: Balanced (0.65)</option>
+              <option value="1.0">α Blend: Pure Model (1.0)</option>
+              <option value="0.35">α Blend: Market-Anchored (0.35)</option>
+              <option value="ALL">α Blend: All Blends</option>
+            </select>
             <select id="perfGameFilter" data-act="perf-game-filter">
               <option value="ALL">All Games</option>
             </select>
@@ -142,6 +148,11 @@
             <select name="league">
               <option value="NFL">NFL</option>
               <option value="CFB">CFB</option>
+            </select>
+            <select name="blend" title="α Blend used for this pick">
+              <option value="0.65" selected>α=0.65 (Balanced)</option>
+              <option value="1.0">α=1.0 (Pure Model)</option>
+              <option value="0.35">α=0.35 (Market)</option>
             </select>
             <input type="text" name="game" placeholder="Game (e.g. TEX @ TA&M)" required />
             <select name="market">

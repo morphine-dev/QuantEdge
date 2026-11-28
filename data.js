@@ -1,7 +1,7 @@
-/* QuantEdge Pro v4.3 — Verified 2026 Rosters, Live Scores & Perf Baseline */
+/* QuantEdge Pro v4.4 — Verified 2026 Rosters, ESPN Headshots & Blend-Tagged Perf Baseline */
 window.QE_DATA = {
-  "version": "4.3",
-  "snapshotTime": "Nov 27, 2026 \u2022 10:16 PM ET",
+  "version": "4.4",
+  "snapshotTime": "Nov 27, 2026 \u2022 10:39 PM ET",
   "defaultApiKey": "83c9af42fb9a5f0fc23a9347f7a4a925",
   "nflGames": [
     {
@@ -32,7 +32,8 @@ window.QE_DATA = {
           "team": "CIN",
           "stat": "Pass Yds",
           "hrb": 274.5,
-          "proj": 292.0
+          "proj": 292.0,
+          "espnId": 3915511
         },
         {
           "id": "p_chase",
@@ -40,7 +41,8 @@ window.QE_DATA = {
           "team": "CIN",
           "stat": "Rec Yds",
           "hrb": 89.5,
-          "proj": 101.4
+          "proj": 101.4,
+          "espnId": 4362628
         },
         {
           "id": "p_cbrown",
@@ -48,7 +50,8 @@ window.QE_DATA = {
           "team": "CIN",
           "stat": "Rush Yds",
           "hrb": 67.5,
-          "proj": 74.8
+          "proj": 74.8,
+          "espnId": 4362238
         },
         {
           "id": "p_shough",
@@ -64,7 +67,8 @@ window.QE_DATA = {
           "team": "NO",
           "stat": "Rush Yds",
           "hrb": 58.5,
-          "proj": 51.2
+          "proj": 51.2,
+          "espnId": 3054850
         },
         {
           "id": "p_olave",
@@ -72,7 +76,8 @@ window.QE_DATA = {
           "team": "NO",
           "stat": "Rec Yds",
           "hrb": 64.5,
-          "proj": 69.5
+          "proj": 69.5,
+          "espnId": 4361370
         }
       ]
     },
@@ -104,7 +109,8 @@ window.QE_DATA = {
           "team": "HOU",
           "stat": "Pass Yds",
           "hrb": 244.5,
-          "proj": 259.4
+          "proj": 259.4,
+          "espnId": 4432577
         },
         {
           "id": "p_ncollins",
@@ -112,7 +118,8 @@ window.QE_DATA = {
           "team": "HOU",
           "stat": "Rec Yds",
           "hrb": 81.5,
-          "proj": 91.2
+          "proj": 91.2,
+          "espnId": 4258173
         },
         {
           "id": "p_jmarks",
@@ -128,7 +135,8 @@ window.QE_DATA = {
           "team": "HOU",
           "stat": "Rec Yds",
           "hrb": 38.5,
-          "proj": 43.0
+          "proj": 43.0,
+          "espnId": 3117256
         },
         {
           "id": "p_zflowers",
@@ -136,7 +144,8 @@ window.QE_DATA = {
           "team": "BAL",
           "stat": "Rec Yds",
           "hrb": 64.5,
-          "proj": 68.1
+          "proj": 68.1,
+          "espnId": 4429615
         },
         {
           "id": "p_mandrews",
@@ -144,7 +153,8 @@ window.QE_DATA = {
           "team": "BAL",
           "stat": "Rec Yds",
           "hrb": 41.5,
-          "proj": 37.2
+          "proj": 37.2,
+          "espnId": 3116365
         }
       ]
     },
@@ -176,7 +186,8 @@ window.QE_DATA = {
           "team": "MIN",
           "stat": "Pass Yds",
           "hrb": 256.5,
-          "proj": 278.4
+          "proj": 278.4,
+          "espnId": 14880
         },
         {
           "id": "p_jjettas",
@@ -184,7 +195,8 @@ window.QE_DATA = {
           "team": "MIN",
           "stat": "Rec Yds",
           "hrb": 91.5,
-          "proj": 103.6
+          "proj": 103.6,
+          "espnId": 4262921
         },
         {
           "id": "p_penix",
@@ -192,7 +204,8 @@ window.QE_DATA = {
           "team": "ATL",
           "stat": "Pass Yds",
           "hrb": 224.5,
-          "proj": 217.0
+          "proj": 217.0,
+          "espnId": 4360423
         },
         {
           "id": "p_bijan",
@@ -200,7 +213,8 @@ window.QE_DATA = {
           "team": "ATL",
           "stat": "Rush Yds",
           "hrb": 76.5,
-          "proj": 72.4
+          "proj": 72.4,
+          "espnId": 4430807
         },
         {
           "id": "p_london",
@@ -208,7 +222,8 @@ window.QE_DATA = {
           "team": "ATL",
           "stat": "Rec Yds",
           "hrb": 71.5,
-          "proj": 77.8
+          "proj": 77.8,
+          "espnId": 4426502
         },
         {
           "id": "p_pitts",
@@ -216,7 +231,8 @@ window.QE_DATA = {
           "team": "ATL",
           "stat": "Rec Yds",
           "hrb": 42.5,
-          "proj": 38.0
+          "proj": 38.0,
+          "espnId": 4360248
         }
       ]
     },
@@ -248,7 +264,8 @@ window.QE_DATA = {
           "team": "JAX",
           "stat": "Pass Yds",
           "hrb": 248.5,
-          "proj": 264.5
+          "proj": 264.5,
+          "espnId": 4360310
         },
         {
           "id": "p_btj",
@@ -256,7 +273,8 @@ window.QE_DATA = {
           "team": "JAX",
           "stat": "Rec Yds",
           "hrb": 73.5,
-          "proj": 83.0
+          "proj": 83.0,
+          "espnId": 4432773
         },
         {
           "id": "p_bstrange",
@@ -264,7 +282,8 @@ window.QE_DATA = {
           "team": "JAX",
           "stat": "Rec Yds",
           "hrb": 44.5,
-          "proj": 51.2
+          "proj": 51.2,
+          "espnId": 4430539
         },
         {
           "id": "p_cward",
@@ -280,7 +299,8 @@ window.QE_DATA = {
           "team": "TEN",
           "stat": "Rush Yds",
           "hrb": 54.5,
-          "proj": 50.0
+          "proj": 50.0,
+          "espnId": 3916148
         }
       ]
     },
@@ -312,7 +332,8 @@ window.QE_DATA = {
           "team": "NYJ",
           "stat": "Pass Yds",
           "hrb": 228.5,
-          "proj": 244.0
+          "proj": 244.0,
+          "espnId": 15864
         },
         {
           "id": "p_breece",
@@ -320,7 +341,8 @@ window.QE_DATA = {
           "team": "NYJ",
           "stat": "Rush Yds",
           "hrb": 71.5,
-          "proj": 79.8
+          "proj": 79.8,
+          "espnId": 4427366
         },
         {
           "id": "p_gwilson",
@@ -328,7 +350,8 @@ window.QE_DATA = {
           "team": "NYJ",
           "stat": "Rec Yds",
           "hrb": 69.5,
-          "proj": 76.2
+          "proj": 76.2,
+          "espnId": 4569618
         },
         {
           "id": "p_cdouglas",
@@ -344,7 +367,8 @@ window.QE_DATA = {
           "team": "MIA",
           "stat": "Rush Yds",
           "hrb": 63.5,
-          "proj": 59.1
+          "proj": 59.1,
+          "espnId": 4429160
         }
       ]
     },
@@ -376,7 +400,8 @@ window.QE_DATA = {
           "team": "NYG",
           "stat": "Pass Yds",
           "hrb": 236.5,
-          "proj": 254.2
+          "proj": 254.2,
+          "espnId": 4433970
         },
         {
           "id": "p_nabers",
@@ -384,7 +409,8 @@ window.QE_DATA = {
           "team": "NYG",
           "stat": "Rec Yds",
           "hrb": 78.5,
-          "proj": 86.4
+          "proj": 86.4,
+          "espnId": 4595348
         },
         {
           "id": "p_tracy",
@@ -392,7 +418,8 @@ window.QE_DATA = {
           "team": "NYG",
           "stat": "Rush Yds",
           "hrb": 62.5,
-          "proj": 68.0
+          "proj": 68.0,
+          "espnId": 4360516
         },
         {
           "id": "p_arich",
@@ -400,7 +427,8 @@ window.QE_DATA = {
           "team": "IND",
           "stat": "Pass Yds",
           "hrb": 194.5,
-          "proj": 182.0
+          "proj": 182.0,
+          "espnId": 4429084
         },
         {
           "id": "p_jtaylor",
@@ -408,7 +436,8 @@ window.QE_DATA = {
           "team": "IND",
           "stat": "Rush Yds",
           "hrb": 81.5,
-          "proj": 88.2
+          "proj": 88.2,
+          "espnId": 4242335
         }
       ]
     },
@@ -440,7 +469,8 @@ window.QE_DATA = {
           "team": "NE",
           "stat": "Pass Yds",
           "hrb": 176.5,
-          "proj": 168.0
+          "proj": 168.0,
+          "espnId": 4240710
         },
         {
           "id": "p_rstevenson",
@@ -448,7 +478,8 @@ window.QE_DATA = {
           "team": "NE",
           "stat": "Rush Yds",
           "hrb": 51.5,
-          "proj": 46.2
+          "proj": 46.2,
+          "espnId": 4569173
         },
         {
           "id": "p_dju",
@@ -472,7 +503,8 @@ window.QE_DATA = {
           "team": "LAC",
           "stat": "Rec Yds",
           "hrb": 64.5,
-          "proj": 71.8
+          "proj": 71.8,
+          "espnId": 4612826
         }
       ]
     },
@@ -504,7 +536,8 @@ window.QE_DATA = {
           "team": "WAS",
           "stat": "Pass Yds",
           "hrb": 238.5,
-          "proj": 256.8
+          "proj": 256.8,
+          "espnId": 4426348
         },
         {
           "id": "p_chig",
@@ -512,7 +545,8 @@ window.QE_DATA = {
           "team": "WAS",
           "stat": "Rec Yds",
           "hrb": 46.5,
-          "proj": 54.4
+          "proj": 54.4,
+          "espnId": 4360635
         },
         {
           "id": "p_jjohnson",
@@ -520,7 +554,8 @@ window.QE_DATA = {
           "team": "ARI",
           "stat": "Pass Yds",
           "hrb": 172.5,
-          "proj": 161.0
+          "proj": 161.0,
+          "espnId": 11394
         },
         {
           "id": "p_mcbride",
@@ -528,7 +563,8 @@ window.QE_DATA = {
           "team": "ARI",
           "stat": "Rec Yds",
           "hrb": 62.5,
-          "proj": 71.0
+          "proj": 71.0,
+          "espnId": 4361307
         },
         {
           "id": "p_tallgeier",
@@ -536,7 +572,8 @@ window.QE_DATA = {
           "team": "ARI",
           "stat": "Rush Yds",
           "hrb": 44.5,
-          "proj": 41.2
+          "proj": 41.2,
+          "espnId": 4373626
         }
       ]
     },
@@ -568,7 +605,8 @@ window.QE_DATA = {
           "team": "SF",
           "stat": "Pass Yds",
           "hrb": 218.5,
-          "proj": 212.0
+          "proj": 212.0,
+          "espnId": 4241464
         },
         {
           "id": "p_cmc",
@@ -576,7 +614,8 @@ window.QE_DATA = {
           "team": "SF",
           "stat": "Rush Yds",
           "hrb": 84.5,
-          "proj": 95.4
+          "proj": 95.4,
+          "espnId": 3117251
         },
         {
           "id": "p_kittle",
@@ -584,7 +623,8 @@ window.QE_DATA = {
           "team": "SF",
           "stat": "Rec Yds",
           "hrb": 58.5,
-          "proj": 65.4
+          "proj": 65.4,
+          "espnId": 3040151
         },
         {
           "id": "p_sdarnold",
@@ -592,7 +632,8 @@ window.QE_DATA = {
           "team": "SEA",
           "stat": "Pass Yds",
           "hrb": 234.5,
-          "proj": 228.0
+          "proj": 228.0,
+          "espnId": 3912547
         },
         {
           "id": "p_jsn",
@@ -600,7 +641,8 @@ window.QE_DATA = {
           "team": "SEA",
           "stat": "Rec Yds",
           "hrb": 78.5,
-          "proj": 86.2
+          "proj": 86.2,
+          "espnId": 4430878
         },
         {
           "id": "p_zcharb",
@@ -608,7 +650,8 @@ window.QE_DATA = {
           "team": "SEA",
           "stat": "Rush Yds",
           "hrb": 58.5,
-          "proj": 52.8
+          "proj": 52.8,
+          "espnId": 4426385
         }
       ]
     },
@@ -640,7 +683,8 @@ window.QE_DATA = {
           "team": "CLE",
           "stat": "Pass Yds",
           "hrb": 258.5,
-          "proj": 276.4
+          "proj": 276.4,
+          "espnId": 3122840
         },
         {
           "id": "p_qjudkins",
@@ -664,7 +708,8 @@ window.QE_DATA = {
           "team": "CLE",
           "stat": "Rec Yds",
           "hrb": 58.5,
-          "proj": 63.2
+          "proj": 63.2,
+          "espnId": 4241463
         },
         {
           "id": "p_fmendoza",
@@ -680,7 +725,8 @@ window.QE_DATA = {
           "team": "LV",
           "stat": "Rec Yds",
           "hrb": 66.5,
-          "proj": 72.6
+          "proj": 72.6,
+          "espnId": 4432665
         }
       ]
     },
@@ -712,7 +758,8 @@ window.QE_DATA = {
           "team": "TB",
           "stat": "Pass Yds",
           "hrb": 248.5,
-          "proj": 264.5
+          "proj": 264.5,
+          "espnId": 3052587
         },
         {
           "id": "p_birving",
@@ -720,7 +767,8 @@ window.QE_DATA = {
           "team": "TB",
           "stat": "Rush Yds",
           "hrb": 72.5,
-          "proj": 82.4
+          "proj": 82.4,
+          "espnId": 4596448
         },
         {
           "id": "p_egbuka",
@@ -736,7 +784,8 @@ window.QE_DATA = {
           "team": "TB",
           "stat": "Rec Yds",
           "hrb": 46.5,
-          "proj": 51.8
+          "proj": 51.8,
+          "espnId": 4243331
         },
         {
           "id": "p_byoung",
@@ -744,7 +793,8 @@ window.QE_DATA = {
           "team": "CAR",
           "stat": "Pass Yds",
           "hrb": 212.5,
-          "proj": 199.2
+          "proj": 199.2,
+          "espnId": 4685720
         },
         {
           "id": "p_chubbard",
@@ -752,7 +802,8 @@ window.QE_DATA = {
           "team": "CAR",
           "stat": "Rush Yds",
           "hrb": 64.5,
-          "proj": 69.0
+          "proj": 69.0,
+          "espnId": 4241416
         },
         {
           "id": "p_tmcmillan",
@@ -797,7 +848,8 @@ window.QE_DATA = {
           "stat": "Pass Yds",
           "hrb": 214.5,
           "proj": 201.0,
-          "actual": 169
+          "actual": 169,
+          "espnId": 4426338
         },
         {
           "id": "p_rudolph",
@@ -806,7 +858,8 @@ window.QE_DATA = {
           "stat": "Pass Yds",
           "hrb": 184.5,
           "proj": 172.0,
-          "actual": 142
+          "actual": 142,
+          "espnId": 3116407
         },
         {
           "id": "p_jwarren",
@@ -815,7 +868,8 @@ window.QE_DATA = {
           "stat": "Rush Yds",
           "hrb": 54.5,
           "proj": 59.0,
-          "actual": 46
+          "actual": 46,
+          "espnId": 4569987
         },
         {
           "id": "p_jwaddle",
@@ -824,7 +878,8 @@ window.QE_DATA = {
           "stat": "Rec Yds",
           "hrb": 58.5,
           "proj": 64.2,
-          "actual": 53
+          "actual": 53,
+          "espnId": 4372016
         },
         {
           "id": "p_dkm",
@@ -833,7 +888,8 @@ window.QE_DATA = {
           "stat": "Rec Yds",
           "hrb": 54.5,
           "proj": 49.0,
-          "actual": 36
+          "actual": 36,
+          "espnId": 4047650
         },
         {
           "id": "p_muth",
@@ -842,7 +898,8 @@ window.QE_DATA = {
           "stat": "Rec Yds",
           "hrb": 29.5,
           "proj": 24.5,
-          "actual": 1
+          "actual": 1,
+          "espnId": 4361411
         },
         {
           "id": "p_pbryant",
@@ -860,7 +917,8 @@ window.QE_DATA = {
           "stat": "Rec Yds",
           "hrb": 49.5,
           "proj": 43.2,
-          "actual": 4
+          "actual": 4,
+          "espnId": 3128429
         }
       ]
     },
@@ -1696,7 +1754,12 @@ window.QE_DATA = {
       "pick": "LAR -3.5",
       "odds": -110,
       "stake": 1.0,
-      "result": "W"
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
     },
     {
       "id": "pf2",
@@ -1706,7 +1769,12 @@ window.QE_DATA = {
       "pick": "LAR ML",
       "odds": -185,
       "stake": 1.0,
-      "result": "W"
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
     },
     {
       "id": "pf3",
@@ -1716,7 +1784,12 @@ window.QE_DATA = {
       "pick": "Under 47.5",
       "odds": -110,
       "stake": 1.0,
-      "result": "W"
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
     },
     {
       "id": "pf4",
@@ -1726,7 +1799,12 @@ window.QE_DATA = {
       "pick": "M. Stafford O 254.5 Pass Yds",
       "odds": -115,
       "stake": 1.0,
-      "result": "W"
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
     },
     {
       "id": "pf5",
@@ -1736,7 +1814,12 @@ window.QE_DATA = {
       "pick": "P. Nacua O 81.5 Rec Yds",
       "odds": -110,
       "stake": 1.0,
-      "result": "W"
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
     },
     {
       "id": "pf6",
@@ -1746,7 +1829,11 @@ window.QE_DATA = {
       "pick": "J. Love U 248.5 Pass Yds",
       "odds": -110,
       "stake": 1.0,
-      "result": "W"
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65"
+      ]
     },
     {
       "id": "pf7",
@@ -1756,7 +1843,12 @@ window.QE_DATA = {
       "pick": "J. Jacobs U 74.5 Rush Yds",
       "odds": -110,
       "stake": 1.0,
-      "result": "L"
+      "result": "L",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
     },
     {
       "id": "pf8",
@@ -1766,7 +1858,12 @@ window.QE_DATA = {
       "pick": "CHI +6.5",
       "odds": -110,
       "stake": 1.0,
-      "result": "W"
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
     },
     {
       "id": "pf9",
@@ -1776,7 +1873,12 @@ window.QE_DATA = {
       "pick": "Over 50.5",
       "odds": -110,
       "stake": 1.0,
-      "result": "W"
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
     },
     {
       "id": "pf10",
@@ -1786,7 +1888,12 @@ window.QE_DATA = {
       "pick": "C. Williams O 239.5 Pass Yds",
       "odds": -115,
       "stake": 1.0,
-      "result": "W"
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
     },
     {
       "id": "pf11",
@@ -1796,7 +1903,11 @@ window.QE_DATA = {
       "pick": "J. Goff O 262.5 Pass Yds",
       "odds": -110,
       "stake": 1.0,
-      "result": "W"
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65"
+      ]
     },
     {
       "id": "pf12",
@@ -1806,7 +1917,12 @@ window.QE_DATA = {
       "pick": "A. St. Brown O 79.5 Rec Yds",
       "odds": -110,
       "stake": 1.0,
-      "result": "W"
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
     },
     {
       "id": "pf13",
@@ -1816,7 +1932,11 @@ window.QE_DATA = {
       "pick": "J. Gibbs O 68.5 Rush Yds",
       "odds": -115,
       "stake": 1.0,
-      "result": "W"
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65"
+      ]
     },
     {
       "id": "pf14",
@@ -1826,7 +1946,12 @@ window.QE_DATA = {
       "pick": "DAL +3.0",
       "odds": -110,
       "stake": 1.0,
-      "result": "W"
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
     },
     {
       "id": "pf15",
@@ -1836,7 +1961,12 @@ window.QE_DATA = {
       "pick": "Over 48.5",
       "odds": -110,
       "stake": 1.0,
-      "result": "W"
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
     },
     {
       "id": "pf16",
@@ -1846,7 +1976,10 @@ window.QE_DATA = {
       "pick": "DAL ML",
       "odds": 130,
       "stake": 1.0,
-      "result": "L"
+      "result": "L",
+      "blends": [
+        "1.0"
+      ]
     },
     {
       "id": "pf17",
@@ -1856,7 +1989,12 @@ window.QE_DATA = {
       "pick": "D. Prescott O 268.5 Pass Yds",
       "odds": -110,
       "stake": 1.0,
-      "result": "W"
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
     },
     {
       "id": "pf18",
@@ -1866,7 +2004,12 @@ window.QE_DATA = {
       "pick": "C. Lamb O 84.5 Rec Yds",
       "odds": -115,
       "stake": 1.0,
-      "result": "W"
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
     },
     {
       "id": "pf19",
@@ -1876,7 +2019,11 @@ window.QE_DATA = {
       "pick": "S. Barkley O 92.5 Rush Yds",
       "odds": -110,
       "stake": 1.0,
-      "result": "W"
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65"
+      ]
     },
     {
       "id": "pf20",
@@ -1886,7 +2033,10 @@ window.QE_DATA = {
       "pick": "J. Milton III U 219.5 Pass Yds",
       "odds": -110,
       "stake": 1.0,
-      "result": "L"
+      "result": "L",
+      "blends": [
+        "1.0"
+      ]
     },
     {
       "id": "pf21",
@@ -1896,7 +2046,12 @@ window.QE_DATA = {
       "pick": "BUF -2.5",
       "odds": -110,
       "stake": 1.0,
-      "result": "W"
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
     },
     {
       "id": "pf22",
@@ -1906,7 +2061,12 @@ window.QE_DATA = {
       "pick": "BUF ML",
       "odds": -142,
       "stake": 1.0,
-      "result": "W"
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
     },
     {
       "id": "pf23",
@@ -1916,7 +2076,12 @@ window.QE_DATA = {
       "pick": "Under 46.5",
       "odds": -110,
       "stake": 1.0,
-      "result": "W"
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
     },
     {
       "id": "pf24",
@@ -1926,7 +2091,12 @@ window.QE_DATA = {
       "pick": "P. Mahomes U 258.5 Pass Yds",
       "odds": -110,
       "stake": 1.0,
-      "result": "W"
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
     },
     {
       "id": "pf25",
@@ -1936,7 +2106,11 @@ window.QE_DATA = {
       "pick": "J. Allen U 246.5 Pass Yds",
       "odds": -110,
       "stake": 1.0,
-      "result": "W"
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65"
+      ]
     },
     {
       "id": "pf26",
@@ -1946,7 +2120,11 @@ window.QE_DATA = {
       "pick": "DJ Moore O 56.5 Rec Yds",
       "odds": -115,
       "stake": 1.0,
-      "result": "L"
+      "result": "L",
+      "blends": [
+        "1.0",
+        "0.65"
+      ]
     },
     {
       "id": "pf27",
@@ -1956,7 +2134,12 @@ window.QE_DATA = {
       "pick": "PIT +4.5",
       "odds": -110,
       "stake": 1.0,
-      "result": "W"
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
     },
     {
       "id": "pf28",
@@ -1966,7 +2149,11 @@ window.QE_DATA = {
       "pick": "PIT ML",
       "odds": 180,
       "stake": 1.0,
-      "result": "W"
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65"
+      ]
     },
     {
       "id": "pf29",
@@ -1976,7 +2163,12 @@ window.QE_DATA = {
       "pick": "Under 37.0",
       "odds": -110,
       "stake": 1.0,
-      "result": "W"
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
     },
     {
       "id": "pf30",
@@ -1986,7 +2178,12 @@ window.QE_DATA = {
       "pick": "B. Nix U 214.5 Pass Yds (169)",
       "odds": -110,
       "stake": 1.0,
-      "result": "W"
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
     },
     {
       "id": "pf31",
@@ -1996,7 +2193,11 @@ window.QE_DATA = {
       "pick": "M. Rudolph U 184.5 Pass Yds (142)",
       "odds": -115,
       "stake": 1.0,
-      "result": "W"
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65"
+      ]
     },
     {
       "id": "pf32",
@@ -2006,7 +2207,12 @@ window.QE_DATA = {
       "pick": "DK Metcalf U 54.5 Rec Yds (36)",
       "odds": -110,
       "stake": 1.0,
-      "result": "W"
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
     },
     {
       "id": "pf33",
@@ -2016,7 +2222,11 @@ window.QE_DATA = {
       "pick": "P. Freiermuth U 29.5 Rec Yds (1)",
       "odds": -110,
       "stake": 1.0,
-      "result": "W"
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65"
+      ]
     },
     {
       "id": "pf34",
@@ -2026,7 +2236,11 @@ window.QE_DATA = {
       "pick": "P. Bryant O 38.5 Rec Yds (42)",
       "odds": -110,
       "stake": 1.0,
-      "result": "W"
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65"
+      ]
     },
     {
       "id": "pf35",
@@ -2036,7 +2250,12 @@ window.QE_DATA = {
       "pick": "C. Sutton U 49.5 Rec Yds (4)",
       "odds": -110,
       "stake": 1.0,
-      "result": "W"
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
     },
     {
       "id": "pf36",
@@ -2046,7 +2265,12 @@ window.QE_DATA = {
       "pick": "J. Warren O 54.5 Rush Yds (46)",
       "odds": -115,
       "stake": 1.0,
-      "result": "L"
+      "result": "L",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
     },
     {
       "id": "pf37",
@@ -2056,7 +2280,10 @@ window.QE_DATA = {
       "pick": "J. Waddle O 58.5 Rec Yds (53)",
       "odds": -110,
       "stake": 1.0,
-      "result": "L"
+      "result": "L",
+      "blends": [
+        "1.0"
+      ]
     },
     {
       "id": "cf1",
@@ -2066,7 +2293,12 @@ window.QE_DATA = {
       "pick": "TTU -6.5",
       "odds": -110,
       "stake": 1.0,
-      "result": "W"
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
     },
     {
       "id": "cf2",
@@ -2076,7 +2308,11 @@ window.QE_DATA = {
       "pick": "Over 64.5",
       "odds": -110,
       "stake": 1.0,
-      "result": "W"
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65"
+      ]
     },
     {
       "id": "cf3",
@@ -2086,7 +2322,12 @@ window.QE_DATA = {
       "pick": "MISS -21.5",
       "odds": -110,
       "stake": 1.0,
-      "result": "W"
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
     },
     {
       "id": "cf4",
@@ -2096,7 +2337,11 @@ window.QE_DATA = {
       "pick": "Under 60.5",
       "odds": -110,
       "stake": 1.0,
-      "result": "W"
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65"
+      ]
     },
     {
       "id": "cf5",
@@ -2106,7 +2351,12 @@ window.QE_DATA = {
       "pick": "IOWA -5.5",
       "odds": -110,
       "stake": 1.0,
-      "result": "W"
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
     },
     {
       "id": "cf6",
@@ -2116,7 +2366,12 @@ window.QE_DATA = {
       "pick": "Under 40.5",
       "odds": -110,
       "stake": 1.0,
-      "result": "W"
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
     },
     {
       "id": "cf7",
@@ -2126,7 +2381,12 @@ window.QE_DATA = {
       "pick": "FLA -7.5",
       "odds": -110,
       "stake": 1.0,
-      "result": "W"
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
     },
     {
       "id": "cf8",
@@ -2136,7 +2396,12 @@ window.QE_DATA = {
       "pick": "Under 47.5",
       "odds": -110,
       "stake": 1.0,
-      "result": "W"
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
     },
     {
       "id": "cf9",
@@ -2146,7 +2411,11 @@ window.QE_DATA = {
       "pick": "TOL ML",
       "odds": -135,
       "stake": 1.0,
-      "result": "W"
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65"
+      ]
     },
     {
       "id": "cf10",
@@ -2156,7 +2425,11 @@ window.QE_DATA = {
       "pick": "Over 51.5",
       "odds": -110,
       "stake": 1.0,
-      "result": "W"
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65"
+      ]
     },
     {
       "id": "cf11",
@@ -2166,7 +2439,11 @@ window.QE_DATA = {
       "pick": "TEM +13.5",
       "odds": -110,
       "stake": 1.0,
-      "result": "W"
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65"
+      ]
     },
     {
       "id": "cf12",
@@ -2176,7 +2453,11 @@ window.QE_DATA = {
       "pick": "MEM ML",
       "odds": -550,
       "stake": 1.0,
-      "result": "L"
+      "result": "L",
+      "blends": [
+        "1.0",
+        "0.65"
+      ]
     },
     {
       "id": "cf13",
@@ -2186,7 +2467,12 @@ window.QE_DATA = {
       "pick": "UNM -6.5",
       "odds": -110,
       "stake": 1.0,
-      "result": "W"
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
     },
     {
       "id": "cf14",
@@ -2196,7 +2482,11 @@ window.QE_DATA = {
       "pick": "Over 57.5",
       "odds": -110,
       "stake": 1.0,
-      "result": "W"
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65"
+      ]
     }
   ],
   "clvBaseline": [
