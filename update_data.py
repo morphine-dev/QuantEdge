@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-QuantEdge Pro v4.6 — Automated Cloud Data Updater
+QuantEdge Pro v4.8 — Automated Cloud Data Updater
 Runs via GitHub Actions (scheduled + manual workflow_dispatch) to refresh:
   1. NFL & CFB schedules, live/final scores, team records & Auto-Discovery from ESPN
      - Uses a 7-day rolling CFB window (4 days back -> 3 days ahead, limit=200)
@@ -59,7 +59,7 @@ def load_data_js():
 def save_data_js(payload):
     et_now = datetime.now(timezone.utc) - timedelta(hours=5)
     payload["snapshotTime"] = et_now.strftime("%b %d, %Y • %I:%M %p ET").replace(" 0", " ")
-    out = "/* QuantEdge Pro v4.6 — Auto-Updated Slate, HRB Odds, ESPN Headshots & Perf Baseline */\n"
+    out = "/* QuantEdge Pro v4.8 — Auto-Updated Slate, HRB Odds, ESPN Headshots & Perf Baseline */\n"
     out += "window.QE_DATA = " + json.dumps(payload, indent=2) + ";\n"
     with open(DATA_FILE, "w", encoding="utf-8") as f:
         f.write(out)
@@ -328,6 +328,99 @@ def auto_grade_pending(payload):
     return graded_cnt
 
 
+
+import math
+
+def american_to_prob(odds):
+    o = float(odds or 0)
+    if o == 0:
+        return 0.5
+    return (-o) / (-o + 100.0) if o < 0 else 100.0 / (o + 100.0)
+
+def norm_cdf(z):
+    return 0.5 * (1.0 + math.erf(z / math.sqrt(2.0)))
+
+def fmt_spread(s):
+    s = float(s)
+    if s == 0:
+        return "PK"
+    return f"+{s:g}" if s > 0 else f"{s:g}"
+
+def eval_game_for_alpha(g, alpha):
+    sigma = 14.5 if g.get("league") == "CFB" else 13.45
+    mkt_h = american_to_prob(g.get("hrbHomeML", -110))
+    mkt_a = american_to_prob(g.get("hrbAwayML", -110))
+    novig_h = mkt_h / ((mkt_h + mkt_a) or 1.0)
+
+    blend_h_wp = alpha * float(g.get("modelHomeWP", 0.5)) + (1.0 - alpha) * novig_h
+    blend_a_wp = 1.0 - blend_h_wp
+    blend_spread = alpha * float(g.get("modelSpread", g.get("hrbSpread", 0))) + (1.0 - alpha) * float(g.get("hrbSpread", 0))
+    blend_total = alpha * float(g.get("modelTotal", g.get("hrbTotal", 45))) + (1.0 - alpha) * float(g.get("hrbTotal", 45))
+
+    h_ml_edge = (blend_h_wp - mkt_h) * 100.0
+    a_ml_edge = (blend_a_wp - mkt_a) * 100.0
+    ml_side = "home" if h_ml_edge >= a_ml_edge else "away"
+    ml_team = g["home"] if ml_side == "home" else g["away"]
+    ml_odds = g.get("hrbHomeML", -110) if ml_side == "home" else g.get("hrbAwayML", -110)
+
+    hrb_spread = float(g.get("hrbSpread", 0))
+    h_cov_p = norm_cdf((hrb_spread - blend_spread) / sigma)
+    sp_side = "home" if h_cov_p >= (1.0 - h_cov_p) else "away"
+    sp_edge = (max(h_cov_p, 1.0 - h_cov_p) - 0.5238) * 100.0
+    sp_team = g["home"] if sp_side == "home" else g["away"]
+    sp_line = hrb_spread if sp_side == "home" else -hrb_spread
+
+    hrb_total = float(g.get("hrbTotal", 45))
+    over_p = norm_cdf((blend_total - hrb_total) / (sigma * 0.95))
+    tot_side = "Over" if over_p >= (1.0 - over_p) else "Under"
+    tot_edge = (max(over_p, 1.0 - over_p) - 0.5238) * 100.0
+
+    return {
+        "Spread": {"pick": f"{sp_team} {fmt_spread(sp_line)}", "odds": -110, "edge": sp_edge, "team": sp_team, "line": sp_line},
+        "Moneyline": {"pick": f"{ml_team} ML", "odds": int(ml_odds), "edge": max(h_ml_edge, a_ml_edge), "team": ml_team},
+        "Total": {"pick": f"{tot_side} {hrb_total:g}", "odds": -110, "edge": tot_edge, "side": tot_side, "line": hrb_total},
+    }
+
+def auto_log_finals(payload):
+    existing = {(p.get("game"), p.get("market")) for p in payload.get("perfBaseline", [])}
+    logged = 0
+    for g in payload.get("nflGames", []) + payload.get("cfbGames", []):
+        if g.get("status") != "final" or g.get("homeScore") is None or g.get("awayScore") is None:
+            continue
+        game_lbl = f"{g['away']} @ {g['home']}"
+        hs, as_ = int(g["homeScore"]), int(g["awayScore"])
+        evals = {b: eval_game_for_alpha(g, float(b)) for b in ["1.0", "0.65", "0.35"]}
+        for mkt in ["Spread", "Moneyline", "Total"]:
+            if (game_lbl, mkt) in existing:
+                continue
+            qual = [b for b in ["1.0", "0.65", "0.35"] if evals[b][mkt]["edge"] >= 1.5]
+            if not qual:
+                continue
+            ref = evals["0.65" if "0.65" in qual else qual[0]][mkt]
+            if mkt == "Moneyline":
+                res = "P" if hs == as_ else ("W" if (hs > as_ if ref["team"] == g["home"] else as_ > hs) else "L")
+            elif mkt == "Spread":
+                diff = (hs + ref["line"]) - as_ if ref["team"] == g["home"] else (as_ + ref["line"]) - hs
+                res = "W" if diff > 0 else ("L" if diff < 0 else "P")
+            else:
+                tot = hs + as_
+                res = "P" if tot == ref["line"] else ("W" if ((ref["side"] == "Over" and tot > ref["line"]) or (ref["side"] == "Under" and tot < ref["line"])) else "L")
+            payload["perfBaseline"].append({
+                "id": f"auto_{g['id']}_{mkt.lower()}",
+                "league": g["league"],
+                "game": game_lbl,
+                "market": mkt,
+                "pick": ref["pick"],
+                "odds": ref["odds"],
+                "stake": 1.0,
+                "result": res,
+                "blends": qual,
+            })
+            existing.add((game_lbl, mkt))
+            logged += 1
+    return logged
+
+
 def main():
     payload = load_data_js()
     api_key = os.environ.get("ODDS_API_KEY") or payload.get("defaultApiKey", "")
@@ -342,7 +435,8 @@ def main():
     print(f"HRB Odds -> NFL: {nfl_m} games, {nfl_p} props | CFB: {cfb_m} games")
 
     graded = auto_grade_pending(payload)
-    print(f"Auto-graded pending picks: {graded}")
+    logged = auto_log_finals(payload)
+    print(f"Auto-graded pending picks: {graded} | Auto-logged new final picks: {logged}")
 
     save_data_js(payload)
     print(f"Saved {DATA_FILE} at {payload['snapshotTime']}")

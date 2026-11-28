@@ -5,7 +5,7 @@
   const STORE_KEYS = {
     API_KEY: "qe_odds_api_key",
     PROP_EDITS: "qe_hrb_prop_edits_v5",
-    PERF: "qe_perf_v53",
+    PERF: "qe_perf_v54",
     HEADSHOTS: "qe_espn_headshots_v1",
     CLV: "qe_clv_v42",
     SLIP: "qe_slip_v42",
@@ -902,6 +902,141 @@
     `;
   }
 
+
+  // ---------- AUTO-LOG & AUTO-GRADE COMPLETED GAMES ----------
+  function computeMetricsForAlpha(g, alphaVal) {
+    const prevAlpha = state.alpha;
+    state.alpha = alphaVal;
+    const m = computeGameMetrics(g);
+    state.alpha = prevAlpha;
+    return m;
+  }
+
+  function autoLogAndGradeFinals() {
+    let changed = false;
+    const allGames = [...state.nflGames, ...state.cfbGames];
+    const finalsMap = {};
+    allGames.forEach(g => {
+      if (g.status === "final" && g.homeScore !== undefined && g.awayScore !== undefined) {
+        finalsMap[`${g.away} @ ${g.home}`] = g;
+      }
+    });
+
+    // 1. Grade any existing PEND picks whose game is now FINAL
+    state.perf.forEach(p => {
+      if (p.result !== "PEND") return;
+      const g = finalsMap[p.game];
+      if (!g) return;
+      const hs = Number(g.homeScore), as = Number(g.awayScore);
+      if (p.market === "Moneyline") {
+        const tm = (p.pick || "").split(" ")[0];
+        if (tm === g.home) { p.result = hs > as ? "W" : (hs < as ? "L" : "P"); changed = true; }
+        else if (tm === g.away) { p.result = as > hs ? "W" : (as < hs ? "L" : "P"); changed = true; }
+      } else if (p.market === "Total") {
+        const m = (p.pick || "").match(/(Over|Under)\s+([0-9.]+)/i);
+        if (m) {
+          const side = m[1].toLowerCase(), line = Number(m[2]), tot = hs + as;
+          p.result = tot === line ? "P" : ((side === "over" && tot > line) || (side === "under" && tot < line) ? "W" : "L");
+          changed = true;
+        }
+      } else if (p.market === "Spread") {
+        const m = (p.pick || "").match(/^([A-Z&]+)\s+([+-]?[0-9.]+)/);
+        if (m) {
+          const tm = m[1], sp = Number(m[2]);
+          const diff = tm === g.home ? (hs + sp) - as : (tm === g.away ? (as + sp) - hs : null);
+          if (diff !== null) { p.result = diff > 0 ? "W" : (diff < 0 ? "L" : "P"); changed = true; }
+        }
+      }
+    });
+
+    // 2. Auto-log qualifying +EV model picks (Spread, Moneyline, Total) for any FINAL game not yet logged
+    const existingKeys = new Set(state.perf.map(p => `${p.game}|${p.market}`));
+    Object.entries(finalsMap).forEach(([gameLbl, g]) => {
+      const m10 = computeMetricsForAlpha(g, 1.0);
+      const m65 = computeMetricsForAlpha(g, 0.65);
+      const m35 = computeMetricsForAlpha(g, 0.35);
+      const hs = Number(g.homeScore), as = Number(g.awayScore);
+
+      const candidates = [
+        {
+          mkt: "Spread",
+          blends: [
+            ...(m10.bestSpreadEdge >= 1.5 ? ["1.0"] : []),
+            ...(m65.bestSpreadEdge >= 1.5 ? ["0.65"] : []),
+            ...(m35.bestSpreadEdge >= 1.5 ? ["0.35"] : [])
+          ],
+          ref: m65.bestSpreadEdge >= 1.5 ? m65 : m10,
+          build: (m) => {
+            const diff = m.bestSpreadTeam === g.home ? (hs + m.bestSpreadLine) - as : (as + m.bestSpreadLine) - hs;
+            return {
+              pick: `${m.bestSpreadTeam} ${fmtSpread(m.bestSpreadLine)}`,
+              odds: -110,
+              result: diff > 0 ? "W" : (diff < 0 ? "L" : "P")
+            };
+          }
+        },
+        {
+          mkt: "Moneyline",
+          blends: [
+            ...(m10.bestMLEdge >= 1.5 ? ["1.0"] : []),
+            ...(m65.bestMLEdge >= 1.5 ? ["0.65"] : []),
+            ...(m35.bestMLEdge >= 1.5 ? ["0.35"] : [])
+          ],
+          ref: m65.bestMLEdge >= 1.5 ? m65 : m10,
+          build: (m) => {
+            const won = m.bestMLTeam === g.home ? hs > as : as > hs;
+            return {
+              pick: `${m.bestMLTeam} ML`,
+              odds: m.bestMLOdds,
+              result: hs === as ? "P" : (won ? "W" : "L")
+            };
+          }
+        },
+        {
+          mkt: "Total",
+          blends: [
+            ...(m10.bestTotEdge >= 1.5 ? ["1.0"] : []),
+            ...(m65.bestTotEdge >= 1.5 ? ["0.65"] : []),
+            ...(m35.bestTotEdge >= 1.5 ? ["0.35"] : [])
+          ],
+          ref: m65.bestTotEdge >= 1.5 ? m65 : m10,
+          build: (m) => {
+            const tot = hs + as;
+            const hit = (m.bestTotSide === "Over" && tot > g.hrbTotal) || (m.bestTotSide === "Under" && tot < g.hrbTotal);
+            return {
+              pick: `${m.bestTotSide} ${g.hrbTotal}`,
+              odds: -110,
+              result: tot === g.hrbTotal ? "P" : (hit ? "W" : "L")
+            };
+          }
+        }
+      ];
+
+      candidates.forEach(c => {
+        if (!c.blends.length || existingKeys.has(`${gameLbl}|${c.mkt}`)) return;
+        const built = c.build(c.ref);
+        state.perf.push({
+          id: `auto_${g.id}_${c.mkt.toLowerCase()}`,
+          league: g.league,
+          game: gameLbl,
+          market: c.mkt,
+          pick: built.pick,
+          odds: built.odds,
+          stake: 1.0,
+          result: built.result,
+          blends: c.blends
+        });
+        existingKeys.add(`${gameLbl}|${c.mkt}`);
+        changed = true;
+      });
+    });
+
+    if (changed) {
+      safeStore.set(STORE_KEYS.PERF, state.perf);
+      if (state.tab === "perf") renderPerf();
+    }
+  }
+
   // ---------- REAL-TIME ESPN BOXSCORE & PLAYER STAT SYNC ----------
   async function syncGameBoxscore(g) {
     if (!g || !g.espnEventId) return;
@@ -1064,6 +1199,7 @@
         await Promise.allSettled(liveToBoxSync.slice(0, 6).map(g => syncGameBoxscore(g)));
       }
 
+      autoLogAndGradeFinals();
       document.getElementById("syncStatus").textContent = `🟢 Live • ${new Date().toLocaleTimeString()}`;
       if (!silent) showToast(`Live Sync: ${updated} updated, ${added} discovered`);
       renderGames();
