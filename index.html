@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>QuantEdge Pro v4.2 — Hard Rock Bet Quant Terminal</title>
+  <title>QuantEdge Pro v4.3 — Real-Time Hard Rock Bet Quant Terminal</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -12,8 +12,8 @@
       <div class="brand">
         <span class="brand-logo">QE</span>
         <div>
-          <div class="brand-title">QuantEdge Pro <span class="ver-badge">v4.2</span></div>
-          <div class="brand-sub">Hard Rock Bet Exclusive • L2 EPA/Play Engine</div>
+          <div class="brand-title">QuantEdge Pro <span class="ver-badge">v4.3</span></div>
+          <div class="brand-sub">Hard Rock Bet Exclusive • Real-Time Live Engine</div>
         </div>
       </div>
 
@@ -31,8 +31,9 @@
             <option value="0.35">Market-Anchored (0.35)</option>
           </select>
         </label>
+        <button class="action-btn live-toggle on" data-act="toggle-autolive" id="btnAutoLive" title="Auto-refresh scores, clock &amp; boxscores every 30s">🟢 Live: 30s</button>
         <button class="action-btn hrb-btn" data-act="sync-hrb" id="btnSyncHrb">⚡ Sync HRB</button>
-        <button class="action-btn" data-act="sync-live" id="btnSyncLive">🔄 Sync Live</button>
+        <button class="action-btn" data-act="sync-live" id="btnSyncLive">🔄 Sync Now</button>
         <button class="action-btn icon-only" data-act="open-api" title="Odds API Settings">🔑 API</button>
         <button class="action-btn slip-btn" data-act="toggle-slip">🎫 Slip <span class="badge-cnt" id="slipCount">0</span></button>
       </div>
@@ -43,7 +44,7 @@
       <button class="nav-tab" data-act="set-tab" data-tab="mc">🎲 Monte Carlo</button>
       <button class="nav-tab" data-act="set-tab" data-tab="perf">📈 Performance</button>
       <button class="nav-tab" data-act="set-tab" data-tab="clv">📊 CLV Tracker</button>
-      <span class="sync-status" id="syncStatus">Snapshot: Nov 27, 2026 • 9:33 PM ET</span>
+      <span class="sync-status" id="syncStatus">Initializing real-time feed...</span>
     </nav>
   </header>
 
@@ -216,14 +217,14 @@
         <button class="close-btn" data-act="close-api">✕</button>
       </div>
       <div class="modal-body">
-        <p class="muted small">Configured for <strong>The Odds API</strong> (<code>hardrockbet</code> / <code>hardrockbet_fl</code>). Key is saved locally in your browser.</p>
+        <p class="muted small">Configured for <strong>The Odds API</strong> (<code>hardrockbet</code> / <code>hardrockbet_fl</code>). Pulls live game lines and active NFL player props.</p>
         <label class="stack-lbl">
           <span>The Odds API Key</span>
           <input type="text" id="apiKeyInput" placeholder="Enter The Odds API key" />
         </label>
         <div class="modal-actions">
           <button class="action-btn hrb-btn" data-act="save-api">Save Key</button>
-          <button class="action-btn" data-act="sync-hrb">Save &amp; Sync Now</button>
+          <button class="action-btn" data-act="sync-hrb">Save &amp; Sync HRB</button>
         </div>
       </div>
     </div>

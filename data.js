@@ -1,7 +1,7 @@
-/* QuantEdge Pro v4.2 — Slate & Performance Data (Overwrite from Colab for weekly updates) */
+/* QuantEdge Pro v4.3 — Verified 2026 Rosters, Live Scores & Perf Baseline */
 window.QE_DATA = {
-  "version": "4.2",
-  "snapshotTime": "Nov 27, 2026 \u2022 9:33 PM ET",
+  "version": "4.3",
+  "snapshotTime": "Nov 27, 2026 \u2022 10:16 PM ET",
   "defaultApiKey": "83c9af42fb9a5f0fc23a9347f7a4a925",
   "nflGames": [
     {
@@ -11,7 +11,7 @@ window.QE_DATA = {
       "status": "pre",
       "away": "NO",
       "awayName": "New Orleans Saints",
-      "awayRec": "4-7",
+      "awayRec": "3-7",
       "awayColor": "#D3BC8D",
       "home": "CIN",
       "homeName": "Cincinnati Bengals",
@@ -24,7 +24,7 @@ window.QE_DATA = {
       "modelSpread": -8.2,
       "modelTotal": 49.0,
       "modelHomeWP": 0.778,
-      "injuries": "NO: C. Olave (Q) \u2022 CIN: T. Higgins (Active)",
+      "injuries": "NO: J. Johnson (OUT), T. Fuaga (Q) \u2022 CIN: T. Higgins (Q), A. Iosivas (Q)",
       "props": [
         {
           "id": "p_burrow",
@@ -43,28 +43,28 @@ window.QE_DATA = {
           "proj": 101.4
         },
         {
-          "id": "p_kamara",
-          "player": "Alvin Kamara",
-          "team": "NO",
-          "stat": "Rush Yds",
-          "hrb": 58.5,
-          "proj": 51.2
-        },
-        {
-          "id": "p_shough",
-          "player": "Tyler Shough",
-          "team": "NO",
-          "stat": "Pass Yds",
-          "hrb": 212.5,
-          "proj": 204.0
-        },
-        {
           "id": "p_cbrown",
           "player": "Chase Brown",
           "team": "CIN",
           "stat": "Rush Yds",
           "hrb": 67.5,
           "proj": 74.8
+        },
+        {
+          "id": "p_shough",
+          "player": "Tyler Shough",
+          "team": "NO",
+          "stat": "Pass Yds",
+          "hrb": 204.5,
+          "proj": 196.0
+        },
+        {
+          "id": "p_kamara",
+          "player": "Alvin Kamara",
+          "team": "NO",
+          "stat": "Rush Yds",
+          "hrb": 58.5,
+          "proj": 51.2
         },
         {
           "id": "p_olave",
@@ -83,52 +83,52 @@ window.QE_DATA = {
       "status": "pre",
       "away": "BAL",
       "awayName": "Baltimore Ravens",
-      "awayRec": "7-4",
+      "awayRec": "4-7",
       "awayColor": "#241773",
       "home": "HOU",
       "homeName": "Houston Texans",
-      "homeRec": "8-3",
+      "homeRec": "4-6",
       "homeColor": "#03202F",
       "hrbSpread": -1.5,
-      "hrbTotal": 48.5,
+      "hrbTotal": 46.5,
       "hrbAwayML": 105,
       "hrbHomeML": -125,
       "modelSpread": -3.1,
-      "modelTotal": 46.8,
+      "modelTotal": 45.2,
       "modelHomeWP": 0.592,
-      "injuries": "BAL: K. Hamilton (Active) \u2022 HOU: N. Collins (Active)",
+      "injuries": "BAL: N. Madubuike (OUT) \u2022 HOU: K. Boutte (OUT), D. Hunter (OUT), T. Dell (IR)",
       "props": [
-        {
-          "id": "p_lamar",
-          "player": "Lamar Jackson",
-          "team": "BAL",
-          "stat": "Pass Yds",
-          "hrb": 229.5,
-          "proj": 218.5
-        },
-        {
-          "id": "p_henry",
-          "player": "Derrick Henry",
-          "team": "BAL",
-          "stat": "Rush Yds",
-          "hrb": 82.5,
-          "proj": 76.0
-        },
         {
           "id": "p_stroud",
           "player": "C.J. Stroud",
           "team": "HOU",
           "stat": "Pass Yds",
-          "hrb": 254.5,
-          "proj": 269.4
+          "hrb": 244.5,
+          "proj": 259.4
         },
         {
           "id": "p_ncollins",
           "player": "Nico Collins",
           "team": "HOU",
           "stat": "Rec Yds",
-          "hrb": 78.5,
-          "proj": 88.2
+          "hrb": 81.5,
+          "proj": 91.2
+        },
+        {
+          "id": "p_jmarks",
+          "player": "Jo'quavious Marks",
+          "team": "HOU",
+          "stat": "Rush Yds",
+          "hrb": 54.5,
+          "proj": 61.8
+        },
+        {
+          "id": "p_dschultz",
+          "player": "Dalton Schultz",
+          "team": "HOU",
+          "stat": "Rec Yds",
+          "hrb": 38.5,
+          "proj": 43.0
         },
         {
           "id": "p_zflowers",
@@ -139,12 +139,12 @@ window.QE_DATA = {
           "proj": 68.1
         },
         {
-          "id": "p_mixon",
-          "player": "Joe Mixon",
-          "team": "HOU",
-          "stat": "Rush Yds",
-          "hrb": 68.5,
-          "proj": 74.2
+          "id": "p_mandrews",
+          "player": "Mark Andrews",
+          "team": "BAL",
+          "stat": "Rec Yds",
+          "hrb": 41.5,
+          "proj": 37.2
         }
       ]
     },
@@ -155,36 +155,44 @@ window.QE_DATA = {
       "status": "pre",
       "away": "ATL",
       "awayName": "Atlanta Falcons",
-      "awayRec": "6-5",
+      "awayRec": "3-7",
       "awayColor": "#A71930",
       "home": "MIN",
       "homeName": "Minnesota Vikings",
-      "homeRec": "7-4",
+      "homeRec": "7-3",
       "homeColor": "#4F2683",
-      "hrbSpread": -3.5,
-      "hrbTotal": 45.5,
-      "hrbAwayML": 155,
-      "hrbHomeML": -185,
-      "modelSpread": -5.1,
-      "modelTotal": 47.4,
-      "modelHomeWP": 0.678,
-      "injuries": "ATL: D. London (Active) \u2022 MIN: J. Jefferson (Active)",
+      "hrbSpread": -5.5,
+      "hrbTotal": 46.5,
+      "hrbAwayML": 205,
+      "hrbHomeML": -250,
+      "modelSpread": -7.2,
+      "modelTotal": 48.4,
+      "modelHomeWP": 0.745,
+      "injuries": "ATL: Z. Branch (OUT), J. Dotson (OUT) \u2022 MIN: J. Addison (OUT), C. Darrisaw (OUT)",
       "props": [
         {
-          "id": "p_jjm",
-          "player": "J.J. McCarthy",
+          "id": "p_cousins",
+          "player": "Kirk Cousins",
           "team": "MIN",
           "stat": "Pass Yds",
-          "hrb": 238.5,
-          "proj": 254.2
+          "hrb": 256.5,
+          "proj": 278.4
         },
         {
           "id": "p_jjettas",
           "player": "Justin Jefferson",
           "team": "MIN",
           "stat": "Rec Yds",
-          "hrb": 87.5,
-          "proj": 98.6
+          "hrb": 91.5,
+          "proj": 103.6
+        },
+        {
+          "id": "p_penix",
+          "player": "Michael Penix Jr.",
+          "team": "ATL",
+          "stat": "Pass Yds",
+          "hrb": 224.5,
+          "proj": 217.0
         },
         {
           "id": "p_bijan",
@@ -192,23 +200,23 @@ window.QE_DATA = {
           "team": "ATL",
           "stat": "Rush Yds",
           "hrb": 76.5,
-          "proj": 71.4
-        },
-        {
-          "id": "p_penix",
-          "player": "Michael Penix Jr.",
-          "team": "ATL",
-          "stat": "Pass Yds",
-          "hrb": 226.5,
-          "proj": 219.0
+          "proj": 72.4
         },
         {
           "id": "p_london",
           "player": "Drake London",
           "team": "ATL",
           "stat": "Rec Yds",
-          "hrb": 69.5,
-          "proj": 75.8
+          "hrb": 71.5,
+          "proj": 77.8
+        },
+        {
+          "id": "p_pitts",
+          "player": "Kyle Pitts",
+          "team": "ATL",
+          "stat": "Rec Yds",
+          "hrb": 42.5,
+          "proj": 38.0
         }
       ]
     },
@@ -219,60 +227,60 @@ window.QE_DATA = {
       "status": "pre",
       "away": "TEN",
       "awayName": "Tennessee Titans",
-      "awayRec": "3-8",
+      "awayRec": "1-9",
       "awayColor": "#4B92DB",
       "home": "JAX",
       "homeName": "Jacksonville Jaguars",
-      "homeRec": "6-5",
+      "homeRec": "7-3",
       "homeColor": "#006778",
-      "hrbSpread": -5.5,
+      "hrbSpread": -7.5,
       "hrbTotal": 43.5,
-      "hrbAwayML": 205,
-      "hrbHomeML": -250,
-      "modelSpread": -7.0,
+      "hrbAwayML": 285,
+      "hrbHomeML": -360,
+      "modelSpread": -9.1,
       "modelTotal": 44.8,
-      "modelHomeWP": 0.742,
-      "injuries": "TEN: C. Ward (Active) \u2022 JAX: B. Thomas Jr. (Active)",
+      "modelHomeWP": 0.802,
+      "injuries": "TEN: C. Flott (OUT) \u2022 JAX: B. Tuten (OUT), P. Washington (OUT), P. Mekari (OUT)",
       "props": [
         {
           "id": "p_tlaw",
           "player": "Trevor Lawrence",
           "team": "JAX",
           "stat": "Pass Yds",
-          "hrb": 244.5,
-          "proj": 259.5
+          "hrb": 248.5,
+          "proj": 264.5
         },
         {
           "id": "p_btj",
           "player": "Brian Thomas Jr.",
           "team": "JAX",
           "stat": "Rec Yds",
-          "hrb": 71.5,
-          "proj": 81.0
+          "hrb": 73.5,
+          "proj": 83.0
+        },
+        {
+          "id": "p_bstrange",
+          "player": "Brenton Strange",
+          "team": "JAX",
+          "stat": "Rec Yds",
+          "hrb": 44.5,
+          "proj": 51.2
         },
         {
           "id": "p_cward",
           "player": "Cam Ward",
           "team": "TEN",
           "stat": "Pass Yds",
-          "hrb": 208.5,
-          "proj": 199.4
+          "hrb": 204.5,
+          "proj": 192.4
         },
         {
           "id": "p_pollard",
           "player": "Tony Pollard",
           "team": "TEN",
           "stat": "Rush Yds",
-          "hrb": 56.5,
-          "proj": 52.0
-        },
-        {
-          "id": "p_etienne",
-          "player": "Travis Etienne Jr.",
-          "team": "JAX",
-          "stat": "Rush Yds",
-          "hrb": 63.5,
-          "proj": 71.2
+          "hrb": 54.5,
+          "proj": 50.0
         }
       ]
     },
@@ -283,60 +291,60 @@ window.QE_DATA = {
       "status": "pre",
       "away": "NYJ",
       "awayName": "New York Jets",
-      "awayRec": "5-6",
+      "awayRec": "3-8",
       "awayColor": "#125740",
       "home": "MIA",
       "homeName": "Miami Dolphins",
-      "homeRec": "5-6",
+      "homeRec": "1-9",
       "homeColor": "#008E97",
-      "hrbSpread": -2.5,
-      "hrbTotal": 42.5,
-      "hrbAwayML": 120,
-      "hrbHomeML": -142,
-      "modelSpread": -1.1,
+      "hrbSpread": 2.5,
+      "hrbTotal": 41.5,
+      "hrbAwayML": -138,
+      "hrbHomeML": 116,
+      "modelSpread": 4.1,
       "modelTotal": 40.2,
-      "modelHomeWP": 0.531,
-      "injuries": "NYJ: G. Wilson (Active) \u2022 MIA: D. Achane (Active)",
+      "modelHomeWP": 0.372,
+      "injuries": "NYJ: O. Cooper Jr. (OUT) \u2022 MIA: J. Wayne (OUT), Z. Sieler (IR), M. Willis (Groin)",
       "props": [
+        {
+          "id": "p_gsmith",
+          "player": "Geno Smith",
+          "team": "NYJ",
+          "stat": "Pass Yds",
+          "hrb": 228.5,
+          "proj": 244.0
+        },
         {
           "id": "p_breece",
           "player": "Breece Hall",
           "team": "NYJ",
           "stat": "Rush Yds",
-          "hrb": 67.5,
-          "proj": 76.8
+          "hrb": 71.5,
+          "proj": 79.8
         },
         {
           "id": "p_gwilson",
           "player": "Garrett Wilson",
           "team": "NYJ",
           "stat": "Rec Yds",
-          "hrb": 68.5,
-          "proj": 74.2
+          "hrb": 69.5,
+          "proj": 76.2
+        },
+        {
+          "id": "p_cdouglas",
+          "player": "Caleb Douglas",
+          "team": "MIA",
+          "stat": "Rec Yds",
+          "hrb": 62.5,
+          "proj": 71.4
         },
         {
           "id": "p_achane",
           "player": "De'Von Achane",
           "team": "MIA",
           "stat": "Rush Yds",
-          "hrb": 64.5,
-          "proj": 60.1
-        },
-        {
-          "id": "p_tua",
-          "player": "Tua Tagovailoa",
-          "team": "MIA",
-          "stat": "Pass Yds",
-          "hrb": 231.5,
-          "proj": 219.6
-        },
-        {
-          "id": "p_thill",
-          "player": "Tyreek Hill",
-          "team": "MIA",
-          "stat": "Rec Yds",
-          "hrb": 66.5,
-          "proj": 62.4
+          "hrb": 63.5,
+          "proj": 59.1
         }
       ]
     },
@@ -347,60 +355,60 @@ window.QE_DATA = {
       "status": "pre",
       "away": "NYG",
       "awayName": "New York Giants",
-      "awayRec": "5-6",
+      "awayRec": "6-3-1",
       "awayColor": "#0B2265",
       "home": "IND",
       "homeName": "Indianapolis Colts",
-      "homeRec": "6-5",
+      "homeRec": "3-8",
       "homeColor": "#002C5F",
-      "hrbSpread": -3.0,
-      "hrbTotal": 44.0,
-      "hrbAwayML": 135,
-      "hrbHomeML": -160,
-      "modelSpread": -4.6,
-      "modelTotal": 45.5,
-      "modelHomeWP": 0.654,
-      "injuries": "NYG: M. Nabers (Active) \u2022 IND: J. Taylor (Active)",
+      "hrbSpread": 3.0,
+      "hrbTotal": 44.5,
+      "hrbAwayML": -155,
+      "hrbHomeML": 130,
+      "modelSpread": 4.8,
+      "modelTotal": 46.0,
+      "modelHomeWP": 0.348,
+      "injuries": "NYG: B. Burns (IR), A. Carter (Active) \u2022 IND: S. McGowan (OUT), C. Ward (OUT)",
       "props": [
         {
-          "id": "p_jtaylor",
-          "player": "Jonathan Taylor",
-          "team": "IND",
-          "stat": "Rush Yds",
-          "hrb": 84.5,
-          "proj": 95.2
+          "id": "p_jjm",
+          "player": "J.J. McCarthy",
+          "team": "NYG",
+          "stat": "Pass Yds",
+          "hrb": 236.5,
+          "proj": 254.2
         },
         {
           "id": "p_nabers",
           "player": "Malik Nabers",
           "team": "NYG",
           "stat": "Rec Yds",
-          "hrb": 76.5,
-          "proj": 83.4
-        },
-        {
-          "id": "p_dart",
-          "player": "Jaxson Dart",
-          "team": "NYG",
-          "stat": "Pass Yds",
-          "hrb": 214.5,
-          "proj": 207.8
-        },
-        {
-          "id": "p_arich",
-          "player": "Anthony Richardson",
-          "team": "IND",
-          "stat": "Pass Yds",
-          "hrb": 198.5,
-          "proj": 211.0
+          "hrb": 78.5,
+          "proj": 86.4
         },
         {
           "id": "p_tracy",
           "player": "Tyrone Tracy Jr.",
           "team": "NYG",
           "stat": "Rush Yds",
-          "hrb": 55.5,
-          "proj": 51.0
+          "hrb": 62.5,
+          "proj": 68.0
+        },
+        {
+          "id": "p_arich",
+          "player": "Anthony Richardson",
+          "team": "IND",
+          "stat": "Pass Yds",
+          "hrb": 194.5,
+          "proj": 182.0
+        },
+        {
+          "id": "p_jtaylor",
+          "player": "Jonathan Taylor",
+          "team": "IND",
+          "stat": "Rush Yds",
+          "hrb": 81.5,
+          "proj": 88.2
         }
       ]
     },
@@ -411,60 +419,60 @@ window.QE_DATA = {
       "status": "pre",
       "away": "NE",
       "awayName": "New England Patriots",
-      "awayRec": "7-4",
+      "awayRec": "5-5",
       "awayColor": "#002244",
       "home": "LAC",
       "homeName": "Los Angeles Chargers",
-      "homeRec": "7-4",
+      "homeRec": "1-9",
       "homeColor": "#0080C6",
-      "hrbSpread": -3.5,
-      "hrbTotal": 43.5,
-      "hrbAwayML": 160,
-      "hrbHomeML": -190,
-      "modelSpread": -2.0,
-      "modelTotal": 44.9,
-      "modelHomeWP": 0.564,
-      "injuries": "NE: T. DeVito (Start QB), A.J. Brown (Active) \u2022 LAC: J. Herbert (Active)",
+      "hrbSpread": 2.5,
+      "hrbTotal": 36.5,
+      "hrbAwayML": -135,
+      "hrbHomeML": 115,
+      "modelSpread": 3.4,
+      "modelTotal": 35.2,
+      "modelHomeWP": 0.398,
+      "injuries": "NE: D. Maye (OUT), A.J. Brown (OUT), R. Doubs (OUT) \u2022 LAC: J. Herbert (OUT), K. Mitchell (OUT)",
       "props": [
-        {
-          "id": "p_ajb",
-          "player": "A.J. Brown",
-          "team": "NE",
-          "stat": "Rec Yds",
-          "hrb": 74.5,
-          "proj": 84.6
-        },
         {
           "id": "p_devito",
           "player": "Tommy DeVito",
           "team": "NE",
           "stat": "Pass Yds",
-          "hrb": 196.5,
-          "proj": 209.2
+          "hrb": 176.5,
+          "proj": 168.0
         },
         {
-          "id": "p_herbert",
-          "player": "Justin Herbert",
+          "id": "p_rstevenson",
+          "player": "Rhamondre Stevenson",
+          "team": "NE",
+          "stat": "Rush Yds",
+          "hrb": 51.5,
+          "proj": 46.2
+        },
+        {
+          "id": "p_dju",
+          "player": "DJ Uiagalelei",
           "team": "LAC",
           "stat": "Pass Yds",
-          "hrb": 248.5,
-          "proj": 241.0
+          "hrb": 169.5,
+          "proj": 161.4
+        },
+        {
+          "id": "p_ohampton",
+          "player": "Omarion Hampton",
+          "team": "LAC",
+          "stat": "Rush Yds",
+          "hrb": 74.5,
+          "proj": 86.2
         },
         {
           "id": "p_mcconkey",
           "player": "Ladd McConkey",
           "team": "LAC",
           "stat": "Rec Yds",
-          "hrb": 67.5,
-          "proj": 73.1
-        },
-        {
-          "id": "p_henderson",
-          "player": "TreVeyon Henderson",
-          "team": "NE",
-          "stat": "Rush Yds",
-          "hrb": 61.5,
-          "proj": 68.4
+          "hrb": 64.5,
+          "proj": 71.8
         }
       ]
     },
@@ -475,60 +483,60 @@ window.QE_DATA = {
       "status": "pre",
       "away": "WAS",
       "awayName": "Washington Commanders",
-      "awayRec": "7-4",
+      "awayRec": "4-5-1",
       "awayColor": "#5A1414",
       "home": "ARI",
       "homeName": "Arizona Cardinals",
-      "homeRec": "5-6",
+      "homeRec": "3-8",
       "homeColor": "#97233F",
-      "hrbSpread": 2.5,
-      "hrbTotal": 49.0,
-      "hrbAwayML": -140,
-      "hrbHomeML": 118,
-      "modelSpread": 4.2,
-      "modelTotal": 51.2,
-      "modelHomeWP": 0.365,
-      "injuries": "WAS: J. Daniels (Active) \u2022 ARI: M. Harrison Jr. (Active)",
+      "hrbSpread": 6.5,
+      "hrbTotal": 44.5,
+      "hrbAwayML": -275,
+      "hrbHomeML": 220,
+      "modelSpread": 8.1,
+      "modelTotal": 45.8,
+      "modelHomeWP": 0.266,
+      "injuries": "WAS: J. Daniels (Active) \u2022 ARI: C. Beck (OUT), J. Conner (IR), J. Love (IR), T. Benson (IR)",
       "props": [
         {
           "id": "p_jdaniels",
           "player": "Jayden Daniels",
           "team": "WAS",
           "stat": "Pass Yds",
-          "hrb": 236.5,
-          "proj": 252.8
+          "hrb": 238.5,
+          "proj": 256.8
         },
         {
-          "id": "p_mclaurin",
-          "player": "Terry McLaurin",
+          "id": "p_chig",
+          "player": "Chig Okonkwo",
           "team": "WAS",
           "stat": "Rec Yds",
-          "hrb": 68.5,
-          "proj": 76.4
+          "hrb": 46.5,
+          "proj": 54.4
         },
         {
-          "id": "p_mhj",
-          "player": "Marvin Harrison Jr.",
-          "team": "ARI",
-          "stat": "Rec Yds",
-          "hrb": 69.5,
-          "proj": 75.2
-        },
-        {
-          "id": "p_kmurray",
-          "player": "Kyler Murray",
+          "id": "p_jjohnson",
+          "player": "Josh Johnson",
           "team": "ARI",
           "stat": "Pass Yds",
-          "hrb": 224.5,
-          "proj": 218.0
+          "hrb": 172.5,
+          "proj": 161.0
         },
         {
           "id": "p_mcbride",
           "player": "Trey McBride",
           "team": "ARI",
           "stat": "Rec Yds",
-          "hrb": 66.5,
-          "proj": 74.0
+          "hrb": 62.5,
+          "proj": 71.0
+        },
+        {
+          "id": "p_tallgeier",
+          "player": "Tyler Allgeier",
+          "team": "ARI",
+          "stat": "Rush Yds",
+          "hrb": 44.5,
+          "proj": 41.2
         }
       ]
     },
@@ -539,52 +547,36 @@ window.QE_DATA = {
       "status": "pre",
       "away": "SEA",
       "awayName": "Seattle Seahawks",
-      "awayRec": "6-5",
+      "awayRec": "6-4",
       "awayColor": "#002244",
       "home": "SF",
       "homeName": "San Francisco 49ers",
-      "homeRec": "8-3",
+      "homeRec": "9-1",
       "homeColor": "#AA0000",
-      "hrbSpread": -5.5,
-      "hrbTotal": 47.0,
-      "hrbAwayML": 210,
-      "hrbHomeML": -255,
-      "modelSpread": -6.8,
-      "modelTotal": 48.6,
-      "modelHomeWP": 0.735,
-      "injuries": "SEA: K. Walker III (Active) \u2022 SF: C. McCaffrey (Active)",
+      "hrbSpread": -3.5,
+      "hrbTotal": 43.5,
+      "hrbAwayML": 155,
+      "hrbHomeML": -185,
+      "modelSpread": -4.6,
+      "modelTotal": 42.1,
+      "modelHomeWP": 0.652,
+      "injuries": "SEA: A. Lucas (OUT), Q. Nelson (OUT), J. Reed (OUT) \u2022 SF: B. Purdy (OUT), M. Evans (Q)",
       "props": [
         {
-          "id": "p_purdy",
-          "player": "Brock Purdy",
+          "id": "p_mjones",
+          "player": "Mac Jones",
           "team": "SF",
           "stat": "Pass Yds",
-          "hrb": 256.5,
-          "proj": 271.2
+          "hrb": 218.5,
+          "proj": 212.0
         },
         {
           "id": "p_cmc",
           "player": "Christian McCaffrey",
           "team": "SF",
           "stat": "Rush Yds",
-          "hrb": 78.5,
-          "proj": 86.4
-        },
-        {
-          "id": "p_jsn",
-          "player": "Jaxon Smith-Njigba",
-          "team": "SEA",
-          "stat": "Rec Yds",
-          "hrb": 74.5,
-          "proj": 82.0
-        },
-        {
-          "id": "p_kwalker",
-          "player": "Kenneth Walker III",
-          "team": "SEA",
-          "stat": "Rush Yds",
-          "hrb": 62.5,
-          "proj": 56.8
+          "hrb": 84.5,
+          "proj": 95.4
         },
         {
           "id": "p_kittle",
@@ -593,6 +585,30 @@ window.QE_DATA = {
           "stat": "Rec Yds",
           "hrb": 58.5,
           "proj": 65.4
+        },
+        {
+          "id": "p_sdarnold",
+          "player": "Sam Darnold",
+          "team": "SEA",
+          "stat": "Pass Yds",
+          "hrb": 234.5,
+          "proj": 228.0
+        },
+        {
+          "id": "p_jsn",
+          "player": "Jaxon Smith-Njigba",
+          "team": "SEA",
+          "stat": "Rec Yds",
+          "hrb": 78.5,
+          "proj": 86.2
+        },
+        {
+          "id": "p_zcharb",
+          "player": "Zach Charbonnet",
+          "team": "SEA",
+          "stat": "Rush Yds",
+          "hrb": 58.5,
+          "proj": 52.8
         }
       ]
     },
@@ -607,48 +623,64 @@ window.QE_DATA = {
       "awayColor": "#A5ACAF",
       "home": "CLE",
       "homeName": "Cleveland Browns",
-      "homeRec": "5-6",
+      "homeRec": "6-4",
       "homeColor": "#311D00",
-      "hrbSpread": -3.0,
-      "hrbTotal": 39.5,
-      "hrbAwayML": 135,
-      "hrbHomeML": -160,
-      "modelSpread": -4.4,
-      "modelTotal": 37.8,
-      "modelHomeWP": 0.648,
-      "injuries": "LV: B. Bowers (Active) \u2022 CLE: M. Garrett (Active)",
+      "hrbSpread": -3.5,
+      "hrbTotal": 43.5,
+      "hrbAwayML": 160,
+      "hrbHomeML": -190,
+      "modelSpread": -5.1,
+      "modelTotal": 45.2,
+      "modelHomeWP": 0.671,
+      "injuries": "LV: B. Bowers (Q), J. Powers-Johnson (OUT) \u2022 CLE: D. Barnett (OUT), D. Boston (Q)",
       "props": [
         {
-          "id": "p_bowers",
-          "player": "Brock Bowers",
-          "team": "LV",
-          "stat": "Rec Yds",
-          "hrb": 68.5,
-          "proj": 75.6
-        },
-        {
-          "id": "p_jeanty",
-          "player": "Ashton Jeanty",
-          "team": "LV",
-          "stat": "Rush Yds",
-          "hrb": 69.5,
-          "proj": 63.0
-        },
-        {
-          "id": "p_sanders",
-          "player": "Shedeur Sanders",
+          "id": "p_dwatson",
+          "player": "Deshaun Watson",
           "team": "CLE",
           "stat": "Pass Yds",
-          "hrb": 216.5,
-          "proj": 227.4
+          "hrb": 258.5,
+          "proj": 276.4
+        },
+        {
+          "id": "p_qjudkins",
+          "player": "Quinshon Judkins",
+          "team": "CLE",
+          "stat": "Rush Yds",
+          "hrb": 74.5,
+          "proj": 88.2
+        },
+        {
+          "id": "p_hfannin",
+          "player": "Harold Fannin Jr.",
+          "team": "CLE",
+          "stat": "Rec Yds",
+          "hrb": 56.5,
+          "proj": 64.8
         },
         {
           "id": "p_jeudy",
           "player": "Jerry Jeudy",
           "team": "CLE",
           "stat": "Rec Yds",
-          "hrb": 57.5,
-          "proj": 64.2
+          "hrb": 58.5,
+          "proj": 63.2
+        },
+        {
+          "id": "p_fmendoza",
+          "player": "Fernando Mendoza",
+          "team": "LV",
+          "stat": "Pass Yds",
+          "hrb": 218.5,
+          "proj": 226.0
+        },
+        {
+          "id": "p_bowers",
+          "player": "Brock Bowers",
+          "team": "LV",
+          "stat": "Rec Yds",
+          "hrb": 66.5,
+          "proj": 72.6
         }
       ]
     },
@@ -659,60 +691,76 @@ window.QE_DATA = {
       "status": "pre",
       "away": "CAR",
       "awayName": "Carolina Panthers",
-      "awayRec": "5-6",
+      "awayRec": "5-5",
       "awayColor": "#0085CA",
       "home": "TB",
       "homeName": "Tampa Bay Buccaneers",
-      "homeRec": "7-4",
+      "homeRec": "3-7",
       "homeColor": "#D50A0A",
-      "hrbSpread": -5.5,
-      "hrbTotal": 46.5,
-      "hrbAwayML": 205,
-      "hrbHomeML": -250,
-      "modelSpread": -7.3,
-      "modelTotal": 48.1,
-      "modelHomeWP": 0.752,
-      "injuries": "CAR: T. McMillan (Active) \u2022 TB: M. Evans (Active), B. Irving (Active)",
+      "hrbSpread": -3.0,
+      "hrbTotal": 45.5,
+      "hrbAwayML": 135,
+      "hrbHomeML": -160,
+      "modelSpread": -4.4,
+      "modelTotal": 46.8,
+      "modelHomeWP": 0.642,
+      "injuries": "CAR: T. Moton (IR), J. Horn (IR) \u2022 TB: B. Mayfield (Active), B. Irving (Active)",
       "props": [
         {
           "id": "p_baker",
           "player": "Baker Mayfield",
           "team": "TB",
           "stat": "Pass Yds",
-          "hrb": 252.5,
-          "proj": 268.5
+          "hrb": 248.5,
+          "proj": 264.5
         },
         {
           "id": "p_birving",
           "player": "Bucky Irving",
           "team": "TB",
           "stat": "Rush Yds",
-          "hrb": 71.5,
-          "proj": 81.4
+          "hrb": 72.5,
+          "proj": 82.4
         },
         {
-          "id": "p_mevans",
-          "player": "Mike Evans",
+          "id": "p_egbuka",
+          "player": "Emeka Egbuka",
           "team": "TB",
           "stat": "Rec Yds",
-          "hrb": 69.5,
-          "proj": 78.0
+          "hrb": 68.5,
+          "proj": 76.0
+        },
+        {
+          "id": "p_cotto",
+          "player": "Cade Otton",
+          "team": "TB",
+          "stat": "Rec Yds",
+          "hrb": 46.5,
+          "proj": 51.8
         },
         {
           "id": "p_byoung",
           "player": "Bryce Young",
           "team": "CAR",
           "stat": "Pass Yds",
-          "hrb": 214.5,
-          "proj": 205.2
+          "hrb": 212.5,
+          "proj": 199.2
+        },
+        {
+          "id": "p_chubbard",
+          "player": "Chuba Hubbard",
+          "team": "CAR",
+          "stat": "Rush Yds",
+          "hrb": 64.5,
+          "proj": 69.0
         },
         {
           "id": "p_tmcmillan",
           "player": "Tetairoa McMillan",
           "team": "CAR",
           "stat": "Rec Yds",
-          "hrb": 66.5,
-          "proj": 72.1
+          "hrb": 65.5,
+          "proj": 71.1
         }
       ]
     },
@@ -740,7 +788,7 @@ window.QE_DATA = {
       "modelSpread": 2.1,
       "modelTotal": 35.5,
       "modelHomeWP": 0.445,
-      "injuries": "DEN: J.K. Dobbins (Susp) \u2022 PIT: M. Rudolph (Started QB)",
+      "injuries": "DEN: T. Rapp (OUT) \u2022 PIT: A. Highsmith (OUT), M. Rudolph (Started QB)",
       "props": [
         {
           "id": "p_nix",
@@ -823,11 +871,11 @@ window.QE_DATA = {
       "status": "final",
       "away": "KC",
       "awayName": "Kansas City Chiefs",
-      "awayRec": "7-4",
+      "awayRec": "8-3",
       "awayColor": "#E31837",
       "home": "BUF",
       "homeName": "Buffalo Bills",
-      "homeRec": "9-2",
+      "homeRec": "10-1",
       "homeColor": "#00338D",
       "awayScore": 10,
       "homeScore": 13,
@@ -840,7 +888,7 @@ window.QE_DATA = {
       "modelSpread": -3.4,
       "modelTotal": 43.0,
       "modelHomeWP": 0.618,
-      "injuries": "BUF: DJ Moore (Active)",
+      "injuries": "KC: K. Walker III (OUT)",
       "props": []
     },
     {
@@ -850,11 +898,11 @@ window.QE_DATA = {
       "status": "final",
       "away": "PHI",
       "awayName": "Philadelphia Eagles",
-      "awayRec": "8-3",
+      "awayRec": "4-7",
       "awayColor": "#004C54",
       "home": "DAL",
       "homeName": "Dallas Cowboys",
-      "homeRec": "6-5",
+      "homeRec": "5-7",
       "homeColor": "#041E42",
       "awayScore": 39,
       "homeScore": 38,
@@ -867,7 +915,7 @@ window.QE_DATA = {
       "modelSpread": 1.8,
       "modelTotal": 51.0,
       "modelHomeWP": 0.452,
-      "injuries": "PHI: J. Milton III (Started QB) \u2022 DAL: D. Prescott (Active)",
+      "injuries": "PHI: J. Milton III (Started QB) \u2022 DAL: D. Prescott (Active), J. Ferguson (OUT)",
       "props": []
     },
     {
@@ -877,7 +925,7 @@ window.QE_DATA = {
       "status": "final",
       "away": "CHI",
       "awayName": "Chicago Bears",
-      "awayRec": "7-4",
+      "awayRec": "9-2",
       "awayColor": "#0B162A",
       "home": "DET",
       "homeName": "Detroit Lions",
@@ -894,7 +942,7 @@ window.QE_DATA = {
       "modelSpread": -3.8,
       "modelTotal": 53.2,
       "modelHomeWP": 0.62,
-      "injuries": "CHI: C. Williams (Active)",
+      "injuries": "DET: A. Hutchinson (IR), J. Campbell (IR)",
       "props": []
     },
     {
@@ -904,11 +952,11 @@ window.QE_DATA = {
       "status": "final",
       "away": "GB",
       "awayName": "Green Bay Packers",
-      "awayRec": "7-4",
+      "awayRec": "6-5",
       "awayColor": "#203731",
       "home": "LAR",
       "homeName": "Los Angeles Rams",
-      "homeRec": "8-3",
+      "homeRec": "7-4",
       "homeColor": "#003594",
       "awayScore": 13,
       "homeScore": 26,
@@ -929,7 +977,7 @@ window.QE_DATA = {
     {
       "id": "cfb_tex_tamu",
       "league": "CFB",
-      "time": "LIVE \u2022 HALFTIME",
+      "time": "Q3 0:41",
       "status": "live",
       "away": "TEX",
       "awayName": "#3 Texas Longhorns",
@@ -941,10 +989,10 @@ window.QE_DATA = {
       "homeRec": "4-7",
       "homeColor": "#500000",
       "homeEspnId": 245,
-      "awayScore": 10,
-      "homeScore": 3,
-      "awayYds": 127,
-      "homeYds": 115,
+      "awayScore": 13,
+      "homeScore": 6,
+      "awayYds": 181,
+      "homeYds": 165,
       "hrbSpread": 11.5,
       "hrbTotal": 48.5,
       "hrbAwayML": -465,
@@ -952,12 +1000,12 @@ window.QE_DATA = {
       "modelSpread": 13.8,
       "modelTotal": 45.2,
       "modelHomeWP": 0.165,
-      "injuries": "TEX: A. Manning (Active, 67 pass yds, 1 TD)"
+      "injuries": "TEX: A. Manning (117 pass yds, 1 TD) \u2022 TA&M: B. Hart (144 pass yds)"
     },
     {
       "id": "cfb_minn_wis",
       "league": "CFB",
-      "time": "LIVE \u2022 Q3 12:01",
+      "time": "Q4 14:07",
       "status": "live",
       "away": "MINN",
       "awayName": "Minnesota Golden Gophers",
@@ -969,10 +1017,10 @@ window.QE_DATA = {
       "homeRec": "7-4",
       "homeColor": "#C5050C",
       "homeEspnId": 275,
-      "awayScore": 3,
-      "homeScore": 21,
-      "awayYds": 69,
-      "homeYds": 298,
+      "awayScore": 5,
+      "homeScore": 28,
+      "awayYds": 86,
+      "homeYds": 396,
       "hrbSpread": -4.5,
       "hrbTotal": 43.5,
       "hrbAwayML": 165,
@@ -985,7 +1033,7 @@ window.QE_DATA = {
     {
       "id": "cfb_wvu_utah",
       "league": "CFB",
-      "time": "LIVE \u2022 Q1 9:01",
+      "time": "Q2 13:08",
       "status": "live",
       "away": "WVU",
       "awayName": "West Virginia Mountaineers",
@@ -993,14 +1041,14 @@ window.QE_DATA = {
       "awayColor": "#002855",
       "awayEspnId": 277,
       "home": "UTAH",
-      "homeName": "Utah Utes",
-      "homeRec": "8-3",
+      "homeName": "#2 Utah Utes",
+      "homeRec": "11-0",
       "homeColor": "#CC0000",
       "homeEspnId": 254,
       "awayScore": 0,
-      "homeScore": 7,
-      "awayYds": 14,
-      "homeYds": 40,
+      "homeScore": 24,
+      "awayYds": 94,
+      "homeYds": 215,
       "hrbSpread": -9.5,
       "hrbTotal": 49.5,
       "hrbAwayML": 285,
@@ -1285,7 +1333,7 @@ window.QE_DATA = {
       "awayColor": "#E00122",
       "awayEspnId": 2132,
       "home": "BYU",
-      "homeName": "BYU Cougars",
+      "homeName": "#10 BYU Cougars",
       "homeRec": "9-2",
       "homeColor": "#002E5D",
       "homeEspnId": 252,
@@ -1401,21 +1449,21 @@ window.QE_DATA = {
       "status": "pre",
       "away": "ASU",
       "awayName": "Arizona State Sun Devils",
-      "awayRec": "8-3",
+      "awayRec": "6-5",
       "awayColor": "#8C1D40",
       "awayEspnId": 9,
       "home": "ARIZ",
-      "homeName": "Arizona Wildcats",
-      "homeRec": "6-5",
+      "homeName": "#16 Arizona Wildcats",
+      "homeRec": "8-3",
       "homeColor": "#CC0033",
       "homeEspnId": 12,
-      "hrbSpread": 4.5,
+      "hrbSpread": -4.5,
       "hrbTotal": 55.5,
-      "hrbAwayML": -185,
-      "hrbHomeML": 155,
-      "modelSpread": 6.6,
+      "hrbAwayML": 155,
+      "hrbHomeML": -185,
+      "modelSpread": -6.2,
       "modelTotal": 57.0,
-      "modelHomeWP": 0.312,
+      "modelHomeWP": 0.692,
       "injuries": ""
     },
     {
@@ -1425,21 +1473,21 @@ window.QE_DATA = {
       "status": "pre",
       "away": "BAY",
       "awayName": "Baylor Bears",
-      "awayRec": "7-4",
+      "awayRec": "6-5",
       "awayColor": "#154734",
       "awayEspnId": 239,
       "home": "HOU",
-      "homeName": "Houston Cougars",
-      "homeRec": "5-6",
+      "homeName": "#18 Houston Cougars",
+      "homeRec": "8-3",
       "homeColor": "#C8102E",
       "homeEspnId": 248,
-      "hrbSpread": 3.5,
+      "hrbSpread": -3.5,
       "hrbTotal": 52.5,
-      "hrbAwayML": -165,
-      "hrbHomeML": 140,
-      "modelSpread": 5.2,
+      "hrbAwayML": 140,
+      "hrbHomeML": -165,
+      "modelSpread": -5.1,
       "modelTotal": 51.0,
-      "modelHomeWP": 0.354,
+      "modelHomeWP": 0.654,
       "injuries": ""
     },
     {
@@ -1533,12 +1581,12 @@ window.QE_DATA = {
       "status": "final",
       "away": "TCU",
       "awayName": "TCU Horned Frogs",
-      "awayRec": "6-6",
+      "awayRec": "5-7",
       "awayColor": "#4D1979",
       "awayEspnId": 2628,
       "home": "TTU",
-      "homeName": "Texas Tech Red Raiders",
-      "homeRec": "9-3",
+      "homeName": "#11 Texas Tech Red Raiders",
+      "homeRec": "11-1",
       "homeColor": "#CC0000",
       "homeEspnId": 2641,
       "awayScore": 27,

@@ -29,6 +29,8 @@
     alpha: 0.65,
     filter: "all",
     search: "",
+    autoLive: true,
+    pollTimer: null,
     perfLeague: "ALL",
     perfGame: "ALL",
     clvLeague: "ALL",
@@ -93,6 +95,9 @@
     const o = Number(odds);
     return o > 0 ? Number(stake) * (o / 100) : Number(stake) * (100 / (-o));
   }
+  function normName(str) {
+    return String(str || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  }
 
   // ---------- Game Analytics ----------
   function getSigma(league) { return league === "CFB" ? 14.5 : 13.45; }
@@ -118,8 +123,7 @@
     const bestMLOdds = bestMLSide === "home" ? g.hrbHomeML : g.hrbAwayML;
     const bestMLWP = bestMLSide === "home" ? blendHomeWP : blendAwayWP;
 
-    // Spread cover probability
-    const spreadDiff = (g.hrbSpread - blendSpread); // positive favors home covering hrbSpread
+    const spreadDiff = (g.hrbSpread - blendSpread);
     const homeCoverP = normCdf(spreadDiff / sigma);
     const awayCoverP = 1 - homeCoverP;
     const bestSpreadSide = homeCoverP >= awayCoverP ? "home" : "away";
@@ -128,7 +132,6 @@
     const bestSpreadTeam = bestSpreadSide === "home" ? g.home : g.away;
     const bestSpreadLine = bestSpreadSide === "home" ? g.hrbSpread : -g.hrbSpread;
 
-    // Total over/under probability
     const totDiff = blendTotal - g.hrbTotal;
     const overP = normCdf(totDiff / (sigma * 0.95));
     const underP = 1 - overP;
@@ -217,7 +220,11 @@
     const games = getGames(state.league);
     const q = state.search.trim().toLowerCase();
 
-    const filtered = games.filter(g => {
+    // Sort: LIVE first, then PRE, then FINAL
+    const rank = { live: 0, pre: 1, final: 2 };
+    const sorted = [...games].sort((a, b) => (rank[a.status] ?? 1) - (rank[b.status] ?? 1));
+
+    const filtered = sorted.filter(g => {
       const m = computeGameMetrics(g);
       if (state.filter === "evml" && (g.status === "final" || m.bestMLEdge < 1.5)) return false;
       if (state.filter === "active" && g.status === "final") return false;
@@ -239,7 +246,7 @@
       const isLive = g.status === "live";
       const isFinal = g.status === "final";
       const statusCls = isLive ? "status-live" : (isFinal ? "status-final" : "status-pre");
-      const statusTxt = isLive ? `🔴 ${g.time}` : g.time;
+      const statusTxt = isLive ? `🔴 LIVE • ${g.time}` : g.time;
 
       const awaySpread = fmtSpread(-g.hrbSpread);
       const homeSpread = fmtSpread(g.hrbSpread);
@@ -349,8 +356,8 @@
     const m = computeGameMetrics(g);
 
     document.getElementById("modalTitleWrap").innerHTML = `
-      <h3>${g.awayName} @ ${g.homeName}</h3>
-      <div class="muted small">${g.league} • ${g.time} • Hard Rock Bet Exclusive</div>
+      <h3>${g.awayName} @ ${g.homeName} ${(g.status === "live" || g.status === "final") ? `(${g.awayScore}–${g.homeScore})` : ""}</h3>
+      <div class="muted small">${g.league} • ${g.status === "live" ? "🔴 LIVE " : ""}${g.time} • Hard Rock Bet Exclusive</div>
     `;
 
     const tabsEl = document.getElementById("modalTabs");
@@ -360,19 +367,25 @@
         <button class="nav-tab ${state.activeModalTab === "model" ? "active" : ""}" data-act="modal-tab" data-mtab="model">📊 Model &amp; Line Moves</button>
       `;
     } else {
-      tabsEl.innerHTML = `
-        <button class="nav-tab active" data-act="modal-tab" data-mtab="model">📊 Model &amp; Line Moves</button>
-      `;
+      tabsEl.innerHTML = `<button class="nav-tab active" data-act="modal-tab" data-mtab="model">📊 Model &amp; Line Moves</button>`;
     }
 
     const body = document.getElementById("modalBody");
     if (state.activeModalTab === "props" && g.league === "NFL") {
+      const syncBar = `
+        <div class="modal-sync-bar">
+          <span class="muted">Pull live active players &amp; exact yardage lines directly from Hard Rock Bet + live ESPN boxscore stats.</span>
+          <div style="display:flex;gap:6px;">
+            <button class="mini-btn hrb-btn" data-act="pull-game-props" data-gid="${g.id}">⚡ Pull Live HRB Props</button>
+            ${g.espnEventId ? `<button class="mini-btn" data-act="pull-game-box" data-gid="${g.id}">🔄 Live Boxscore</button>` : ""}
+          </div>
+        </div>
+      `;
       if (!g.props || !g.props.length) {
-        body.innerHTML = `<p class="muted">No player props loaded for this matchup. Click <strong>⚡ Sync HRB</strong> to pull live Hard Rock Bet props.</p>`;
+        body.innerHTML = syncBar + `<p class="muted">No player props loaded yet. Tap <strong>⚡ Pull Live HRB Props</strong> above to fetch Hard Rock Bet's active board for this game.</p>`;
         return;
       }
-      body.innerHTML = `
-        <p class="muted small" style="margin-top:0;">Tap any <strong>HRB Line</strong> box to override with your live Hard Rock Bet number—Edge % and Kelly sizing recalculate and persist automatically.</p>
+      body.innerHTML = syncBar + `
         <div class="props-grid">
           ${g.props.map(p => {
             const hrbLine = state.propEdits[p.id] !== undefined ? Number(state.propEdits[p.id]) : p.hrb;
@@ -383,17 +396,17 @@
             const edge = (winP - 0.5238) * 100;
             const actualHtml = p.actual !== undefined ? `
               <div style="margin-top:4px;">
-                <div class="yard-labels"><span>Actual: <strong>${p.actual}</strong> ${p.stat}</span><span>Line: ${hrbLine}</span></div>
+                <div class="yard-labels"><span>Live/Final: <strong>${p.actual}</strong> ${p.stat}</span><span>Line: ${hrbLine}</span></div>
                 <div class="prog-track"><div class="prog-fill" style="width:${Math.min(100, Math.round((p.actual / Math.max(1, hrbLine)) * 100))}%"></div></div>
               </div>` : "";
             return `
-              <div class="prop-card">
+              <div class="prop-card ${p.fromLiveHrb ? "live-hrb" : ""}">
                 <div class="prop-top">
                   <div class="prop-player">
-                    <span class="monogram" style="background:${p.team === g.home ? g.homeColor : g.awayColor}">${p.team}</span>
+                    <span class="monogram" style="background:${p.team === g.home ? g.homeColor : g.awayColor}">${p.team || "NFL"}</span>
                     <div>
-                      <div style="font-weight:800;font-size:13px;">${p.player}</div>
-                      <div class="muted" style="font-size:11px;">${p.team} • ${p.stat}</div>
+                      <div style="font-weight:800;font-size:13px;">${p.player}${p.fromLiveHrb ? `<span class="hrb-live-tag">HRB LIVE</span>` : ""}</div>
+                      <div class="muted" style="font-size:11px;">${p.team || "Active"} • ${p.stat}</div>
                     </div>
                   </div>
                   ${edgeBadge(edge, lean)}
@@ -414,7 +427,7 @@
                 </div>
                 ${actualHtml}
                 <div style="display:flex;justify-content:flex-end;gap:6px;">
-                  <button class="mini-btn" data-act="add-slip" data-league="NFL" data-game="${g.away} @ ${g.home}" data-market="Player Prop" data-pick="${p.player} ${lean} ${hrbLine} ${p.stat}" data-odds="-110" data-prob="${winP.toFixed(4)}">+ Slip</button>
+                  <button class="mini-btn" data-act="add-slip" data-league="NFL" data-game="${g.away} @ ${g.home}" data-market="Player Prop" data-pick="${p.player} ${lean} ${hrbLine} ${p.stat}" data-odds="${p.odds || -110}" data-prob="${winP.toFixed(4)}">+ Slip</button>
                 </div>
               </div>
             `;
@@ -497,11 +510,7 @@
     const altTotal = Number(document.getElementById("mcAltTotal").value);
     const sigma = getSigma(g.league);
     const N = 10000;
-
-    // Mean home/away scores from blended spread & total
-    const meanMargin = -m.blendSpread; // home - away
-    const meanHome = (m.blendTotal + meanMargin) / 2;
-    const meanAway = (m.blendTotal - meanMargin) / 2;
+    const meanMargin = -m.blendSpread;
 
     let homeWin = 0, homeCov = 0, overHit = 0, cov3 = 0, cov7 = 0, sumH = 0, sumA = 0;
     for (let i = 0; i < N; i++) {
@@ -546,14 +555,11 @@
 
   // ---------- Render: Performance Tracker (Separate NFL & CFB) ----------
   function renderPerf() {
-    // Sync active league pill styling
     document.querySelectorAll('[data-act="perf-league"]').forEach(b => {
       b.classList.toggle("active", b.dataset.league === state.perfLeague);
     });
 
     const leagueFiltered = state.perf.filter(p => state.perfLeague === "ALL" || p.league === state.perfLeague);
-
-    // Populate game dropdown based on selected league
     const gameSel = document.getElementById("perfGameFilter");
     const games = [...new Set(leagueFiltered.map(p => p.game))];
     if (state.perfGame !== "ALL" && !games.includes(state.perfGame)) state.perfGame = "ALL";
@@ -561,7 +567,6 @@
       games.map(gm => `<option value="${gm}" ${gm === state.perfGame ? "selected" : ""}>${gm}</option>`).join("");
 
     const list = leagueFiltered.filter(p => state.perfGame === "ALL" || p.game === state.perfGame);
-
     let wins = 0, losses = 0, pushes = 0, pend = 0, netUnits = 0, risked = 0;
     const curve = [0];
     const byMarket = {};
@@ -590,7 +595,6 @@
     const hitRate = graded ? (wins / graded) * 100 : 0;
     const roi = risked ? (netUnits / risked) * 100 : 0;
 
-    // Separate NFL vs CFB quick summary
     const nflGraded = state.perf.filter(p => p.league === "NFL" && (p.result === "W" || p.result === "L"));
     const nflW = nflGraded.filter(p => p.result === "W").length;
     const nflU = nflGraded.reduce((s, p) => s + unitProfit(p.odds, p.stake, p.result), 0);
@@ -627,7 +631,6 @@
       </div>
     `;
 
-    // Sub-market table
     const mRows = Object.entries(byMarket).map(([k, v]) => {
       const g = v.w + v.l;
       const pct = g ? ((v.w / g) * 100).toFixed(1) : "0.0";
@@ -643,7 +646,6 @@
       <tbody>${mRows || `<tr><td colspan="4" class="muted">No picks in this filter</td></tr>`}</tbody>
     `;
 
-    // Pick Log table
     document.getElementById("perfLogCount").textContent = `Showing ${list.length} picks`;
     document.getElementById("perfLogTable").innerHTML = `
       <thead><tr><th>League</th><th>Game</th><th>Market</th><th>Pick</th><th>Odds</th><th>Units</th><th>Grade</th><th></th></tr></thead>
@@ -667,7 +669,6 @@
         }).join("")}
       </tbody>
     `;
-
     drawPerfChart(curve);
   }
 
@@ -684,14 +685,12 @@
     const range = maxV - minV || 1;
     const xStep = (W - pad * 2) / Math.max(1, points.length - 1);
 
-    // Zero line
     const yZero = H - pad - ((0 - minV) / range) * (H - pad * 2);
     ctx.strokeStyle = "rgba(148,163,184,0.28)";
     ctx.setLineDash([4, 4]);
     ctx.beginPath(); ctx.moveTo(pad, yZero); ctx.lineTo(W - pad, yZero); ctx.stroke();
     ctx.setLineDash([]);
 
-    // Curve
     ctx.strokeStyle = "#10b981";
     ctx.lineWidth = 2.5;
     ctx.beginPath();
@@ -702,7 +701,6 @@
     });
     ctx.stroke();
 
-    // End label
     const last = points[points.length - 1] || 0;
     ctx.fillStyle = last >= 0 ? "#34d399" : "#f87171";
     ctx.font = "bold 12px sans-serif";
@@ -792,13 +790,66 @@
     `;
   }
 
-  // ---------- Live Sync: ESPN Scoreboard + Auto-Discovery ----------
-  async function syncLiveScores() {
+  // ---------- REAL-TIME ESPN BOXSCORE & PLAYER STAT SYNC ----------
+  async function syncGameBoxscore(g) {
+    if (!g || !g.espnEventId) return;
+    const sportPath = g.league === "CFB" ? "college-football" : "nfl";
+    try {
+      const res = await fetch(`https://site.api.espn.com/apis/site/v2/sports/football/${sportPath}/summary?event=${g.espnEventId}`);
+      if (!res.ok) return;
+      const sum = await res.json();
+
+      // Update live team total yards
+      if (sum.boxscore && sum.boxscore.teams) {
+        sum.boxscore.teams.forEach(t => {
+          const abbr = t.team && t.team.abbreviation;
+          const ydsStat = (t.statistics || []).find(s => s.name === "totalYards");
+          if (ydsStat && ydsStat.displayValue) {
+            const val = parseInt(ydsStat.displayValue, 10);
+            if (!Number.isNaN(val)) {
+              if (abbr === g.home) g.homeYds = val;
+              else if (abbr === g.away) g.awayYds = val;
+            }
+          }
+        });
+      }
+
+      // Update live NFL player prop actual yards from ESPN boxscore
+      if (g.league === "NFL" && g.props && g.props.length && sum.boxscore && sum.boxscore.players) {
+        const liveMap = {}; // key: normName + "|" + statType
+        sum.boxscore.players.forEach(teamBlock => {
+          (teamBlock.statistics || []).forEach(cat => {
+            const catName = (cat.name || "").toLowerCase();
+            const statLabel = catName === "passing" ? "Pass Yds" : (catName === "rushing" ? "Rush Yds" : (catName === "receiving" ? "Rec Yds" : null));
+            if (!statLabel) return;
+            const ydsIdx = (cat.labels || []).findIndex(l => l.toUpperCase() === "YDS");
+            if (ydsIdx === -1) return;
+            (cat.athletes || []).forEach(a => {
+              const pname = a.athlete && a.athlete.displayName;
+              const val = parseInt((a.stats || [])[ydsIdx], 10);
+              if (pname && !Number.isNaN(val)) {
+                liveMap[`${normName(pname)}|${statLabel}`] = val;
+              }
+            });
+          });
+        });
+
+        g.props.forEach(p => {
+          const k = `${normName(p.player)}|${p.stat}`;
+          if (liveMap[k] !== undefined) p.actual = liveMap[k];
+        });
+      }
+    } catch (_) {}
+  }
+
+  // ---------- REAL-TIME ESPN SCOREBOARD + AUTO-DISCOVERY ----------
+  async function syncLiveScores(silent) {
     const btn = document.getElementById("btnSyncLive");
-    btn.textContent = "⏳ Syncing...";
+    if (!silent && btn) btn.textContent = "⏳ Syncing...";
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 6000);
+    const timer = setTimeout(() => ctrl.abort(), 6500);
     let updated = 0, added = 0;
+    const liveToBoxSync = [];
 
     try {
       const [nflRes, cfbRes] = await Promise.allSettled([
@@ -820,27 +871,39 @@
           const stType = ev.status && ev.status.type ? ev.status.type : {};
           const status = stType.completed ? "final" : (stType.state === "in" ? "live" : "pre");
           const timeLbl = stType.shortDetail || "Scheduled";
+          const hRec = homeC.records && homeC.records[0] ? homeC.records[0].summary : "";
+          const aRec = awayC.records && awayC.records[0] ? awayC.records[0].summary : "";
 
-          let existing = targetArr.find(g => (g.home === hAbbr && g.away === aAbbr) || g.homeName.includes(homeC.team.shortDisplayName));
+          let existing = targetArr.find(g =>
+            (g.home === hAbbr && g.away === aAbbr) ||
+            (g.homeName.toLowerCase().includes((homeC.team.shortDisplayName || "").toLowerCase()) &&
+             g.awayName.toLowerCase().includes((awayC.team.shortDisplayName || "").toLowerCase()))
+          );
+
           if (existing) {
+            existing.espnEventId = ev.id;
             existing.status = status;
             existing.time = timeLbl;
+            if (hRec) existing.homeRec = hRec;
+            if (aRec) existing.awayRec = aRec;
             if (status !== "pre") {
               existing.homeScore = Number(homeC.score || 0);
               existing.awayScore = Number(awayC.score || 0);
             }
+            if (status === "live") liveToBoxSync.push(existing);
             updated++;
           } else {
-            // Auto-Discovery: append any missing game
-            targetArr.push({
+            const newG = {
               id: `${league.toLowerCase()}_${aAbbr.toLowerCase()}_${hAbbr.toLowerCase()}`,
-              league, time: timeLbl, status,
-              away: aAbbr, awayName: awayC.team.displayName, awayRec: "", awayColor: "#" + (awayC.team.color || "334155"), awayEspnId: awayC.team.id,
-              home: hAbbr, homeName: homeC.team.displayName, homeRec: "", homeColor: "#" + (homeC.team.color || "334155"), homeEspnId: homeC.team.id,
+              espnEventId: ev.id, league, time: timeLbl, status,
+              away: aAbbr, awayName: awayC.team.displayName, awayRec: aRec, awayColor: "#" + (awayC.team.color || "334155"), awayEspnId: awayC.team.id,
+              home: hAbbr, homeName: homeC.team.displayName, homeRec: hRec, homeColor: "#" + (homeC.team.color || "334155"), homeEspnId: homeC.team.id,
               awayScore: Number(awayC.score || 0), homeScore: Number(homeC.score || 0),
               hrbSpread: -3.0, hrbTotal: 47.5, hrbAwayML: 130, hrbHomeML: -155,
               modelSpread: -3.0, modelTotal: 47.5, modelHomeWP: 0.56, injuries: "", props: []
-            });
+            };
+            targetArr.push(newG);
+            if (status === "live") liveToBoxSync.push(newG);
             added++;
           }
         });
@@ -849,18 +912,93 @@
       processFeed(nflRes, state.nflGames, "NFL");
       processFeed(cfbRes, state.cfbGames, "CFB");
 
-      document.getElementById("syncStatus").textContent = `Live Synced • ${new Date().toLocaleTimeString()}`;
-      showToast(`ESPN Sync: ${updated} updated, ${added} auto-discovered`);
+      // Fetch real-time boxscore yards & live player stats for active live games (up to 6 at once)
+      if (liveToBoxSync.length) {
+        await Promise.allSettled(liveToBoxSync.slice(0, 6).map(g => syncGameBoxscore(g)));
+      }
+
+      document.getElementById("syncStatus").textContent = `🟢 Live • ${new Date().toLocaleTimeString()}`;
+      if (!silent) showToast(`Live Sync: ${updated} updated, ${added} discovered`);
       renderGames();
+      if (!document.getElementById("matchupModal").classList.contains("hidden")) renderModal();
     } catch (_) {
-      showToast("Live ESPN sync timed out — using verified snapshot");
+      document.getElementById("syncStatus").textContent = `Snapshot • ${DATA.snapshotTime}`;
+      if (!silent) showToast("Live ESPN sync timed out — using verified snapshot");
     } finally {
       clearTimeout(timer);
-      btn.textContent = "🔄 Sync Live";
+      if (!silent && btn) btn.textContent = "🔄 Sync Now";
     }
   }
 
-  // ---------- Live Sync: Hard Rock Bet via The Odds API ----------
+  // ---------- REAL-TIME HARD ROCK BET GAME LINES + PLAYER PROPS ----------
+  const MARKET_TO_STAT = {
+    player_pass_yds: "Pass Yds",
+    player_rush_yds: "Rush Yds",
+    player_reception_yds: "Rec Yds"
+  };
+
+  async function pullSingleGameHrbProps(g) {
+    if (!state.apiKey || !g || g.league !== "NFL") return 0;
+    try {
+      // Ensure we have the Odds API eventId for this game
+      if (!g.oddsEventId) {
+        const listRes = await fetch(`https://api.the-odds-api.com/v4/sports/americanfootball_nfl/events?apiKey=${encodeURIComponent(state.apiKey)}`);
+        if (listRes.ok) {
+          const evs = await listRes.json();
+          const match = evs.find(ev =>
+            ev.home_team.toLowerCase().includes(g.homeName.split(" ").pop().toLowerCase()) &&
+            ev.away_team.toLowerCase().includes(g.awayName.split(" ").pop().toLowerCase())
+          );
+          if (match) g.oddsEventId = match.id;
+        }
+      }
+      if (!g.oddsEventId) return 0;
+
+      const url = `https://api.the-odds-api.com/v4/sports/americanfootball_nfl/events/${g.oddsEventId}/odds?apiKey=${encodeURIComponent(state.apiKey)}&regions=us2,us&markets=player_pass_yds,player_rush_yds,player_reception_yds&oddsFormat=american&bookmakers=hardrockbet,hardrockbet_fl`;
+      const res = await fetch(url);
+      if (!res.ok) return 0;
+      const evData = await res.json();
+      const bm = (evData.bookmakers || []).find(b => b.key.includes("hardrock"));
+      if (!bm || !bm.markets) return 0;
+
+      const existingProps = g.props || [];
+      const freshProps = [];
+      const seen = new Set();
+
+      bm.markets.forEach(mk => {
+        const stat = MARKET_TO_STAT[mk.key];
+        if (!stat) return;
+        (mk.outcomes || []).forEach(o => {
+          if (o.name !== "Over" || !o.description || o.point === undefined) return;
+          const key = `${normName(o.description)}|${stat}`;
+          if (seen.has(key)) return;
+          seen.add(key);
+
+          const prev = existingProps.find(p => `${normName(p.player)}|${p.stat}` === key);
+          freshProps.push({
+            id: prev ? prev.id : `hrb_${normName(o.description)}_${mk.key}`,
+            player: o.description,
+            team: prev ? prev.team : "",
+            stat,
+            hrb: Number(o.point),
+            proj: prev ? prev.proj : Number((Number(o.point) * 1.035).toFixed(1)),
+            odds: o.price || -110,
+            actual: prev ? prev.actual : undefined,
+            fromLiveHrb: true
+          });
+        });
+      });
+
+      if (freshProps.length) {
+        g.props = freshProps; // Replace with active, live HRB roster props so injured/wrong-team players vanish
+        return freshProps.length;
+      }
+      return 0;
+    } catch (_) {
+      return 0;
+    }
+  }
+
   async function syncHardRockOdds() {
     if (!state.apiKey) {
       document.getElementById("apiModal").classList.remove("hidden");
@@ -872,7 +1010,7 @@
     const url = `https://api.the-odds-api.com/v4/sports/${sportKey}/odds/?apiKey=${encodeURIComponent(state.apiKey)}&regions=us2,us&markets=h2h,spreads,totals&oddsFormat=american&bookmakers=hardrockbet,hardrockbet_fl`;
 
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 7500);
+    const timer = setTimeout(() => ctrl.abort(), 8000);
 
     try {
       const res = await fetch(url, { signal: ctrl.signal });
@@ -880,6 +1018,7 @@
       const events = await res.json();
       const target = getGames(state.league);
       let matched = 0;
+      const propTargets = [];
 
       events.forEach(ev => {
         const bm = (ev.bookmakers || []).find(b => b.key.includes("hardrock"));
@@ -889,6 +1028,7 @@
           ev.away_team.toLowerCase().includes(x.awayName.split(" ").pop().toLowerCase())
         );
         if (!g) return;
+        g.oddsEventId = ev.id;
 
         bm.markets.forEach(mk => {
           if (mk.key === "h2h") {
@@ -905,21 +1045,41 @@
           }
         });
         matched++;
+        if (g.league === "NFL" && g.status !== "final") propTargets.push(g);
       });
 
-      document.getElementById("syncStatus").textContent = `HRB Odds Synced (${matched} ${state.league} games)`;
-      showToast(`Hard Rock Bet synced: ${matched} ${state.league} games updated`);
+      // Pull live HRB player props for up to 6 upcoming NFL games
+      let propsSynced = 0;
+      if (state.league === "NFL" && propTargets.length) {
+        const counts = await Promise.all(propTargets.slice(0, 6).map(g => pullSingleGameHrbProps(g)));
+        propsSynced = counts.reduce((a, b) => a + b, 0);
+      }
+
+      const msg = state.league === "NFL"
+        ? `HRB Synced: ${matched} games & ${propsSynced} live player props`
+        : `HRB Synced: ${matched} CFB games`;
+      document.getElementById("syncStatus").textContent = msg;
+      showToast(msg);
       renderGames();
+      if (!document.getElementById("matchupModal").classList.contains("hidden")) renderModal();
     } catch (err) {
-      showToast(`HRB API sync failed (${err.message}) — keeping baseline lines`);
+      showToast(`HRB API sync failed (${err.message}) — keeping verified lines`);
     } finally {
       clearTimeout(timer);
       btn.textContent = "⚡ Sync HRB";
     }
   }
 
+  function startAutoLive() {
+    clearInterval(state.pollTimer);
+    if (!state.autoLive) return;
+    state.pollTimer = setInterval(() => {
+      if (!document.hidden) syncLiveScores(true);
+    }, 30000);
+  }
+
   // ---------- Document-Level Event Delegation ----------
-  document.addEventListener("click", e => {
+  document.addEventListener("click", async e => {
     const el = e.target.closest("[data-act]");
     if (!el) return;
     const act = el.dataset.act;
@@ -940,6 +1100,11 @@
       state.filter = el.dataset.filter;
       document.querySelectorAll('[data-act="set-filter"]').forEach(b => b.classList.toggle("active", b.dataset.filter === state.filter));
       renderGames();
+    } else if (act === "toggle-autolive") {
+      state.autoLive = !state.autoLive;
+      el.classList.toggle("on", state.autoLive);
+      el.textContent = state.autoLive ? "🟢 Live: 30s" : "⏸ Live: Off";
+      if (state.autoLive) { syncLiveScores(true); startAutoLive(); } else clearInterval(state.pollTimer);
     } else if (act === "add-ml") {
       e.stopPropagation();
       const g = findGameById(el.dataset.gid);
@@ -960,6 +1125,20 @@
       showToast(`Added ${el.dataset.pick} to Kelly Slip`);
     } else if (act === "open-game") {
       openGameModal(el.dataset.gid);
+    } else if (act === "pull-game-props") {
+      const g = findGameById(el.dataset.gid);
+      if (!g) return;
+      el.textContent = "⏳ Pulling...";
+      const cnt = await pullSingleGameHrbProps(g);
+      renderModal();
+      showToast(cnt ? `Loaded ${cnt} live Hard Rock Bet props for ${g.away} @ ${g.home}` : "No live HRB props posted yet for this game");
+    } else if (act === "pull-game-box") {
+      const g = findGameById(el.dataset.gid);
+      if (!g) return;
+      el.textContent = "⏳ Updating...";
+      await syncGameBoxscore(g);
+      renderModal();
+      showToast(`Updated live ESPN boxscore for ${g.away} @ ${g.home}`);
     } else if (act === "close-modal" || (act === "close-modal-bg" && e.target.id === "matchupModal")) {
       document.getElementById("matchupModal").classList.add("hidden");
     } else if (act === "modal-tab") {
@@ -1044,7 +1223,7 @@
       renderSlip();
       showToast("Slip picks logged to Performance Tracker as Pending");
     } else if (act === "sync-live") {
-      syncLiveScores();
+      syncLiveScores(false);
     } else if (act === "sync-hrb") {
       document.getElementById("apiModal").classList.add("hidden");
       syncHardRockOdds();
@@ -1119,7 +1298,6 @@
     }
   });
 
-  // Capturing error handler for ESPN logo monogram fallbacks
   document.addEventListener("error", e => {
     const img = e.target;
     if (img.tagName === "IMG" && img.dataset.fallbackAbbr) {
@@ -1131,8 +1309,10 @@
     }
   }, true);
 
-  // ---------- Init ----------
+  // ---------- Init & Immediate Real-Time Sync ----------
   renderGames();
   renderSlip();
   populateMcSelect();
+  syncLiveScores(true);
+  startAutoLive();
 })();
