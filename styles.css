@@ -355,3 +355,90 @@ body {
 .gh-btn { background: linear-gradient(135deg, #0369a1, #0284c7); border-color: #38bdf8; color: #fff; }
 .gh-btn:hover { filter: brightness(1.1); }
 .modal-divider { border: none; border-top: 1px solid var(--border); margin: 14px 0; }
+
+/* v4.6 High-Contrast Pick Distinction */
+.spot-card { border-top: 3px solid var(--border); }
+.spot-card.mkt-spread { border-top-color: #10b981; }
+.spot-card.mkt-moneyline { border-top-color: #a855f7; }
+.spot-card.mkt-total { border-top-color: #38bdf8; }
+.spot-pick { font-size: 15px; color: #ffffff; letter-spacing: 0.15px; }
+.spot-mkt-tag {
+  font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 4px; text-transform: uppercase;
+}
+.mkt-spread .spot-mkt-tag { background: rgba(16, 185, 129, 0.18); color: #34d399; }
+.mkt-moneyline .spot-mkt-tag { background: rgba(168, 85, 247, 0.22); color: #d8b4fe; }
+.mkt-total .spot-mkt-tag { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
+
+.team-row.is-pick-side {
+  background: rgba(16, 185, 129, 0.08);
+  border-radius: 6px;
+  padding: 3px 6px;
+  margin: 0 -6px;
+}
+.pick-star {
+  font-size: 9px; font-weight: 800; color: #34d399;
+  background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(16, 185, 129, 0.45);
+  padding: 1px 5px; border-radius: 4px; margin-left: 5px; flex-shrink: 0;
+}
+
+.picks-panel {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 7px;
+}
+.pick-box {
+  background: #0f172a; border: 1px solid var(--border); border-left: 3px solid var(--border);
+  border-radius: 7px; padding: 6px 8px; display: flex; flex-direction: column; gap: 4px;
+}
+.pick-box.is-play.pick-ats {
+  border-color: rgba(16, 185, 129, 0.45); border-left: 3px solid #10b981;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(15, 23, 42, 0.95));
+}
+.pick-box.is-play.pick-ou {
+  border-color: rgba(56, 189, 248, 0.45); border-left: 3px solid #38bdf8;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(15, 23, 42, 0.95));
+}
+.pick-box.is-pass {
+  opacity: 0.62; border-style: dashed;
+}
+.pick-box-top {
+  display: flex; justify-content: space-between; align-items: center; font-size: 9.5px;
+  font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted);
+}
+.pick-box.is-play.pick-ats .pick-box-top { color: #6ee7b7; }
+.pick-box.is-play.pick-ou .pick-box-top { color: #7dd3fc; }
+.pick-box-main {
+  display: flex; justify-content: space-between; align-items: center; gap: 4px;
+}
+.pick-label {
+  font-size: 13px; font-weight: 800; color: #ffffff; letter-spacing: 0.1px;
+}
+.pick-box.is-pass .pick-label { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+.pick-add-btn {
+  background: rgba(255, 255, 255, 0.08); color: #fff; border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 2px 7px; border-radius: 5px; font-size: 10px; font-weight: 800; cursor: pointer;
+}
+.pick-add-btn:hover { background: var(--accent); color: #0b0f17; border-color: var(--accent); }
+
+/* Enhanced Moneyline Strip */
+.ml-strip.has-ev {
+  border-color: rgba(168, 85, 247, 0.55); border-left: 3px solid #a855f7;
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.14), rgba(25, 34, 53, 0.95));
+}
+.ml-pick-pill {
+  background: #a855f7; color: #fff; font-weight: 800; font-size: 11px;
+  padding: 2px 7px; border-radius: 5px; letter-spacing: 0.2px;
+}
+
+/* Prop Card Pick Banner */
+.prop-pick-banner {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 6px 9px; border-radius: 6px; font-weight: 800; font-size: 12.5px;
+}
+.prop-pick-banner.lean-over {
+  background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.48); color: #6ee7b7;
+}
+.prop-pick-banner.lean-under {
+  background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.48); color: #7dd3fc;
+}
+.prop-pick-banner.lean-pass {
+  background: rgba(148, 163, 184, 0.1); border: 1px dashed var(--border); color: var(--muted); font-size: 11.5px;
+}

@@ -255,16 +255,19 @@
 
     document.getElementById("spotLeagueTag").textContent = `(${state.league} • Active Games)`;
     const strip = document.getElementById("spotlightStrip");
-    strip.innerHTML = top6.map(o => `
-      <div class="spot-card">
-        <div class="spot-top"><span>${o.matchup}</span><span>${o.market}</span></div>
+    strip.innerHTML = top6.map(o => {
+      const mktCls = "mkt-" + o.market.toLowerCase();
+      return `
+      <div class="spot-card ${mktCls}">
+        <div class="spot-top"><span>${o.matchup}</span><span class="spot-mkt-tag">${o.market}</span></div>
         <div class="spot-pick">${o.pick} <span class="muted">(${fmtOdds(o.odds)})</span></div>
         <div class="spot-bottom">
           ${edgeBadge(o.edge, "EV")}
           <button class="mini-btn" data-act="add-slip" data-league="${o.league}" data-game="${o.matchup}" data-market="${o.market}" data-pick="${o.pick}" data-odds="${o.odds}" data-prob="${o.prob.toFixed(4)}">+ Slip</button>
         </div>
       </div>
-    `).join("");
+    `;
+    }).join("");
   }
 
   // ---------- Render: Games Board ----------
@@ -315,6 +318,42 @@
           </div>`;
       }
 
+      const hasAtsPlay = !isFinal && m.bestSpreadEdge >= 1.5;
+      const hasTotPlay = !isFinal && m.bestTotEdge >= 1.5;
+      const hasMlPlay = !isFinal && m.bestMLEdge >= 1.5;
+      const awayIsPick = hasAtsPlay && m.bestSpreadTeam === g.away;
+      const homeIsPick = hasAtsPlay && m.bestSpreadTeam === g.home;
+
+      const atsPickStr = `${m.bestSpreadTeam} ${fmtSpread(m.bestSpreadLine)}`;
+      const totPickStr = `${m.bestTotSide.toUpperCase()} ${g.hrbTotal}`;
+
+      let picksPanelHtml = "";
+      if (!isFinal) {
+        picksPanelHtml = `
+          <div class="picks-panel">
+            <div class="pick-box pick-ats ${hasAtsPlay ? "is-play" : "is-pass"}">
+              <div class="pick-box-top">
+                <span>${hasAtsPlay ? "🎯 SPREAD PICK" : "SPREAD"}</span>
+                <span>${hasAtsPlay ? `+${m.bestSpreadEdge.toFixed(1)}%` : "PASS"}</span>
+              </div>
+              <div class="pick-box-main">
+                <span class="pick-label">${hasAtsPlay ? atsPickStr : `Lean ${atsPickStr}`}</span>
+                ${hasAtsPlay ? `<button class="pick-add-btn" data-act="add-slip" data-league="${g.league}" data-game="${g.away} @ ${g.home}" data-market="Spread" data-pick="${atsPickStr}" data-odds="-110" data-prob="${m.bestSpreadP.toFixed(4)}">+ Slip</button>` : ""}
+              </div>
+            </div>
+            <div class="pick-box pick-ou ${hasTotPlay ? "is-play" : "is-pass"}">
+              <div class="pick-box-top">
+                <span>${hasTotPlay ? "🎯 TOTAL PICK" : "TOTAL"}</span>
+                <span>${hasTotPlay ? `+${m.bestTotEdge.toFixed(1)}%` : "PASS"}</span>
+              </div>
+              <div class="pick-box-main">
+                <span class="pick-label">${hasTotPlay ? totPickStr : `Lean ${totPickStr}`}</span>
+                ${hasTotPlay ? `<button class="pick-add-btn" data-act="add-slip" data-league="${g.league}" data-game="${g.away} @ ${g.home}" data-market="Total" data-pick="${m.bestTotSide} ${g.hrbTotal}" data-odds="-110" data-prob="${m.bestTotP.toFixed(4)}">+ Slip</button>` : ""}
+              </div>
+            </div>
+          </div>`;
+      }
+
       let mlStripHtml = "";
       if (isFinal) {
         const winner = (g.homeScore > g.awayScore) ? g.home : g.away;
@@ -328,15 +367,15 @@
           </div>`;
       } else {
         mlStripHtml = `
-          <div class="ml-strip">
+          <div class="ml-strip ${hasMlPlay ? "has-ev" : ""}">
             <div class="ml-odds">
-              <span class="ml-tag ${m.bestMLSide === "away" && m.bestMLEdge >= 1.5 ? "best" : ""}">${g.away} ${fmtOdds(g.hrbAwayML)}</span>
-              <span class="ml-tag ${m.bestMLSide === "home" && m.bestMLEdge >= 1.5 ? "best" : ""}">${g.home} ${fmtOdds(g.hrbHomeML)}</span>
-              <span class="muted">Win ${(m.bestMLWP * 100).toFixed(0)}% (Fair ${fmtOdds(probToAmerican(m.bestMLWP))})</span>
+              ${hasMlPlay
+                ? `<span class="ml-pick-pill">ML PICK: ${m.bestMLTeam} ${fmtOdds(m.bestMLOdds)}</span><span class="muted">Win ${(m.bestMLWP * 100).toFixed(0)}% • +${m.bestMLEdge.toFixed(1)}%</span>`
+                : `<span class="ml-tag">${g.away} ${fmtOdds(g.hrbAwayML)}</span><span class="ml-tag">${g.home} ${fmtOdds(g.hrbHomeML)}</span><span class="muted">Fair ${fmtOdds(probToAmerican(m.bestMLWP))}</span>`
+              }
             </div>
             <div class="ml-actions">
-              ${edgeBadge(m.bestMLEdge, "ML")}
-              <button class="mini-btn" data-act="add-ml" data-gid="${g.id}">+ ML</button>
+              ${hasMlPlay ? `<button class="pick-add-btn" data-act="add-ml" data-gid="${g.id}">+ ML</button>` : `<span class="edge-badge edge-pass">ML PASS</span>`}
             </div>
           </div>`;
       }
@@ -351,11 +390,12 @@
             <span class="muted">HRB O/U ${g.hrbTotal} • Model ${m.blendTotal.toFixed(1)}</span>
           </div>
 
-          <div class="team-row">
+          <div class="team-row ${awayIsPick ? "is-pick-side" : ""}">
             <div class="team-left">
               ${renderLogoImg(logoUrl(g, "away"), g.away, g.awayColor)}
               <span class="team-name">${g.awayName}</span>
               <span class="team-rec">${g.awayRec || ""}</span>
+              ${awayIsPick ? `<span class="pick-star">★ PICK</span>` : ""}
             </div>
             <div class="team-right">
               <span class="line-chip">${awaySpread}</span>
@@ -363,11 +403,12 @@
             </div>
           </div>
 
-          <div class="team-row">
+          <div class="team-row ${homeIsPick ? "is-pick-side" : ""}">
             <div class="team-left">
               ${renderLogoImg(logoUrl(g, "home"), g.home, g.homeColor)}
               <span class="team-name">${g.homeName}</span>
               <span class="team-rec">${g.homeRec || ""}</span>
+              ${homeIsPick ? `<span class="pick-star">★ PICK</span>` : ""}
             </div>
             <div class="team-right">
               <span class="line-chip">${homeSpread}</span>
@@ -376,12 +417,12 @@
           </div>
 
           ${yardHtml}
+          ${picksPanelHtml}
           ${mlStripHtml}
           ${injHtml}
 
           <div class="card-foot">
             <span>Model: ${g.home} ${fmtSpread(m.blendSpread.toFixed(1))}</span>
-            <span>${edgeBadge(m.bestSpreadEdge, m.bestSpreadTeam)}</span>
             <span>${propNote}</span>
           </div>
         </article>
@@ -453,6 +494,8 @@
                 <div class="yard-labels"><span>Live/Final: <strong>${p.actual}</strong> ${p.stat}</span><span>Line: ${hrbLine}</span></div>
                 <div class="prog-track"><div class="prog-fill" style="width:${Math.min(100, Math.round((p.actual / Math.max(1, hrbLine)) * 100))}%"></div></div>
               </div>` : "";
+            const isPropPlay = edge >= 1.5;
+            const bannerCls = isPropPlay ? (lean === "OVER" ? "lean-over" : "lean-under") : "lean-pass";
             return `
               <div class="prop-card ${p.fromLiveHrb ? "live-hrb" : ""}">
                 <div class="prop-top">
@@ -464,6 +507,10 @@
                     </div>
                   </div>
                   ${edgeBadge(edge, lean)}
+                </div>
+                <div class="prop-pick-banner ${bannerCls}">
+                  <span>${isPropPlay ? `🎯 PICK: ${lean} ${hrbLine} ${p.stat}` : `⚖️ PASS (${lean} ${hrbLine})`}</span>
+                  <span>${isPropPlay ? `+${edge.toFixed(1)}% EV` : ""}</span>
                 </div>
                 <div class="prop-nums">
                   <div class="prop-box">
@@ -908,6 +955,14 @@
   }
 
   // ---------- REAL-TIME ESPN SCOREBOARD + AUTO-DISCOVERY ----------
+  function getRollingCfbUrl() {
+    const now = new Date();
+    const fmt = d => d.getFullYear().toString() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
+    const start = new Date(now.getTime() - 4 * 86400000);
+    const end = new Date(now.getTime() + 3 * 86400000);
+    return `https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&limit=200&dates=${fmt(start)}-${fmt(end)}`;
+  }
+
   async function syncLiveScores(silent) {
     const btn = document.getElementById("btnSyncLive");
     if (!silent && btn) btn.textContent = "⏳ Syncing...";
@@ -919,7 +974,7 @@
     try {
       const [nflRes, cfbRes] = await Promise.allSettled([
         fetch("https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard", { signal: ctrl.signal }).then(r => r.json()),
-        fetch("https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&limit=100", { signal: ctrl.signal }).then(r => r.json())
+        fetch(getRollingCfbUrl(), { signal: ctrl.signal }).then(r => r.json())
       ]);
 
       const processFeed = (res, targetArr, league) => {

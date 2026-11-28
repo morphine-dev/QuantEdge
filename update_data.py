@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """
-QuantEdge Pro v4.5 — Automated Cloud Data Updater
+QuantEdge Pro v4.6 — Automated Cloud Data Updater
 Runs via GitHub Actions (scheduled + manual workflow_dispatch) to refresh:
   1. NFL & CFB schedules, live/final scores, team records & Auto-Discovery from ESPN
+     - Uses a 7-day rolling CFB window (4 days back -> 3 days ahead, limit=200)
+       so completed games from earlier in the week are never dropped.
   2. Live Hard Rock Bet spreads, totals, moneylines & active NFL player props from The Odds API
   3. Automatic grading of pending Performance Tracker picks once games go FINAL
 """
@@ -10,14 +12,20 @@ Runs via GitHub Actions (scheduled + manual workflow_dispatch) to refresh:
 import json
 import os
 import re
-import sys
 import urllib.request
 import urllib.parse
 from datetime import datetime, timezone, timedelta
 
 DATA_FILE = "data.js"
+ET_NOW = datetime.now(timezone.utc) - timedelta(hours=5)
+CFB_START = (ET_NOW - timedelta(days=4)).strftime("%Y%m%d")
+CFB_END = (ET_NOW + timedelta(days=3)).strftime("%Y%m%d")
+
 ESPN_NFL_URL = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard"
-ESPN_CFB_URL = "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&limit=100"
+ESPN_CFB_URL = (
+    f"https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard"
+    f"?groups=80&limit=200&dates={CFB_START}-{CFB_END}"
+)
 ODDS_BASE = "https://api.the-odds-api.com/v4/sports"
 
 MARKET_TO_STAT = {
@@ -28,7 +36,7 @@ MARKET_TO_STAT = {
 
 
 def fetch_json(url, timeout=15):
-    req = urllib.request.Request(url, headers={"User-Agent": "QuantEdgePro/4.5"})
+    req = urllib.request.Request(url, headers={"User-Agent": "QuantEdgePro/4.6"})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return json.loads(resp.read().decode("utf-8"))
 
@@ -51,7 +59,7 @@ def load_data_js():
 def save_data_js(payload):
     et_now = datetime.now(timezone.utc) - timedelta(hours=5)
     payload["snapshotTime"] = et_now.strftime("%b %d, %Y • %I:%M %p ET").replace(" 0", " ")
-    out = "/* QuantEdge Pro v4.5 — Auto-Updated Slate, HRB Odds, ESPN Headshots & Perf Baseline */\n"
+    out = "/* QuantEdge Pro v4.6 — Auto-Updated Slate, HRB Odds, ESPN Headshots & Perf Baseline */\n"
     out += "window.QE_DATA = " + json.dumps(payload, indent=2) + ";\n"
     with open(DATA_FILE, "w", encoding="utf-8") as f:
         f.write(out)
@@ -209,7 +217,6 @@ def sync_hrb_odds(api_key, sport_key, target_games, league, pull_props=False):
         if pull_props and g.get("status") != "final":
             prop_candidates.append(g)
 
-    # Pull live HRB player props for up to 6 upcoming NFL games
     for g in prop_candidates[:6]:
         ev_id = g.get("oddsEventId")
         if not ev_id:
@@ -269,7 +276,6 @@ def sync_hrb_odds(api_key, sport_key, target_games, league, pull_props=False):
 
 
 def auto_grade_pending(payload):
-    """Auto-grade any PEND picks in perfBaseline whose game is now FINAL."""
     finals = {}
     for g in payload.get("nflGames", []) + payload.get("cfbGames", []):
         if g.get("status") == "final" and g.get("homeScore") is not None and g.get("awayScore") is not None:
@@ -326,6 +332,7 @@ def main():
     payload = load_data_js()
     api_key = os.environ.get("ODDS_API_KEY") or payload.get("defaultApiKey", "")
 
+    print(f"CFB Rolling Window: {CFB_START} -> {CFB_END}")
     nfl_u, nfl_a = sync_espn_scoreboard(ESPN_NFL_URL, payload["nflGames"], "NFL")
     cfb_u, cfb_a = sync_espn_scoreboard(ESPN_CFB_URL, payload["cfbGames"], "CFB")
     print(f"ESPN Sync -> NFL: {nfl_u} updated, {nfl_a} added | CFB: {cfb_u} updated, {cfb_a} added")
