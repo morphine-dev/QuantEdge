@@ -1,6 +1,6 @@
-/* QuantEdge Pro v4.4 — Verified 2026 Rosters, ESPN Headshots & Blend-Tagged Perf Baseline */
+/* QuantEdge Pro v4.5 — Auto-Updated Slate, HRB Odds, ESPN Headshots & Perf Baseline */
 window.QE_DATA = {
-  "version": "4.4",
+  "version": "4.5",
   "snapshotTime": "Nov 27, 2026 \u2022 10:39 PM ET",
   "defaultApiKey": "83c9af42fb9a5f0fc23a9347f7a4a925",
   "nflGames": [

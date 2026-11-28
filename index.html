@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>QuantEdge Pro v4.4 — Real-Time Hard Rock Bet Quant Terminal</title>
+  <title>QuantEdge Pro v4.5 — Real-Time Hard Rock Bet Quant Terminal</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -12,7 +12,7 @@
       <div class="brand">
         <span class="brand-logo">QE</span>
         <div>
-          <div class="brand-title">QuantEdge Pro <span class="ver-badge">v4.4</span></div>
+          <div class="brand-title">QuantEdge Pro <span class="ver-badge">v4.5</span></div>
           <div class="brand-sub">Hard Rock Bet Exclusive • Real-Time Live Engine</div>
         </div>
       </div>
@@ -34,6 +34,7 @@
         <button class="action-btn live-toggle on" data-act="toggle-autolive" id="btnAutoLive" title="Auto-refresh scores, clock &amp; boxscores every 30s">🟢 Live: 30s</button>
         <button class="action-btn hrb-btn" data-act="sync-hrb" id="btnSyncHrb">⚡ Sync HRB</button>
         <button class="action-btn" data-act="sync-live" id="btnSyncLive">🔄 Sync Now</button>
+        <button class="action-btn gh-btn" data-act="rebuild-gh" id="btnRebuildGh" title="Trigger GitHub Actions to rebuild data.js in the cloud">🚀 Rebuild Data</button>
         <button class="action-btn icon-only" data-act="open-api" title="Odds API Settings">🔑 API</button>
         <button class="action-btn slip-btn" data-act="toggle-slip">🎫 Slip <span class="badge-cnt" id="slipCount">0</span></button>
       </div>
@@ -236,6 +237,22 @@
         <div class="modal-actions">
           <button class="action-btn hrb-btn" data-act="save-api">Save Key</button>
           <button class="action-btn" data-act="sync-hrb">Save &amp; Sync HRB</button>
+        </div>
+
+        <hr class="modal-divider" />
+        <h4 style="margin:0 0 6px;font-size:13px;">🚀 GitHub Cloud Auto-Updater</h4>
+        <p class="muted small" style="margin-top:0;">Trigger <code>update_data.py</code> via GitHub Actions right from this app. Saved only in your browser's localStorage.</p>
+        <label class="stack-lbl">
+          <span>GitHub Repo (<code>username/repo</code>)</span>
+          <input type="text" id="ghRepoInput" placeholder="e.g. jasonjohnson/quantedge-pro" />
+        </label>
+        <label class="stack-lbl">
+          <span>Fine-Grained PAT (Actions: Read &amp; Write)</span>
+          <input type="password" id="ghTokenInput" placeholder="github_pat_..." />
+        </label>
+        <div class="modal-actions">
+          <button class="action-btn gh-btn" data-act="save-gh">Save GitHub Settings</button>
+          <button class="action-btn" data-act="rebuild-gh">🚀 Trigger Cloud Rebuild</button>
         </div>
       </div>
     </div>

@@ -350,3 +350,8 @@ body {
   width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
   font-size: 11px; font-weight: 800; color: #fff; flex-shrink: 0; border: 1.5px solid rgba(255,255,255,0.18);
 }
+
+/* GitHub Rebuild Button & Modal Divider */
+.gh-btn { background: linear-gradient(135deg, #0369a1, #0284c7); border-color: #38bdf8; color: #fff; }
+.gh-btn:hover { filter: brightness(1.1); }
+.modal-divider { border: none; border-top: 1px solid var(--border); margin: 14px 0; }

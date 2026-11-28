@@ -9,7 +9,8 @@
     HEADSHOTS: "qe_espn_headshots_v1",
     CLV: "qe_clv_v42",
     SLIP: "qe_slip_v42",
-    BANKROLL: "qe_bankroll_v42"
+    BANKROLL: "qe_bankroll_v42",
+    GH_CFG: "qe_gh_cfg_v1"
   };
 
   const safeStore = {
@@ -41,6 +42,7 @@
     bankroll: safeStore.get(STORE_KEYS.BANKROLL, 1000),
     kellyFrac: 0.25,
     apiKey: safeStore.get(STORE_KEYS.API_KEY, DATA.defaultApiKey),
+    ghCfg: safeStore.get("qe_gh_cfg_v1", { repo: "", token: "", branch: "main" }),
     propEdits: safeStore.get(STORE_KEYS.PROP_EDITS, {}),
     perf: safeStore.get(STORE_KEYS.PERF, null) || JSON.parse(JSON.stringify(DATA.perfBaseline)),
     clv: safeStore.get(STORE_KEYS.CLV, null) || JSON.parse(JSON.stringify(DATA.clvBaseline)),
@@ -1133,6 +1135,60 @@
     }
   }
 
+
+  // ---------- GITHUB ACTIONS CLOUD REBUILD (workflow_dispatch) ----------
+  function detectGitHubRepo() {
+    if (state.ghCfg && state.ghCfg.repo) return state.ghCfg.repo;
+    const host = window.location.hostname || "";
+    if (host.endsWith(".github.io")) {
+      const owner = host.replace(".github.io", "");
+      const seg = (window.location.pathname || "/").split("/").filter(Boolean)[0] || "";
+      if (owner && seg) return `${owner}/${seg}`;
+    }
+    return "";
+  }
+
+  async function triggerGitHubRebuild() {
+    const repo = (state.ghCfg && state.ghCfg.repo ? state.ghCfg.repo : detectGitHubRepo()).trim();
+    const token = (state.ghCfg && state.ghCfg.token ? state.ghCfg.token : "").trim();
+    if (!repo || !token) {
+      document.getElementById("apiKeyInput").value = state.apiKey;
+      document.getElementById("ghRepoInput").value = repo;
+      document.getElementById("ghTokenInput").value = token;
+      document.getElementById("apiModal").classList.remove("hidden");
+      showToast("Enter your GitHub repo & Fine-Grained PAT to enable 1-tap rebuild");
+      return;
+    }
+
+    const btn = document.getElementById("btnRebuildGh");
+    if (btn) btn.textContent = "🚀 Dispatching...";
+    try {
+      const url = `https://api.github.com/repos/${repo}/actions/workflows/update.yml/dispatches`;
+      const res = await fetch(url, {
+        method: "POST",
+        headers: {
+          "Accept": "application/vnd.github+json",
+          "Authorization": `Bearer ${token}`,
+          "X-GitHub-Api-Version": "2022-11-28",
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ ref: state.ghCfg.branch || "main" })
+      });
+      if (res.status === 204 || res.ok) {
+        document.getElementById("syncStatus").textContent = "🚀 Cloud Rebuild Triggered (~45s)";
+        showToast("GitHub Actions rebuild started! Refresh in ~45–60s for fresh data.js.");
+      } else {
+        const errTxt = await res.text();
+        showToast(`GitHub Error (${res.status}): check repo name & Actions Write PAT`);
+        console.warn("GitHub dispatch failed:", res.status, errTxt);
+      }
+    } catch (err) {
+      showToast(`GitHub request failed: ${err.message}`);
+    } finally {
+      if (btn) btn.textContent = "🚀 Rebuild Data";
+    }
+  }
+
   function startAutoLive() {
     clearInterval(state.pollTimer);
     if (!state.autoLive) return;
@@ -1292,7 +1348,28 @@
       syncHardRockOdds();
     } else if (act === "open-api") {
       document.getElementById("apiKeyInput").value = state.apiKey;
+      document.getElementById("ghRepoInput").value = detectGitHubRepo();
+      document.getElementById("ghTokenInput").value = (state.ghCfg && state.ghCfg.token) || "";
       document.getElementById("apiModal").classList.remove("hidden");
+    } else if (act === "save-gh") {
+      state.ghCfg = {
+        repo: document.getElementById("ghRepoInput").value.trim().replace(/^https?:\/\/github\.com\//, "").replace(/\/$/, ""),
+        token: document.getElementById("ghTokenInput").value.trim(),
+        branch: "main"
+      };
+      safeStore.set(STORE_KEYS.GH_CFG, state.ghCfg);
+      showToast("GitHub Cloud Rebuild settings saved");
+    } else if (act === "rebuild-gh") {
+      if (!document.getElementById("apiModal").classList.contains("hidden")) {
+        const rVal = document.getElementById("ghRepoInput").value.trim().replace(/^https?:\/\/github\.com\//, "").replace(/\/$/, "");
+        const tVal = document.getElementById("ghTokenInput").value.trim();
+        if (rVal || tVal) {
+          state.ghCfg = { repo: rVal, token: tVal, branch: "main" };
+          safeStore.set(STORE_KEYS.GH_CFG, state.ghCfg);
+        }
+        document.getElementById("apiModal").classList.add("hidden");
+      }
+      triggerGitHubRebuild();
     } else if (act === "close-api" || (act === "close-api-bg" && e.target.id === "apiModal")) {
       document.getElementById("apiModal").classList.add("hidden");
     } else if (act === "save-api") {
