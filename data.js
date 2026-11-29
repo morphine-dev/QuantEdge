@@ -1,7 +1,7 @@
 /* QuantEdge Pro v4.8 — Auto-Updated Slate, HRB Odds, ESPN Headshots & Perf Baseline */
 window.QE_DATA = {
   "version": "4.8",
-  "snapshotTime": "Nov 28, 2026 \u2022 7:13 PM ET",
+  "snapshotTime": "Nov 28, 2026 \u2022 7:15 PM ET",
   "defaultApiKey": "83c9af42fb9a5f0fc23a9347f7a4a925",
   "nflGames": [
     {
@@ -747,7 +747,7 @@ window.QE_DATA = {
           "stat": "Rec Yds",
           "hrb": 29.5,
           "proj": 30.5,
-          "odds": -115,
+          "odds": -120,
           "fromLiveHrb": true
         },
         {
@@ -2373,8 +2373,8 @@ window.QE_DATA = {
       "homeEspnId": 142,
       "hrbSpread": 2.5,
       "hrbTotal": 69.5,
-      "hrbAwayML": -160,
-      "hrbHomeML": 120,
+      "hrbAwayML": -155,
+      "hrbHomeML": 115,
       "modelSpread": 4.4,
       "modelTotal": 46.2,
       "modelHomeWP": 0.37,
