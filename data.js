@@ -1,21 +1,21 @@
 /* QuantEdge Pro v4.8 — Auto-Updated Slate, HRB Odds, ESPN Headshots & Perf Baseline */
 window.QE_DATA = {
   "version": "4.8",
-  "snapshotTime": "Nov 29, 2026 \u2022 12:18 PM ET",
+  "snapshotTime": "Nov 29, 2026 \u2022 7:17 PM ET",
   "defaultApiKey": "83c9af42fb9a5f0fc23a9347f7a4a925",
   "nflGames": [
     {
       "id": "nfl_no_cin",
       "league": "NFL",
-      "time": "11/29 - 1:00 PM EST",
-      "status": "pre",
+      "time": "Final",
+      "status": "final",
       "away": "NO",
       "awayName": "New Orleans Saints",
-      "awayRec": "3-7",
+      "awayRec": "3-8",
       "awayColor": "#D3BC8D",
       "home": "CIN",
       "homeName": "Cincinnati Bengals",
-      "homeRec": "7-3",
+      "homeRec": "8-3",
       "homeColor": "#FB4F14",
       "hrbSpread": -9.5,
       "hrbTotal": 47.5,
@@ -232,20 +232,22 @@ window.QE_DATA = {
         }
       ],
       "espnEventId": "401873087",
-      "oddsEventId": "f7d3ae7a8fe2438cef7d7d7bc67e31db"
+      "oddsEventId": "f7d3ae7a8fe2438cef7d7d7bc67e31db",
+      "homeScore": 19,
+      "awayScore": 9
     },
     {
       "id": "nfl_bal_hou",
       "league": "NFL",
-      "time": "11/29 - 1:00 PM EST",
-      "status": "pre",
+      "time": "Final/OT",
+      "status": "final",
       "away": "BAL",
       "awayName": "Baltimore Ravens",
-      "awayRec": "4-7",
+      "awayRec": "4-8",
       "awayColor": "#241773",
       "home": "HOU",
       "homeName": "Houston Texans",
-      "homeRec": "4-6",
+      "homeRec": "5-6",
       "homeColor": "#03202F",
       "hrbSpread": -6.5,
       "hrbTotal": 47.5,
@@ -483,20 +485,22 @@ window.QE_DATA = {
         }
       ],
       "espnEventId": "401873085",
-      "oddsEventId": "60d0c074801985c1062795362a24200e"
+      "oddsEventId": "60d0c074801985c1062795362a24200e",
+      "homeScore": 26,
+      "awayScore": 23
     },
     {
       "id": "nfl_atl_min",
       "league": "NFL",
-      "time": "11/29 - 1:00 PM EST",
-      "status": "pre",
+      "time": "Final",
+      "status": "final",
       "away": "ATL",
       "awayName": "Atlanta Falcons",
-      "awayRec": "3-7",
+      "awayRec": "3-8",
       "awayColor": "#A71930",
       "home": "MIN",
       "homeName": "Minnesota Vikings",
-      "homeRec": "7-3",
+      "homeRec": "8-3",
       "homeColor": "#4F2683",
       "hrbSpread": -6.5,
       "hrbTotal": 41.0,
@@ -695,20 +699,22 @@ window.QE_DATA = {
         }
       ],
       "espnEventId": "401873084",
-      "oddsEventId": "6a05021bdb6bab24b9bb381ffff10f0c"
+      "oddsEventId": "6a05021bdb6bab24b9bb381ffff10f0c",
+      "homeScore": 28,
+      "awayScore": 14
     },
     {
       "id": "nfl_ten_jax",
       "league": "NFL",
-      "time": "11/29 - 1:00 PM EST",
-      "status": "pre",
+      "time": "Final",
+      "status": "final",
       "away": "TEN",
       "awayName": "Tennessee Titans",
-      "awayRec": "1-9",
+      "awayRec": "1-10",
       "awayColor": "#4B92DB",
       "home": "JAX",
       "homeName": "Jacksonville Jaguars",
-      "homeRec": "7-3",
+      "homeRec": "8-3",
       "homeColor": "#006778",
       "hrbSpread": -14.0,
       "hrbTotal": 47.5,
@@ -955,20 +961,22 @@ window.QE_DATA = {
         }
       ],
       "espnEventId": "401873090",
-      "oddsEventId": "81a8fee5b649a3ad5ad59e9528f2f376"
+      "oddsEventId": "81a8fee5b649a3ad5ad59e9528f2f376",
+      "homeScore": 37,
+      "awayScore": 20
     },
     {
       "id": "nfl_nyj_mia",
       "league": "NFL",
-      "time": "11/29 - 1:00 PM EST",
-      "status": "pre",
+      "time": "Final",
+      "status": "final",
       "away": "NYJ",
       "awayName": "New York Jets",
-      "awayRec": "3-8",
+      "awayRec": "4-8",
       "awayColor": "#125740",
       "home": "MIA",
       "homeName": "Miami Dolphins",
-      "homeRec": "1-9",
+      "homeRec": "1-10",
       "homeColor": "#008E97",
       "hrbSpread": 6.0,
       "hrbTotal": 40.0,
@@ -1184,20 +1192,22 @@ window.QE_DATA = {
         }
       ],
       "espnEventId": "401873089",
-      "oddsEventId": "5ea0e3ea5944b0ad5169f21c0787b331"
+      "oddsEventId": "5ea0e3ea5944b0ad5169f21c0787b331",
+      "homeScore": 12,
+      "awayScore": 23
     },
     {
       "id": "nfl_nyg_ind",
       "league": "NFL",
-      "time": "11/29 - 1:00 PM EST",
-      "status": "pre",
+      "time": "Final",
+      "status": "final",
       "away": "NYG",
       "awayName": "New York Giants",
-      "awayRec": "6-3-1",
+      "awayRec": "7-3-1",
       "awayColor": "#0B2265",
       "home": "IND",
       "homeName": "Indianapolis Colts",
-      "homeRec": "3-8",
+      "homeRec": "3-9",
       "homeColor": "#002C5F",
       "hrbSpread": 4.5,
       "hrbTotal": 42.0,
@@ -1394,20 +1404,22 @@ window.QE_DATA = {
         }
       ],
       "espnEventId": "401873088",
-      "oddsEventId": "e9da808e36e1b7475698a57465ad4519"
+      "oddsEventId": "e9da808e36e1b7475698a57465ad4519",
+      "homeScore": 30,
+      "awayScore": 34
     },
     {
       "id": "nfl_ne_lac",
       "league": "NFL",
-      "time": "11/29 - 4:05 PM EST",
-      "status": "pre",
+      "time": "Final",
+      "status": "final",
       "away": "NE",
       "awayName": "New England Patriots",
-      "awayRec": "5-5",
+      "awayRec": "6-5",
       "awayColor": "#002244",
       "home": "LAC",
       "homeName": "Los Angeles Chargers",
-      "homeRec": "1-9",
+      "homeRec": "1-10",
       "homeColor": "#0080C6",
       "hrbSpread": 3.0,
       "hrbTotal": 36.0,
@@ -1463,13 +1475,15 @@ window.QE_DATA = {
         }
       ],
       "espnEventId": "401873093",
-      "oddsEventId": "c64ceba13ede564e8658693e3171e7f9"
+      "oddsEventId": "c64ceba13ede564e8658693e3171e7f9",
+      "homeScore": 10,
+      "awayScore": 35
     },
     {
       "id": "nfl_was_ari",
       "league": "NFL",
-      "time": "11/29 - 4:25 PM EST",
-      "status": "pre",
+      "time": "1:49 - 4th",
+      "status": "live",
       "away": "WAS",
       "awayName": "Washington Commanders",
       "awayRec": "4-5-1",
@@ -1479,7 +1493,7 @@ window.QE_DATA = {
       "homeRec": "3-8",
       "homeColor": "#97233F",
       "hrbSpread": 6.5,
-      "hrbTotal": 42.0,
+      "hrbTotal": 44.5,
       "hrbAwayML": -325,
       "hrbHomeML": 260,
       "modelSpread": 8.1,
@@ -1534,13 +1548,15 @@ window.QE_DATA = {
         }
       ],
       "espnEventId": "401873092",
-      "oddsEventId": "69a1dbe9de3d3212c3a7a55be5d204ab"
+      "oddsEventId": "69a1dbe9de3d3212c3a7a55be5d204ab",
+      "homeScore": 17,
+      "awayScore": 27
     },
     {
       "id": "nfl_sea_sf",
       "league": "NFL",
-      "time": "11/29 - 4:25 PM EST",
-      "status": "pre",
+      "time": "3:04 - 4th",
+      "status": "live",
       "away": "SEA",
       "awayName": "Seattle Seahawks",
       "awayRec": "6-4",
@@ -1549,72 +1565,154 @@ window.QE_DATA = {
       "homeName": "San Francisco 49ers",
       "homeRec": "9-1",
       "homeColor": "#AA0000",
-      "hrbSpread": 1.0,
-      "hrbTotal": 40.5,
-      "hrbAwayML": -120,
-      "hrbHomeML": 100,
+      "hrbSpread": -2.5,
+      "hrbTotal": 42.5,
+      "hrbAwayML": 165,
+      "hrbHomeML": -220,
       "modelSpread": -4.6,
       "modelTotal": 42.1,
       "modelHomeWP": 0.652,
       "injuries": "SEA: A. Lucas (OUT), Q. Nelson (OUT), J. Reed (OUT) \u2022 SF: B. Purdy (OUT), M. Evans (Q)",
       "props": [
         {
+          "id": "p_sdarnold",
+          "player": "Sam Darnold",
+          "team": "SEA",
+          "stat": "Pass Yds",
+          "hrb": 253.5,
+          "proj": 228.0,
+          "odds": -115,
+          "fromLiveHrb": true,
+          "espnId": 3912547
+        },
+        {
           "id": "p_mjones",
           "player": "Mac Jones",
           "team": "SF",
           "stat": "Pass Yds",
-          "hrb": 218.5,
+          "hrb": 225.5,
           "proj": 212.0,
+          "odds": -115,
+          "fromLiveHrb": true,
           "espnId": 4241464
-        },
-        {
-          "id": "p_cmc",
-          "player": "Christian McCaffrey",
-          "team": "SF",
-          "stat": "Rush Yds",
-          "hrb": 84.5,
-          "proj": 95.4,
-          "espnId": 3117251
         },
         {
           "id": "p_kittle",
           "player": "George Kittle",
           "team": "SF",
           "stat": "Rec Yds",
-          "hrb": 58.5,
+          "hrb": 55.5,
           "proj": 65.4,
+          "odds": 165,
+          "fromLiveHrb": true,
           "espnId": 3040151
         },
         {
-          "id": "p_sdarnold",
-          "player": "Sam Darnold",
-          "team": "SEA",
-          "stat": "Pass Yds",
-          "hrb": 234.5,
-          "proj": 228.0,
-          "espnId": 3912547
+          "id": "hrb_mikeevans_player_reception_yds",
+          "player": "Mike Evans",
+          "team": "",
+          "stat": "Rec Yds",
+          "hrb": 39.5,
+          "proj": 40.9,
+          "odds": 240,
+          "fromLiveHrb": true
+        },
+        {
+          "id": "hrb_rashidshaheed_player_reception_yds",
+          "player": "Rashid Shaheed",
+          "team": "",
+          "stat": "Rec Yds",
+          "hrb": 0.5,
+          "proj": 0.5,
+          "odds": 200,
+          "fromLiveHrb": true
+        },
+        {
+          "id": "hrb_ajbarner_player_reception_yds",
+          "player": "AJ Barner",
+          "team": "",
+          "stat": "Rec Yds",
+          "hrb": 16.5,
+          "proj": 17.1,
+          "odds": 155,
+          "fromLiveHrb": true
+        },
+        {
+          "id": "hrb_deebosamuel_player_reception_yds",
+          "player": "Deebo Samuel",
+          "team": "",
+          "stat": "Rec Yds",
+          "hrb": 87.5,
+          "proj": 90.6,
+          "odds": 350,
+          "fromLiveHrb": true
+        },
+        {
+          "id": "hrb_cooperkupp_player_reception_yds",
+          "player": "Cooper Kupp",
+          "team": "",
+          "stat": "Rec Yds",
+          "hrb": 38.5,
+          "proj": 39.8,
+          "odds": 165,
+          "fromLiveHrb": true
+        },
+        {
+          "id": "hrb_keenanallen_player_reception_yds",
+          "player": "Keenan Allen",
+          "team": "",
+          "stat": "Rec Yds",
+          "hrb": 13.5,
+          "proj": 14.0,
+          "odds": 350,
+          "fromLiveHrb": true
+        },
+        {
+          "id": "hrb_christianmccaffrey_player_reception_yds",
+          "player": "Christian McCaffrey",
+          "team": "",
+          "stat": "Rec Yds",
+          "hrb": 20.5,
+          "proj": 21.2,
+          "odds": 240,
+          "fromLiveHrb": true
         },
         {
           "id": "p_jsn",
           "player": "Jaxon Smith-Njigba",
           "team": "SEA",
           "stat": "Rec Yds",
-          "hrb": 78.5,
+          "hrb": 153.5,
           "proj": 86.2,
+          "odds": -115,
+          "fromLiveHrb": true,
           "espnId": 4430878
         },
         {
-          "id": "p_zcharb",
-          "player": "Zach Charbonnet",
-          "team": "SEA",
+          "id": "hrb_jadarianprice_player_rush_yds",
+          "player": "Jadarian Price",
+          "team": "",
           "stat": "Rush Yds",
-          "hrb": 58.5,
-          "proj": 52.8,
-          "espnId": 4426385
+          "hrb": 27.5,
+          "proj": 28.5,
+          "odds": 150,
+          "fromLiveHrb": true
+        },
+        {
+          "id": "hrb_kaelonblack_player_rush_yds",
+          "player": "Kaelon Black",
+          "team": "",
+          "stat": "Rush Yds",
+          "hrb": 6.5,
+          "proj": 6.7,
+          "odds": 115,
+          "fromLiveHrb": true
         }
       ],
       "espnEventId": "401873091",
-      "oddsEventId": "d68dced0b26726890b9c79bd19a5ffe5"
+      "oddsEventId": "d68dced0b26726890b9c79bd19a5ffe5",
+      "homeScore": 20,
+      "awayScore": 17
     },
     {
       "id": "nfl_lv_cle",
@@ -1630,9 +1728,9 @@ window.QE_DATA = {
       "homeRec": "6-4",
       "homeColor": "#311D00",
       "hrbSpread": -6.0,
-      "hrbTotal": 38.0,
-      "hrbAwayML": 210,
-      "hrbHomeML": -260,
+      "hrbTotal": 37.0,
+      "hrbAwayML": 225,
+      "hrbHomeML": -275,
       "modelSpread": -5.1,
       "modelTotal": 45.2,
       "modelHomeWP": 0.671,
@@ -1643,51 +1741,192 @@ window.QE_DATA = {
           "player": "Deshaun Watson",
           "team": "CLE",
           "stat": "Pass Yds",
-          "hrb": 258.5,
+          "hrb": 207.5,
           "proj": 276.4,
+          "odds": -115,
+          "fromLiveHrb": true,
           "espnId": 3122840
-        },
-        {
-          "id": "p_qjudkins",
-          "player": "Quinshon Judkins",
-          "team": "CLE",
-          "stat": "Rush Yds",
-          "hrb": 74.5,
-          "proj": 88.2
-        },
-        {
-          "id": "p_hfannin",
-          "player": "Harold Fannin Jr.",
-          "team": "CLE",
-          "stat": "Rec Yds",
-          "hrb": 56.5,
-          "proj": 64.8
-        },
-        {
-          "id": "p_jeudy",
-          "player": "Jerry Jeudy",
-          "team": "CLE",
-          "stat": "Rec Yds",
-          "hrb": 58.5,
-          "proj": 63.2,
-          "espnId": 4241463
         },
         {
           "id": "p_fmendoza",
           "player": "Fernando Mendoza",
           "team": "LV",
           "stat": "Pass Yds",
-          "hrb": 218.5,
-          "proj": 226.0
+          "hrb": 183.5,
+          "proj": 226.0,
+          "odds": -115,
+          "fromLiveHrb": true
         },
         {
-          "id": "p_bowers",
-          "player": "Brock Bowers",
-          "team": "LV",
+          "id": "hrb_quinshonjudkins_player_reception_yds",
+          "player": "Quinshon Judkins",
+          "team": "",
           "stat": "Rec Yds",
-          "hrb": 66.5,
-          "proj": 72.6,
-          "espnId": 4432665
+          "hrb": 7.5,
+          "proj": 7.8,
+          "odds": -115,
+          "fromLiveHrb": true
+        },
+        {
+          "id": "hrb_kcconcepcion_player_reception_yds",
+          "player": "KC Concepcion",
+          "team": "",
+          "stat": "Rec Yds",
+          "hrb": 47.5,
+          "proj": 49.2,
+          "odds": -115,
+          "fromLiveHrb": true
+        },
+        {
+          "id": "hrb_dylansampson_player_reception_yds",
+          "player": "Dylan Sampson",
+          "team": "",
+          "stat": "Rec Yds",
+          "hrb": 20.5,
+          "proj": 21.2,
+          "odds": -115,
+          "fromLiveHrb": true
+        },
+        {
+          "id": "p_jeudy",
+          "player": "Jerry Jeudy",
+          "team": "CLE",
+          "stat": "Rec Yds",
+          "hrb": 29.5,
+          "proj": 63.2,
+          "odds": -115,
+          "fromLiveHrb": true,
+          "espnId": 4241463
+        },
+        {
+          "id": "hrb_ashtonjeanty_player_reception_yds",
+          "player": "Ashton Jeanty",
+          "team": "",
+          "stat": "Rec Yds",
+          "hrb": 31.5,
+          "proj": 32.6,
+          "odds": -115,
+          "fromLiveHrb": true
+        },
+        {
+          "id": "p_hfannin",
+          "player": "Harold Fannin Jr.",
+          "team": "CLE",
+          "stat": "Rec Yds",
+          "hrb": 50.5,
+          "proj": 64.8,
+          "odds": -115,
+          "fromLiveHrb": true
+        },
+        {
+          "id": "hrb_tretucker_player_reception_yds",
+          "player": "Tre Tucker",
+          "team": "",
+          "stat": "Rec Yds",
+          "hrb": 31.5,
+          "proj": 32.6,
+          "odds": -115,
+          "fromLiveHrb": true
+        },
+        {
+          "id": "hrb_jalennailor_player_reception_yds",
+          "player": "Jalen Nailor",
+          "team": "",
+          "stat": "Rec Yds",
+          "hrb": 14.5,
+          "proj": 15.0,
+          "odds": -115,
+          "fromLiveHrb": true
+        },
+        {
+          "id": "hrb_jackbech_player_reception_yds",
+          "player": "Jack Bech",
+          "team": "",
+          "stat": "Rec Yds",
+          "hrb": 25.5,
+          "proj": 26.4,
+          "odds": -115,
+          "fromLiveHrb": true
+        },
+        {
+          "id": "hrb_michaelmayer_player_reception_yds",
+          "player": "Michael Mayer",
+          "team": "",
+          "stat": "Rec Yds",
+          "hrb": 27.5,
+          "proj": 28.5,
+          "odds": -120,
+          "fromLiveHrb": true
+        },
+        {
+          "id": "hrb_deshaunwatson_player_rush_yds",
+          "player": "Deshaun Watson",
+          "team": "",
+          "stat": "Rush Yds",
+          "hrb": 26.5,
+          "proj": 27.4,
+          "odds": -120,
+          "fromLiveHrb": true
+        },
+        {
+          "id": "hrb_ashtonjeanty_player_rush_yds",
+          "player": "Ashton Jeanty",
+          "team": "",
+          "stat": "Rush Yds",
+          "hrb": 44.5,
+          "proj": 46.1,
+          "odds": -115,
+          "fromLiveHrb": true
+        },
+        {
+          "id": "hrb_dylansampson_player_rush_yds",
+          "player": "Dylan Sampson",
+          "team": "",
+          "stat": "Rush Yds",
+          "hrb": 20.5,
+          "proj": 21.2,
+          "odds": -110,
+          "fromLiveHrb": true
+        },
+        {
+          "id": "hrb_kcconcepcion_player_rush_yds",
+          "player": "KC Concepcion",
+          "team": "",
+          "stat": "Rush Yds",
+          "hrb": 2.5,
+          "proj": 2.6,
+          "odds": -125,
+          "fromLiveHrb": true
+        },
+        {
+          "id": "hrb_mikewashingtonjr_player_rush_yds",
+          "player": "Mike Washington Jr.",
+          "team": "",
+          "stat": "Rush Yds",
+          "hrb": 31.5,
+          "proj": 32.6,
+          "odds": -115,
+          "fromLiveHrb": true
+        },
+        {
+          "id": "hrb_fernandomendoza_player_rush_yds",
+          "player": "Fernando Mendoza",
+          "team": "",
+          "stat": "Rush Yds",
+          "hrb": 18.5,
+          "proj": 19.1,
+          "odds": -115,
+          "fromLiveHrb": true
+        },
+        {
+          "id": "p_qjudkins",
+          "player": "Quinshon Judkins",
+          "team": "CLE",
+          "stat": "Rush Yds",
+          "hrb": 63.5,
+          "proj": 88.2,
+          "odds": -115,
+          "fromLiveHrb": true
         }
       ],
       "espnEventId": "401873086",
@@ -1707,74 +1946,228 @@ window.QE_DATA = {
       "homeRec": "3-7",
       "homeColor": "#D50A0A",
       "hrbSpread": -3.0,
-      "hrbTotal": 43.5,
-      "hrbAwayML": 145,
-      "hrbHomeML": -170,
+      "hrbTotal": 44.0,
+      "hrbAwayML": 150,
+      "hrbHomeML": -180,
       "modelSpread": -4.4,
       "modelTotal": 46.8,
       "modelHomeWP": 0.642,
       "injuries": "CAR: T. Moton (IR), J. Horn (IR) \u2022 TB: B. Mayfield (Active), B. Irving (Active)",
       "props": [
         {
+          "id": "p_byoung",
+          "player": "Bryce Young",
+          "team": "CAR",
+          "stat": "Pass Yds",
+          "hrb": 236.5,
+          "proj": 199.2,
+          "odds": -115,
+          "fromLiveHrb": true,
+          "espnId": 4685720
+        },
+        {
           "id": "p_baker",
           "player": "Baker Mayfield",
           "team": "TB",
           "stat": "Pass Yds",
-          "hrb": 248.5,
+          "hrb": 203.5,
           "proj": 264.5,
+          "odds": -115,
+          "fromLiveHrb": true,
           "espnId": 3052587
         },
         {
-          "id": "p_birving",
-          "player": "Bucky Irving",
-          "team": "TB",
-          "stat": "Rush Yds",
-          "hrb": 72.5,
-          "proj": 82.4,
-          "espnId": 4596448
+          "id": "hrb_chubahubbard_player_reception_yds",
+          "player": "Chuba Hubbard",
+          "team": "",
+          "stat": "Rec Yds",
+          "hrb": 18.5,
+          "proj": 19.1,
+          "odds": -115,
+          "fromLiveHrb": true
         },
         {
-          "id": "p_egbuka",
-          "player": "Emeka Egbuka",
-          "team": "TB",
+          "id": "hrb_tommytremble_player_reception_yds",
+          "player": "Tommy Tremble",
+          "team": "",
           "stat": "Rec Yds",
-          "hrb": 68.5,
-          "proj": 76.0
+          "hrb": 21.5,
+          "proj": 22.3,
+          "odds": -115,
+          "fromLiveHrb": true
+        },
+        {
+          "id": "hrb_mitchellevans_player_reception_yds",
+          "player": "Mitchell Evans",
+          "team": "",
+          "stat": "Rec Yds",
+          "hrb": 10.5,
+          "proj": 10.9,
+          "odds": -115,
+          "fromLiveHrb": true
+        },
+        {
+          "id": "hrb_johnmetchieiii_player_reception_yds",
+          "player": "John Metchie III",
+          "team": "",
+          "stat": "Rec Yds",
+          "hrb": 7.5,
+          "proj": 7.8,
+          "odds": -115,
+          "fromLiveHrb": true
+        },
+        {
+          "id": "hrb_buckyirving_player_reception_yds",
+          "player": "Bucky Irving",
+          "team": "",
+          "stat": "Rec Yds",
+          "hrb": 16.5,
+          "proj": 17.1,
+          "odds": -120,
+          "fromLiveHrb": true
         },
         {
           "id": "p_cotto",
           "player": "Cade Otton",
           "team": "TB",
           "stat": "Rec Yds",
-          "hrb": 46.5,
+          "hrb": 25.5,
           "proj": 51.8,
+          "odds": -110,
+          "fromLiveHrb": true,
           "espnId": 4243331
         },
         {
-          "id": "p_byoung",
-          "player": "Bryce Young",
-          "team": "CAR",
-          "stat": "Pass Yds",
-          "hrb": 212.5,
-          "proj": 199.2,
-          "espnId": 4685720
+          "id": "hrb_chrisgodwin_player_reception_yds",
+          "player": "Chris Godwin",
+          "team": "",
+          "stat": "Rec Yds",
+          "hrb": 22.5,
+          "proj": 23.3,
+          "odds": -115,
+          "fromLiveHrb": true
         },
         {
-          "id": "p_chubbard",
-          "player": "Chuba Hubbard",
-          "team": "CAR",
-          "stat": "Rush Yds",
-          "hrb": 64.5,
-          "proj": 69.0,
-          "espnId": 4241416
+          "id": "hrb_tedhurstiii_player_reception_yds",
+          "player": "Ted Hurst III",
+          "team": "",
+          "stat": "Rec Yds",
+          "hrb": 23.5,
+          "proj": 24.3,
+          "odds": -115,
+          "fromLiveHrb": true
+        },
+        {
+          "id": "hrb_kennygainwell_player_reception_yds",
+          "player": "Kenny Gainwell",
+          "team": "",
+          "stat": "Rec Yds",
+          "hrb": 15.5,
+          "proj": 16.0,
+          "odds": -120,
+          "fromLiveHrb": true
+        },
+        {
+          "id": "p_egbuka",
+          "player": "Emeka Egbuka",
+          "team": "TB",
+          "stat": "Rec Yds",
+          "hrb": 38.5,
+          "proj": 76.0,
+          "odds": -115,
+          "fromLiveHrb": true
+        },
+        {
+          "id": "hrb_jalencoker_player_reception_yds",
+          "player": "Jalen Coker",
+          "team": "",
+          "stat": "Rec Yds",
+          "hrb": 44.5,
+          "proj": 46.1,
+          "odds": -115,
+          "fromLiveHrb": true
+        },
+        {
+          "id": "hrb_darrenwaller_player_reception_yds",
+          "player": "Darren Waller",
+          "team": "",
+          "stat": "Rec Yds",
+          "hrb": 28.5,
+          "proj": 29.5,
+          "odds": -110,
+          "fromLiveHrb": true
         },
         {
           "id": "p_tmcmillan",
           "player": "Tetairoa McMillan",
           "team": "CAR",
           "stat": "Rec Yds",
-          "hrb": 65.5,
-          "proj": 71.1
+          "hrb": 56.5,
+          "proj": 71.1,
+          "odds": -115,
+          "fromLiveHrb": true
+        },
+        {
+          "id": "hrb_tezjohnson_player_reception_yds",
+          "player": "Tez Johnson",
+          "team": "",
+          "stat": "Rec Yds",
+          "hrb": 12.5,
+          "proj": 12.9,
+          "odds": -110,
+          "fromLiveHrb": true
+        },
+        {
+          "id": "hrb_bryceyoung_player_rush_yds",
+          "player": "Bryce Young",
+          "team": "",
+          "stat": "Rush Yds",
+          "hrb": 5.5,
+          "proj": 5.7,
+          "odds": -110,
+          "fromLiveHrb": true
+        },
+        {
+          "id": "hrb_kennygainwell_player_rush_yds",
+          "player": "Kenny Gainwell",
+          "team": "",
+          "stat": "Rush Yds",
+          "hrb": 22.5,
+          "proj": 23.3,
+          "odds": -115,
+          "fromLiveHrb": true
+        },
+        {
+          "id": "p_chubbard",
+          "player": "Chuba Hubbard",
+          "team": "CAR",
+          "stat": "Rush Yds",
+          "hrb": 66.5,
+          "proj": 69.0,
+          "odds": -115,
+          "fromLiveHrb": true,
+          "espnId": 4241416
+        },
+        {
+          "id": "p_birving",
+          "player": "Bucky Irving",
+          "team": "TB",
+          "stat": "Rush Yds",
+          "hrb": 82.5,
+          "proj": 82.4,
+          "odds": -115,
+          "fromLiveHrb": true,
+          "espnId": 4596448
+        },
+        {
+          "id": "hrb_bakermayfield_player_rush_yds",
+          "player": "Baker Mayfield",
+          "team": "",
+          "stat": "Rush Yds",
+          "hrb": 15.5,
+          "proj": 16.0,
+          "odds": -115,
+          "fromLiveHrb": true
         }
       ],
       "espnEventId": "401873094",
@@ -3664,6 +4057,164 @@ window.QE_DATA = {
       "result": "W",
       "blends": [
         "1.0"
+      ]
+    },
+    {
+      "id": "auto_nfl_no_cin_total",
+      "league": "NFL",
+      "game": "NO @ CIN",
+      "market": "Total",
+      "pick": "Over 47.5",
+      "odds": -110,
+      "stake": 1.0,
+      "result": "L",
+      "blends": [
+        "1.0"
+      ]
+    },
+    {
+      "id": "auto_nfl_bal_hou_spread",
+      "league": "NFL",
+      "game": "BAL @ HOU",
+      "market": "Spread",
+      "pick": "BAL +6.5",
+      "odds": -110,
+      "stake": 1.0,
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65"
+      ]
+    },
+    {
+      "id": "auto_nfl_bal_hou_moneyline",
+      "league": "NFL",
+      "game": "BAL @ HOU",
+      "market": "Moneyline",
+      "pick": "BAL ML",
+      "odds": 250,
+      "stake": 1.0,
+      "result": "L",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
+    },
+    {
+      "id": "auto_nfl_bal_hou_total",
+      "league": "NFL",
+      "game": "BAL @ HOU",
+      "market": "Total",
+      "pick": "Under 47.5",
+      "odds": -110,
+      "stake": 1.0,
+      "result": "L",
+      "blends": [
+        "1.0",
+        "0.65"
+      ]
+    },
+    {
+      "id": "auto_nfl_atl_min_total",
+      "league": "NFL",
+      "game": "ATL @ MIN",
+      "market": "Total",
+      "pick": "Over 41",
+      "odds": -110,
+      "stake": 1.0,
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
+    },
+    {
+      "id": "auto_nfl_ten_jax_spread",
+      "league": "NFL",
+      "game": "TEN @ JAX",
+      "market": "Spread",
+      "pick": "TEN +14",
+      "odds": -110,
+      "stake": 1.0,
+      "result": "L",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
+    },
+    {
+      "id": "auto_nfl_ten_jax_moneyline",
+      "league": "NFL",
+      "game": "TEN @ JAX",
+      "market": "Moneyline",
+      "pick": "TEN ML",
+      "odds": 650,
+      "stake": 1.0,
+      "result": "L",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
+    },
+    {
+      "id": "auto_nfl_ten_jax_total",
+      "league": "NFL",
+      "game": "TEN @ JAX",
+      "market": "Total",
+      "pick": "Under 47.5",
+      "odds": -110,
+      "stake": 1.0,
+      "result": "L",
+      "blends": [
+        "1.0",
+        "0.65"
+      ]
+    },
+    {
+      "id": "auto_nfl_nyj_mia_spread",
+      "league": "NFL",
+      "game": "NYJ @ MIA",
+      "market": "Spread",
+      "pick": "MIA +6",
+      "odds": -110,
+      "stake": 1.0,
+      "result": "L",
+      "blends": [
+        "1.0"
+      ]
+    },
+    {
+      "id": "auto_nfl_nyj_mia_moneyline",
+      "league": "NFL",
+      "game": "NYJ @ MIA",
+      "market": "Moneyline",
+      "pick": "MIA ML",
+      "odds": 240,
+      "stake": 1.0,
+      "result": "L",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
+    },
+    {
+      "id": "auto_nfl_nyg_ind_total",
+      "league": "NFL",
+      "game": "NYG @ IND",
+      "market": "Total",
+      "pick": "Over 42",
+      "odds": -110,
+      "stake": 1.0,
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
       ]
     }
   ],
