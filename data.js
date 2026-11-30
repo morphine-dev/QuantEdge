@@ -1,7 +1,7 @@
 /* QuantEdge Pro v4.8 — Auto-Updated Slate, HRB Odds, ESPN Headshots & Perf Baseline */
 window.QE_DATA = {
   "version": "4.8",
-  "snapshotTime": "Nov 29, 2026 \u2022 7:54 PM ET",
+  "snapshotTime": "Nov 30, 2026 \u2022 7:59 AM ET",
   "defaultApiKey": "83c9af42fb9a5f0fc23a9347f7a4a925",
   "nflGames": [
     {
@@ -1717,15 +1717,15 @@ window.QE_DATA = {
     {
       "id": "nfl_lv_cle",
       "league": "NFL",
-      "time": "11/29 - 8:20 PM EST",
-      "status": "pre",
+      "time": "Final",
+      "status": "final",
       "away": "LV",
       "awayName": "Las Vegas Raiders",
-      "awayRec": "4-7",
+      "awayRec": "5-7",
       "awayColor": "#A5ACAF",
       "home": "CLE",
       "homeName": "Cleveland Browns",
-      "homeRec": "6-4",
+      "homeRec": "6-5",
       "homeColor": "#311D00",
       "hrbSpread": -6.5,
       "hrbTotal": 37.0,
@@ -1930,7 +1930,9 @@ window.QE_DATA = {
         }
       ],
       "espnEventId": "401873086",
-      "oddsEventId": "eaa993c3d62d6b5aeb6142cdd7862fd5"
+      "oddsEventId": "eaa993c3d62d6b5aeb6142cdd7862fd5",
+      "homeScore": 13,
+      "awayScore": 16
     },
     {
       "id": "nfl_car_tb",
@@ -1945,10 +1947,10 @@ window.QE_DATA = {
       "homeName": "Tampa Bay Buccaneers",
       "homeRec": "3-7",
       "homeColor": "#D50A0A",
-      "hrbSpread": -3.0,
+      "hrbSpread": -3.5,
       "hrbTotal": 44.0,
-      "hrbAwayML": 150,
-      "hrbHomeML": -180,
+      "hrbAwayML": 160,
+      "hrbHomeML": -190,
       "modelSpread": -4.4,
       "modelTotal": 46.8,
       "modelHomeWP": 0.642,
@@ -1970,7 +1972,7 @@ window.QE_DATA = {
           "player": "Baker Mayfield",
           "team": "TB",
           "stat": "Pass Yds",
-          "hrb": 203.5,
+          "hrb": 204.5,
           "proj": 264.5,
           "odds": -115,
           "fromLiveHrb": true,
@@ -2021,9 +2023,9 @@ window.QE_DATA = {
           "player": "Bucky Irving",
           "team": "",
           "stat": "Rec Yds",
-          "hrb": 16.5,
+          "hrb": 17.5,
           "proj": 17.1,
-          "odds": -120,
+          "odds": -110,
           "fromLiveHrb": true
         },
         {
@@ -2044,7 +2046,7 @@ window.QE_DATA = {
           "stat": "Rec Yds",
           "hrb": 22.5,
           "proj": 23.3,
-          "odds": -115,
+          "odds": -120,
           "fromLiveHrb": true
         },
         {
@@ -2054,7 +2056,7 @@ window.QE_DATA = {
           "stat": "Rec Yds",
           "hrb": 23.5,
           "proj": 24.3,
-          "odds": -115,
+          "odds": -120,
           "fromLiveHrb": true
         },
         {
@@ -2072,7 +2074,7 @@ window.QE_DATA = {
           "player": "Emeka Egbuka",
           "team": "TB",
           "stat": "Rec Yds",
-          "hrb": 38.5,
+          "hrb": 39.5,
           "proj": 76.0,
           "odds": -115,
           "fromLiveHrb": true
@@ -2094,7 +2096,7 @@ window.QE_DATA = {
           "stat": "Rec Yds",
           "hrb": 27.5,
           "proj": 29.5,
-          "odds": -115,
+          "odds": -120,
           "fromLiveHrb": true
         },
         {
@@ -2112,9 +2114,9 @@ window.QE_DATA = {
           "player": "Tez Johnson",
           "team": "",
           "stat": "Rec Yds",
-          "hrb": 12.5,
+          "hrb": 11.5,
           "proj": 12.9,
-          "odds": -110,
+          "odds": -115,
           "fromLiveHrb": true
         },
         {
@@ -2155,7 +2157,7 @@ window.QE_DATA = {
           "stat": "Rush Yds",
           "hrb": 82.5,
           "proj": 82.4,
-          "odds": -115,
+          "odds": -120,
           "fromLiveHrb": true,
           "espnId": 4596448
         },
@@ -4255,6 +4257,47 @@ window.QE_DATA = {
       "blends": [
         "1.0",
         "0.65"
+      ]
+    },
+    {
+      "id": "auto_nfl_lv_cle_spread",
+      "league": "NFL",
+      "game": "LV @ CLE",
+      "market": "Spread",
+      "pick": "LV +6.5",
+      "odds": -110,
+      "stake": 1.0,
+      "result": "W",
+      "blends": [
+        "1.0"
+      ]
+    },
+    {
+      "id": "auto_nfl_lv_cle_moneyline",
+      "league": "NFL",
+      "game": "LV @ CLE",
+      "market": "Moneyline",
+      "pick": "LV ML",
+      "odds": 230,
+      "stake": 1.0,
+      "result": "W",
+      "blends": [
+        "1.0"
+      ]
+    },
+    {
+      "id": "auto_nfl_lv_cle_total",
+      "league": "NFL",
+      "game": "LV @ CLE",
+      "market": "Total",
+      "pick": "Over 37",
+      "odds": -110,
+      "stake": 1.0,
+      "result": "L",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
       ]
     }
   ],
