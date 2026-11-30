@@ -1,7 +1,7 @@
 /* QuantEdge Pro v4.8 — Auto-Updated Slate, HRB Odds, ESPN Headshots & Perf Baseline */
 window.QE_DATA = {
   "version": "4.8",
-  "snapshotTime": "Nov 29, 2026 \u2022 7:17 PM ET",
+  "snapshotTime": "Nov 29, 2026 \u2022 7:54 PM ET",
   "defaultApiKey": "83c9af42fb9a5f0fc23a9347f7a4a925",
   "nflGames": [
     {
@@ -1482,15 +1482,15 @@ window.QE_DATA = {
     {
       "id": "nfl_was_ari",
       "league": "NFL",
-      "time": "1:49 - 4th",
-      "status": "live",
+      "time": "Final",
+      "status": "final",
       "away": "WAS",
       "awayName": "Washington Commanders",
-      "awayRec": "4-5-1",
+      "awayRec": "5-5-1",
       "awayColor": "#5A1414",
       "home": "ARI",
       "homeName": "Arizona Cardinals",
-      "homeRec": "3-8",
+      "homeRec": "3-9",
       "homeColor": "#97233F",
       "hrbSpread": 6.5,
       "hrbTotal": 44.5,
@@ -1555,15 +1555,15 @@ window.QE_DATA = {
     {
       "id": "nfl_sea_sf",
       "league": "NFL",
-      "time": "3:04 - 4th",
-      "status": "live",
+      "time": "Final",
+      "status": "final",
       "away": "SEA",
       "awayName": "Seattle Seahawks",
-      "awayRec": "6-4",
+      "awayRec": "6-5",
       "awayColor": "#002244",
       "home": "SF",
       "homeName": "San Francisco 49ers",
-      "homeRec": "9-1",
+      "homeRec": "10-1",
       "homeColor": "#AA0000",
       "hrbSpread": -2.5,
       "hrbTotal": 42.5,
@@ -1727,9 +1727,9 @@ window.QE_DATA = {
       "homeName": "Cleveland Browns",
       "homeRec": "6-4",
       "homeColor": "#311D00",
-      "hrbSpread": -6.0,
+      "hrbSpread": -6.5,
       "hrbTotal": 37.0,
-      "hrbAwayML": 225,
+      "hrbAwayML": 230,
       "hrbHomeML": -275,
       "modelSpread": -5.1,
       "modelTotal": 45.2,
@@ -1752,7 +1752,7 @@ window.QE_DATA = {
           "player": "Fernando Mendoza",
           "team": "LV",
           "stat": "Pass Yds",
-          "hrb": 183.5,
+          "hrb": 184.5,
           "proj": 226.0,
           "odds": -115,
           "fromLiveHrb": true
@@ -1803,9 +1803,9 @@ window.QE_DATA = {
           "player": "Ashton Jeanty",
           "team": "",
           "stat": "Rec Yds",
-          "hrb": 31.5,
+          "hrb": 32.5,
           "proj": 32.6,
-          "odds": -115,
+          "odds": -110,
           "fromLiveHrb": true
         },
         {
@@ -1813,7 +1813,7 @@ window.QE_DATA = {
           "player": "Harold Fannin Jr.",
           "team": "CLE",
           "stat": "Rec Yds",
-          "hrb": 50.5,
+          "hrb": 49.5,
           "proj": 64.8,
           "odds": -115,
           "fromLiveHrb": true
@@ -1823,7 +1823,7 @@ window.QE_DATA = {
           "player": "Tre Tucker",
           "team": "",
           "stat": "Rec Yds",
-          "hrb": 31.5,
+          "hrb": 32.5,
           "proj": 32.6,
           "odds": -115,
           "fromLiveHrb": true
@@ -1843,9 +1843,9 @@ window.QE_DATA = {
           "player": "Jack Bech",
           "team": "",
           "stat": "Rec Yds",
-          "hrb": 25.5,
+          "hrb": 26.5,
           "proj": 26.4,
-          "odds": -115,
+          "odds": -110,
           "fromLiveHrb": true
         },
         {
@@ -1853,9 +1853,9 @@ window.QE_DATA = {
           "player": "Michael Mayer",
           "team": "",
           "stat": "Rec Yds",
-          "hrb": 27.5,
+          "hrb": 28.5,
           "proj": 28.5,
-          "odds": -120,
+          "odds": -115,
           "fromLiveHrb": true
         },
         {
@@ -1863,9 +1863,9 @@ window.QE_DATA = {
           "player": "Deshaun Watson",
           "team": "",
           "stat": "Rush Yds",
-          "hrb": 26.5,
+          "hrb": 27.5,
           "proj": 27.4,
-          "odds": -120,
+          "odds": -110,
           "fromLiveHrb": true
         },
         {
@@ -1873,7 +1873,7 @@ window.QE_DATA = {
           "player": "Ashton Jeanty",
           "team": "",
           "stat": "Rush Yds",
-          "hrb": 44.5,
+          "hrb": 43.5,
           "proj": 46.1,
           "odds": -115,
           "fromLiveHrb": true
@@ -1915,7 +1915,7 @@ window.QE_DATA = {
           "stat": "Rush Yds",
           "hrb": 18.5,
           "proj": 19.1,
-          "odds": -115,
+          "odds": -120,
           "fromLiveHrb": true
         },
         {
@@ -1959,7 +1959,7 @@ window.QE_DATA = {
           "player": "Bryce Young",
           "team": "CAR",
           "stat": "Pass Yds",
-          "hrb": 236.5,
+          "hrb": 235.5,
           "proj": 199.2,
           "odds": -115,
           "fromLiveHrb": true,
@@ -2031,9 +2031,9 @@ window.QE_DATA = {
           "player": "Cade Otton",
           "team": "TB",
           "stat": "Rec Yds",
-          "hrb": 25.5,
+          "hrb": 24.5,
           "proj": 51.8,
-          "odds": -110,
+          "odds": -120,
           "fromLiveHrb": true,
           "espnId": 4243331
         },
@@ -2092,9 +2092,9 @@ window.QE_DATA = {
           "player": "Darren Waller",
           "team": "",
           "stat": "Rec Yds",
-          "hrb": 28.5,
+          "hrb": 27.5,
           "proj": 29.5,
-          "odds": -110,
+          "odds": -115,
           "fromLiveHrb": true
         },
         {
@@ -2102,7 +2102,7 @@ window.QE_DATA = {
           "player": "Tetairoa McMillan",
           "team": "CAR",
           "stat": "Rec Yds",
-          "hrb": 56.5,
+          "hrb": 55.5,
           "proj": 71.1,
           "odds": -115,
           "fromLiveHrb": true
@@ -4215,6 +4215,46 @@ window.QE_DATA = {
         "1.0",
         "0.65",
         "0.35"
+      ]
+    },
+    {
+      "id": "auto_nfl_was_ari_spread",
+      "league": "NFL",
+      "game": "WAS @ ARI",
+      "market": "Spread",
+      "pick": "WAS -6.5",
+      "odds": -110,
+      "stake": 1.0,
+      "result": "W",
+      "blends": [
+        "1.0"
+      ]
+    },
+    {
+      "id": "auto_nfl_was_ari_total",
+      "league": "NFL",
+      "game": "WAS @ ARI",
+      "market": "Total",
+      "pick": "Over 44.5",
+      "odds": -110,
+      "stake": 1.0,
+      "result": "L",
+      "blends": [
+        "1.0"
+      ]
+    },
+    {
+      "id": "auto_nfl_sea_sf_spread",
+      "league": "NFL",
+      "game": "SEA @ SF",
+      "market": "Spread",
+      "pick": "SF -2.5",
+      "odds": -110,
+      "stake": 1.0,
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65"
       ]
     }
   ],
