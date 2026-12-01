@@ -1,7 +1,7 @@
 /* QuantEdge Pro v4.8 — Auto-Updated Slate, HRB Odds, ESPN Headshots & Perf Baseline */
 window.QE_DATA = {
   "version": "4.8",
-  "snapshotTime": "Nov 30, 2026 \u2022 7:59 AM ET",
+  "snapshotTime": "Dec 1, 2026 \u2022 8:54 AM ET",
   "defaultApiKey": "83c9af42fb9a5f0fc23a9347f7a4a925",
   "nflGames": [
     {
@@ -1937,15 +1937,15 @@ window.QE_DATA = {
     {
       "id": "nfl_car_tb",
       "league": "NFL",
-      "time": "11/30 - 8:15 PM EST",
-      "status": "pre",
+      "time": "Final",
+      "status": "final",
       "away": "CAR",
       "awayName": "Carolina Panthers",
-      "awayRec": "5-5",
+      "awayRec": "6-5",
       "awayColor": "#0085CA",
       "home": "TB",
       "homeName": "Tampa Bay Buccaneers",
-      "homeRec": "3-7",
+      "homeRec": "3-8",
       "homeColor": "#D50A0A",
       "hrbSpread": -3.5,
       "hrbTotal": 44.0,
@@ -2173,7 +2173,9 @@ window.QE_DATA = {
         }
       ],
       "espnEventId": "401873094",
-      "oddsEventId": "2cdaecba7c0bff9b58a48a82e6ee17a7"
+      "oddsEventId": "2cdaecba7c0bff9b58a48a82e6ee17a7",
+      "homeScore": 20,
+      "awayScore": 38
     },
     {
       "id": "nfl_den_pit",
@@ -4298,6 +4300,20 @@ window.QE_DATA = {
         "1.0",
         "0.65",
         "0.35"
+      ]
+    },
+    {
+      "id": "auto_nfl_car_tb_total",
+      "league": "NFL",
+      "game": "CAR @ TB",
+      "market": "Total",
+      "pick": "Over 44",
+      "odds": -110,
+      "stake": 1.0,
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65"
       ]
     }
   ],
