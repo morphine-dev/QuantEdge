@@ -1,7 +1,7 @@
 /* QuantEdge Pro v4.8 — Auto-Updated Slate, HRB Odds, ESPN Headshots & Perf Baseline */
 window.QE_DATA = {
   "version": "4.8",
-  "snapshotTime": "Dec 4, 2026 \u2022 8:06 AM ET",
+  "snapshotTime": "Dec 5, 2026 \u2022 7:50 AM ET",
   "defaultApiKey": "83c9af42fb9a5f0fc23a9347f7a4a925",
   "nflGames": [
     {
@@ -2645,10 +2645,10 @@ window.QE_DATA = {
       "homeEspnId": 1,
       "awayScore": 0,
       "homeScore": 0,
-      "hrbSpread": 5.5,
-      "hrbTotal": 55.0,
-      "hrbAwayML": -250,
-      "hrbHomeML": 210,
+      "hrbSpread": 7.0,
+      "hrbTotal": 54.0,
+      "hrbAwayML": -325,
+      "hrbHomeML": 250,
       "modelSpread": -3.0,
       "modelTotal": 47.5,
       "modelHomeWP": 0.56,
@@ -2665,21 +2665,11 @@ window.QE_DATA = {
           "fromLiveHrb": true
         },
         {
-          "id": "hrb_michaelpenixjr_player_pass_yds",
-          "player": "Michael Penix Jr.",
-          "team": "",
-          "stat": "Pass Yds",
-          "hrb": 232.5,
-          "proj": 240.6,
-          "odds": -115,
-          "fromLiveHrb": true
-        },
-        {
           "id": "hrb_drakelondon_player_reception_yds",
           "player": "Drake London",
           "team": "",
           "stat": "Rec Yds",
-          "hrb": 87.5,
+          "hrb": 76.5,
           "proj": 89.5,
           "odds": -115,
           "fromLiveHrb": true
@@ -2719,9 +2709,9 @@ window.QE_DATA = {
           "player": "Bijan Robinson",
           "team": "",
           "stat": "Rec Yds",
-          "hrb": 30.5,
+          "hrb": 32.5,
           "proj": 32.6,
-          "odds": -120,
+          "odds": -115,
           "fromLiveHrb": true
         },
         {
@@ -2739,9 +2729,9 @@ window.QE_DATA = {
           "player": "Kyle Pitts",
           "team": "",
           "stat": "Rec Yds",
-          "hrb": 38.5,
+          "hrb": 35.5,
           "proj": 38.8,
-          "odds": -115,
+          "odds": -110,
           "fromLiveHrb": true
         },
         {
@@ -2749,7 +2739,7 @@ window.QE_DATA = {
           "player": "Isaac TeSlaa",
           "team": "",
           "stat": "Rec Yds",
-          "hrb": 14.5,
+          "hrb": 13.5,
           "proj": 15.0,
           "odds": -115,
           "fromLiveHrb": true
@@ -2765,21 +2755,11 @@ window.QE_DATA = {
           "fromLiveHrb": true
         },
         {
-          "id": "hrb_michaelpenixjr_player_rush_yds",
-          "player": "Michael Penix Jr.",
-          "team": "",
-          "stat": "Rush Yds",
-          "hrb": 10.5,
-          "proj": 10.9,
-          "odds": -115,
-          "fromLiveHrb": true
-        },
-        {
           "id": "hrb_bijanrobinson_player_rush_yds",
           "player": "Bijan Robinson",
           "team": "",
           "stat": "Rush Yds",
-          "hrb": 91.5,
+          "hrb": 87.5,
           "proj": 93.7,
           "odds": -115,
           "fromLiveHrb": true
@@ -2789,9 +2769,9 @@ window.QE_DATA = {
           "player": "Jared Goff",
           "team": "",
           "stat": "Rush Yds",
-          "hrb": 1.5,
+          "hrb": 0.5,
           "proj": 1.6,
-          "odds": -110,
+          "odds": -120,
           "fromLiveHrb": true
         }
       ],
@@ -2816,9 +2796,9 @@ window.QE_DATA = {
       "awayScore": 0,
       "homeScore": 0,
       "hrbSpread": -3.0,
-      "hrbTotal": 44.0,
-      "hrbAwayML": 140,
-      "hrbHomeML": -165,
+      "hrbTotal": 43.5,
+      "hrbAwayML": 145,
+      "hrbHomeML": -170,
       "modelSpread": -3.0,
       "modelTotal": 47.5,
       "modelHomeWP": 0.56,
@@ -2849,9 +2829,9 @@ window.QE_DATA = {
           "player": "Stephen Carlson",
           "team": "",
           "stat": "Rec Yds",
-          "hrb": 8.5,
+          "hrb": 7.5,
           "proj": 8.8,
-          "odds": -110,
+          "odds": -120,
           "fromLiveHrb": true
         },
         {
@@ -2859,7 +2839,7 @@ window.QE_DATA = {
           "player": "Sam Roush",
           "team": "",
           "stat": "Rec Yds",
-          "hrb": 22.5,
+          "hrb": 20.5,
           "proj": 25.4,
           "odds": -115,
           "fromLiveHrb": true
@@ -2871,7 +2851,7 @@ window.QE_DATA = {
           "stat": "Rec Yds",
           "hrb": 16.5,
           "proj": 17.1,
-          "odds": -115,
+          "odds": -110,
           "fromLiveHrb": true
         },
         {
@@ -2889,7 +2869,7 @@ window.QE_DATA = {
           "player": "Rome Odunze",
           "team": "",
           "stat": "Rec Yds",
-          "hrb": 51.5,
+          "hrb": 50.5,
           "proj": 56.4,
           "odds": -115,
           "fromLiveHrb": true
@@ -2909,7 +2889,7 @@ window.QE_DATA = {
           "player": "Brian Thomas Jr",
           "team": "",
           "stat": "Rec Yds",
-          "hrb": 18.5,
+          "hrb": 19.5,
           "proj": 19.1,
           "odds": -115,
           "fromLiveHrb": true
@@ -2919,7 +2899,7 @@ window.QE_DATA = {
           "player": "Josh Cameron",
           "team": "",
           "stat": "Rec Yds",
-          "hrb": 40.5,
+          "hrb": 41.5,
           "proj": 41.9,
           "odds": -115,
           "fromLiveHrb": true
@@ -2935,13 +2915,43 @@ window.QE_DATA = {
           "fromLiveHrb": true
         },
         {
+          "id": "hrb_kylemonangai_player_reception_yds",
+          "player": "Kyle Monangai",
+          "team": "",
+          "stat": "Rec Yds",
+          "hrb": 3.5,
+          "proj": 3.6,
+          "odds": -115,
+          "fromLiveHrb": true
+        },
+        {
+          "id": "hrb_nateboerkircher_player_reception_yds",
+          "player": "Nate Boerkircher",
+          "team": "",
+          "stat": "Rec Yds",
+          "hrb": 21.5,
+          "proj": 22.3,
+          "odds": -115,
+          "fromLiveHrb": true
+        },
+        {
+          "id": "hrb_ameerabdullah_player_reception_yds",
+          "player": "Ameer Abdullah",
+          "team": "",
+          "stat": "Rec Yds",
+          "hrb": 6.5,
+          "proj": 6.7,
+          "odds": -110,
+          "fromLiveHrb": true
+        },
+        {
           "id": "hrb_dandreswift_player_rush_yds",
           "player": "D'Andre Swift",
           "team": "",
           "stat": "Rush Yds",
           "hrb": 45.5,
           "proj": 46.1,
-          "odds": -120,
+          "odds": -115,
           "fromLiveHrb": true
         },
         {
@@ -2973,6 +2983,26 @@ window.QE_DATA = {
           "proj": 20.2,
           "odds": -115,
           "fromLiveHrb": true
+        },
+        {
+          "id": "hrb_ameerabdullah_player_rush_yds",
+          "player": "Ameer Abdullah",
+          "team": "",
+          "stat": "Rush Yds",
+          "hrb": 28.5,
+          "proj": 29.5,
+          "odds": -115,
+          "fromLiveHrb": true
+        },
+        {
+          "id": "hrb_chrisrodriguezjr_player_rush_yds",
+          "player": "Chris Rodriguez Jr.",
+          "team": "",
+          "stat": "Rush Yds",
+          "hrb": 47.5,
+          "proj": 49.2,
+          "odds": -110,
+          "fromLiveHrb": true
         }
       ],
       "oddsEventId": "0236f9aa68d65ea03bd1ca025b749c20"
@@ -2996,7 +3026,7 @@ window.QE_DATA = {
       "awayScore": 0,
       "homeScore": 0,
       "hrbSpread": 7.5,
-      "hrbTotal": 42.0,
+      "hrbTotal": 41.0,
       "hrbAwayML": -375,
       "hrbHomeML": 275,
       "modelSpread": -3.0,
@@ -3009,7 +3039,7 @@ window.QE_DATA = {
           "player": "Shedeur Sanders",
           "team": "",
           "stat": "Pass Yds",
-          "hrb": 200.5,
+          "hrb": 181.5,
           "proj": 223.0,
           "odds": -115,
           "fromLiveHrb": true
@@ -3019,7 +3049,7 @@ window.QE_DATA = {
           "player": "Joe Burrow",
           "team": "",
           "stat": "Pass Yds",
-          "hrb": 252.5,
+          "hrb": 235.5,
           "proj": 286.2,
           "odds": -115,
           "fromLiveHrb": true
@@ -3029,7 +3059,7 @@ window.QE_DATA = {
           "player": "Ja'Marr Chase",
           "team": "",
           "stat": "Rec Yds",
-          "hrb": 80.5,
+          "hrb": 74.5,
           "proj": 92.6,
           "odds": -115,
           "fromLiveHrb": true
@@ -3039,7 +3069,7 @@ window.QE_DATA = {
           "player": "Samaje Perine",
           "team": "",
           "stat": "Rec Yds",
-          "hrb": 7.5,
+          "hrb": 6.5,
           "proj": 8.8,
           "odds": -115,
           "fromLiveHrb": true
@@ -3049,7 +3079,7 @@ window.QE_DATA = {
           "player": "Chase Brown",
           "team": "",
           "stat": "Rec Yds",
-          "hrb": 21.5,
+          "hrb": 17.5,
           "proj": 21.2,
           "odds": -115,
           "fromLiveHrb": true
@@ -3071,7 +3101,7 @@ window.QE_DATA = {
           "stat": "Rec Yds",
           "hrb": 20.5,
           "proj": 21.2,
-          "odds": -120,
+          "odds": -115,
           "fromLiveHrb": true
         },
         {
@@ -3079,7 +3109,7 @@ window.QE_DATA = {
           "player": "Tee Higgins",
           "team": "",
           "stat": "Rec Yds",
-          "hrb": 54.5,
+          "hrb": 50.5,
           "proj": 56.4,
           "odds": -115,
           "fromLiveHrb": true
@@ -3089,7 +3119,7 @@ window.QE_DATA = {
           "player": "Mike Gesicki",
           "team": "",
           "stat": "Rec Yds",
-          "hrb": 22.5,
+          "hrb": 19.5,
           "proj": 23.3,
           "odds": -115,
           "fromLiveHrb": true
@@ -3099,7 +3129,7 @@ window.QE_DATA = {
           "player": "KC Concepcion",
           "team": "",
           "stat": "Rec Yds",
-          "hrb": 48.5,
+          "hrb": 39.5,
           "proj": 50.2,
           "odds": -115,
           "fromLiveHrb": true
@@ -3109,7 +3139,7 @@ window.QE_DATA = {
           "player": "Harold Fannin Jr.",
           "team": "",
           "stat": "Rec Yds",
-          "hrb": 43.5,
+          "hrb": 42.5,
           "proj": 45.0,
           "odds": -115,
           "fromLiveHrb": true
@@ -3119,9 +3149,9 @@ window.QE_DATA = {
           "player": "Andrei Iosivas",
           "team": "",
           "stat": "Rec Yds",
-          "hrb": 17.5,
+          "hrb": 12.5,
           "proj": 18.1,
-          "odds": -115,
+          "odds": -110,
           "fromLiveHrb": true
         },
         {
@@ -3131,7 +3161,37 @@ window.QE_DATA = {
           "stat": "Rec Yds",
           "hrb": 11.5,
           "proj": 11.9,
-          "odds": -110,
+          "odds": -115,
+          "fromLiveHrb": true
+        },
+        {
+          "id": "hrb_dohntemeyers_player_reception_yds",
+          "player": "Dohnte Meyers",
+          "team": "",
+          "stat": "Rec Yds",
+          "hrb": 5.5,
+          "proj": 5.7,
+          "odds": -115,
+          "fromLiveHrb": true
+        },
+        {
+          "id": "hrb_jerryjeudy_player_reception_yds",
+          "player": "Jerry Jeudy",
+          "team": "",
+          "stat": "Rec Yds",
+          "hrb": 20.5,
+          "proj": 21.2,
+          "odds": -115,
+          "fromLiveHrb": true
+        },
+        {
+          "id": "hrb_tylanwallace_player_reception_yds",
+          "player": "Tylan Wallace",
+          "team": "",
+          "stat": "Rec Yds",
+          "hrb": 12.5,
+          "proj": 12.9,
+          "odds": -120,
           "fromLiveHrb": true
         },
         {
@@ -3141,7 +3201,7 @@ window.QE_DATA = {
           "stat": "Rush Yds",
           "hrb": 14.5,
           "proj": 12.9,
-          "odds": -115,
+          "odds": -120,
           "fromLiveHrb": true
         },
         {
@@ -3149,9 +3209,9 @@ window.QE_DATA = {
           "player": "Shedeur Sanders",
           "team": "",
           "stat": "Rush Yds",
-          "hrb": 20.5,
+          "hrb": 21.5,
           "proj": 21.2,
-          "odds": -120,
+          "odds": -115,
           "fromLiveHrb": true
         },
         {
@@ -3169,7 +3229,7 @@ window.QE_DATA = {
           "player": "Samaje Perine",
           "team": "",
           "stat": "Rush Yds",
-          "hrb": 36.5,
+          "hrb": 38.5,
           "proj": 30.5,
           "odds": -115,
           "fromLiveHrb": true
@@ -3189,7 +3249,7 @@ window.QE_DATA = {
           "player": "Chase Brown",
           "team": "",
           "stat": "Rush Yds",
-          "hrb": 39.5,
+          "hrb": 38.5,
           "proj": 44.0,
           "odds": -115,
           "fromLiveHrb": true
@@ -3215,10 +3275,10 @@ window.QE_DATA = {
       "homeEspnId": 10,
       "awayScore": 0,
       "homeScore": 0,
-      "hrbSpread": 3.5,
-      "hrbTotal": 43.0,
+      "hrbSpread": 4.0,
+      "hrbTotal": 42.5,
       "hrbAwayML": -210,
-      "hrbHomeML": 170,
+      "hrbHomeML": 175,
       "modelSpread": -3.0,
       "modelTotal": 47.5,
       "modelHomeWP": 0.56,
@@ -3246,7 +3306,7 @@ window.QE_DATA = {
       "homeScore": 0,
       "hrbSpread": 6.0,
       "hrbTotal": 43.5,
-      "hrbAwayML": -300,
+      "hrbAwayML": -275,
       "hrbHomeML": 230,
       "modelSpread": -3.0,
       "modelTotal": 47.5,
@@ -3268,7 +3328,7 @@ window.QE_DATA = {
           "player": "Spencer Rattler",
           "team": "",
           "stat": "Pass Yds",
-          "hrb": 201.5,
+          "hrb": 202.5,
           "proj": 209.6,
           "odds": -115,
           "fromLiveHrb": true
@@ -3278,7 +3338,7 @@ window.QE_DATA = {
           "player": "Devaughn Vele",
           "team": "",
           "stat": "Rec Yds",
-          "hrb": 23.5,
+          "hrb": 24.5,
           "proj": 29.5,
           "odds": -120,
           "fromLiveHrb": true
@@ -3298,7 +3358,7 @@ window.QE_DATA = {
           "player": "Tucker Kraft",
           "team": "",
           "stat": "Rec Yds",
-          "hrb": 35.5,
+          "hrb": 34.5,
           "proj": 37.8,
           "odds": -115,
           "fromLiveHrb": true
@@ -3328,7 +3388,7 @@ window.QE_DATA = {
           "player": "Christian Watson",
           "team": "",
           "stat": "Rec Yds",
-          "hrb": 70.5,
+          "hrb": 72.5,
           "proj": 70.9,
           "odds": -115,
           "fromLiveHrb": true
@@ -3348,7 +3408,7 @@ window.QE_DATA = {
           "player": "Savion Williams",
           "team": "",
           "stat": "Rec Yds",
-          "hrb": 17.5,
+          "hrb": 19.5,
           "proj": 17.1,
           "odds": -115,
           "fromLiveHrb": true
@@ -3364,13 +3424,33 @@ window.QE_DATA = {
           "fromLiveHrb": true
         },
         {
+          "id": "hrb_noahfant_player_reception_yds",
+          "player": "Noah Fant",
+          "team": "",
+          "stat": "Rec Yds",
+          "hrb": 6.5,
+          "proj": 6.7,
+          "odds": -115,
+          "fromLiveHrb": true
+        },
+        {
+          "id": "hrb_juwanjohnson_player_reception_yds",
+          "player": "Juwan Johnson",
+          "team": "",
+          "stat": "Rec Yds",
+          "hrb": 20.5,
+          "proj": 21.2,
+          "odds": -115,
+          "fromLiveHrb": true
+        },
+        {
           "id": "hrb_jordanlove_player_rush_yds",
           "player": "Jordan Love",
           "team": "",
           "stat": "Rush Yds",
           "hrb": 2.5,
           "proj": 2.6,
-          "odds": -115,
+          "odds": -110,
           "fromLiveHrb": true
         },
         {
@@ -3390,7 +3470,7 @@ window.QE_DATA = {
           "stat": "Rush Yds",
           "hrb": 15.5,
           "proj": 17.1,
-          "odds": -115,
+          "odds": -120,
           "fromLiveHrb": true
         },
         {
@@ -3398,7 +3478,7 @@ window.QE_DATA = {
           "player": "Josh Jacobs",
           "team": "",
           "stat": "Rush Yds",
-          "hrb": 58.5,
+          "hrb": 57.5,
           "proj": 60.5,
           "odds": -115,
           "fromLiveHrb": true
@@ -3408,9 +3488,9 @@ window.QE_DATA = {
           "player": "Audric Estime",
           "team": "",
           "stat": "Rush Yds",
-          "hrb": 20.5,
+          "hrb": 19.5,
           "proj": 21.2,
-          "odds": -120,
+          "odds": -115,
           "fromLiveHrb": true
         }
       ],
@@ -3436,8 +3516,8 @@ window.QE_DATA = {
       "homeScore": 0,
       "hrbSpread": 6.5,
       "hrbTotal": 46.5,
-      "hrbAwayML": -325,
-      "hrbHomeML": 250,
+      "hrbAwayML": -300,
+      "hrbHomeML": 240,
       "modelSpread": -3.0,
       "modelTotal": 47.5,
       "modelHomeWP": 0.56,
@@ -3448,7 +3528,7 @@ window.QE_DATA = {
           "player": "J.J. McCarthy",
           "team": "",
           "stat": "Pass Yds",
-          "hrb": 223.5,
+          "hrb": 221.5,
           "proj": 231.3,
           "odds": -115,
           "fromLiveHrb": true
@@ -3464,12 +3544,42 @@ window.QE_DATA = {
           "fromLiveHrb": true
         },
         {
+          "id": "hrb_darnellmooney_player_reception_yds",
+          "player": "Darnell Mooney",
+          "team": "",
+          "stat": "Rec Yds",
+          "hrb": 18.5,
+          "proj": 19.1,
+          "odds": -120,
+          "fromLiveHrb": true
+        },
+        {
           "id": "hrb_isaiahlikely_player_reception_yds",
           "player": "Isaiah Likely",
           "team": "",
           "stat": "Rec Yds",
-          "hrb": 46.5,
+          "hrb": 51.5,
           "proj": 48.1,
+          "odds": -115,
+          "fromLiveHrb": true
+        },
+        {
+          "id": "hrb_malachifields_player_reception_yds",
+          "player": "Malachi Fields",
+          "team": "",
+          "stat": "Rec Yds",
+          "hrb": 45.5,
+          "proj": 47.1,
+          "odds": -115,
+          "fromLiveHrb": true
+        },
+        {
+          "id": "hrb_maliknabers_player_reception_yds",
+          "player": "Malik Nabers",
+          "team": "",
+          "stat": "Rec Yds",
+          "hrb": 59.5,
+          "proj": 61.6,
           "odds": -115,
           "fromLiveHrb": true
         },
@@ -3504,11 +3614,41 @@ window.QE_DATA = {
           "fromLiveHrb": true
         },
         {
+          "id": "hrb_keenanallen_player_reception_yds",
+          "player": "Keenan Allen",
+          "team": "",
+          "stat": "Rec Yds",
+          "hrb": 31.5,
+          "proj": 32.6,
+          "odds": -115,
+          "fromLiveHrb": true
+        },
+        {
+          "id": "hrb_devinsingletary_player_reception_yds",
+          "player": "Devin Singletary",
+          "team": "",
+          "stat": "Rec Yds",
+          "hrb": 13.5,
+          "proj": 14.0,
+          "odds": -115,
+          "fromLiveHrb": true
+        },
+        {
+          "id": "hrb_jordanwatkins_player_reception_yds",
+          "player": "Jordan Watkins",
+          "team": "",
+          "stat": "Rec Yds",
+          "hrb": 18.5,
+          "proj": 19.1,
+          "odds": -120,
+          "fromLiveHrb": true
+        },
+        {
           "id": "hrb_jjmccarthy_player_rush_yds",
           "player": "J.J. McCarthy",
           "team": "",
           "stat": "Rush Yds",
-          "hrb": 13.5,
+          "hrb": 14.5,
           "proj": 14.0,
           "odds": -115,
           "fromLiveHrb": true
@@ -3528,8 +3668,38 @@ window.QE_DATA = {
           "player": "Kaelon Black",
           "team": "",
           "stat": "Rush Yds",
-          "hrb": 31.5,
+          "hrb": 32.5,
           "proj": 32.6,
+          "odds": -115,
+          "fromLiveHrb": true
+        },
+        {
+          "id": "hrb_brockpurdy_player_rush_yds",
+          "player": "Brock Purdy",
+          "team": "",
+          "stat": "Rush Yds",
+          "hrb": 13.5,
+          "proj": 14.0,
+          "odds": -120,
+          "fromLiveHrb": true
+        },
+        {
+          "id": "hrb_devinsingletary_player_rush_yds",
+          "player": "Devin Singletary",
+          "team": "",
+          "stat": "Rush Yds",
+          "hrb": 47.5,
+          "proj": 49.2,
+          "odds": -115,
+          "fromLiveHrb": true
+        },
+        {
+          "id": "hrb_gregdesrosiersjr_player_rush_yds",
+          "player": "Greg Desrosiers Jr.",
+          "team": "",
+          "stat": "Rush Yds",
+          "hrb": 8.5,
+          "proj": 8.8,
           "odds": -115,
           "fromLiveHrb": true
         }
@@ -3554,8 +3724,8 @@ window.QE_DATA = {
       "homeEspnId": 27,
       "awayScore": 0,
       "homeScore": 0,
-      "hrbSpread": -6.5,
-      "hrbTotal": 41.0,
+      "hrbSpread": -6.0,
+      "hrbTotal": 41.5,
       "hrbAwayML": 240,
       "hrbHomeML": -300,
       "modelSpread": -3.0,
@@ -3568,7 +3738,7 @@ window.QE_DATA = {
           "player": "Baker Mayfield",
           "team": "",
           "stat": "Pass Yds",
-          "hrb": 200.5,
+          "hrb": 201.5,
           "proj": 212.7,
           "odds": -115,
           "fromLiveHrb": true
@@ -3578,7 +3748,7 @@ window.QE_DATA = {
           "player": "Justin Herbert",
           "team": "",
           "stat": "Pass Yds",
-          "hrb": 186.5,
+          "hrb": 185.5,
           "proj": 189.9,
           "odds": -115,
           "fromLiveHrb": true
@@ -3600,7 +3770,7 @@ window.QE_DATA = {
           "stat": "Rec Yds",
           "hrb": 18.5,
           "proj": 16.0,
-          "odds": -120,
+          "odds": -115,
           "fromLiveHrb": true
         },
         {
@@ -3620,7 +3790,7 @@ window.QE_DATA = {
           "stat": "Rec Yds",
           "hrb": 21.5,
           "proj": 23.3,
-          "odds": -115,
+          "odds": -120,
           "fromLiveHrb": true
         },
         {
@@ -3628,7 +3798,7 @@ window.QE_DATA = {
           "player": "Ted Hurst III",
           "team": "",
           "stat": "Rec Yds",
-          "hrb": 23.5,
+          "hrb": 22.5,
           "proj": 26.4,
           "odds": -115,
           "fromLiveHrb": true
@@ -3638,7 +3808,7 @@ window.QE_DATA = {
           "player": "Ladd McConkey",
           "team": "",
           "stat": "Rec Yds",
-          "hrb": 37.5,
+          "hrb": 39.5,
           "proj": 37.8,
           "odds": -115,
           "fromLiveHrb": true
@@ -3650,7 +3820,7 @@ window.QE_DATA = {
           "stat": "Rec Yds",
           "hrb": 32.5,
           "proj": 33.6,
-          "odds": -115,
+          "odds": -120,
           "fromLiveHrb": true
         },
         {
@@ -3658,9 +3828,9 @@ window.QE_DATA = {
           "player": "Quentin Johnston",
           "team": "",
           "stat": "Rec Yds",
-          "hrb": 17.5,
+          "hrb": 19.5,
           "proj": 19.1,
-          "odds": -120,
+          "odds": -115,
           "fromLiveHrb": true
         },
         {
@@ -3680,7 +3850,7 @@ window.QE_DATA = {
           "stat": "Rec Yds",
           "hrb": 11.5,
           "proj": 10.9,
-          "odds": -110,
+          "odds": -115,
           "fromLiveHrb": true
         },
         {
@@ -3690,7 +3860,7 @@ window.QE_DATA = {
           "stat": "Rec Yds",
           "hrb": 11.5,
           "proj": 11.9,
-          "odds": -120,
+          "odds": -115,
           "fromLiveHrb": true
         },
         {
@@ -3700,6 +3870,16 @@ window.QE_DATA = {
           "stat": "Rec Yds",
           "hrb": 9.5,
           "proj": 9.8,
+          "odds": -110,
+          "fromLiveHrb": true
+        },
+        {
+          "id": "hrb_keatonmitchell_player_reception_yds",
+          "player": "Keaton Mitchell",
+          "team": "",
+          "stat": "Rec Yds",
+          "hrb": 6.5,
+          "proj": 6.7,
           "odds": -115,
           "fromLiveHrb": true
         },
@@ -3708,9 +3888,9 @@ window.QE_DATA = {
           "player": "Baker Mayfield",
           "team": "",
           "stat": "Rush Yds",
-          "hrb": 11.5,
+          "hrb": 12.5,
           "proj": 11.9,
-          "odds": -120,
+          "odds": -110,
           "fromLiveHrb": true
         },
         {
@@ -3718,9 +3898,9 @@ window.QE_DATA = {
           "player": "Bucky Irving",
           "team": "",
           "stat": "Rush Yds",
-          "hrb": 91.5,
+          "hrb": 92.5,
           "proj": 86.4,
-          "odds": -120,
+          "odds": -115,
           "fromLiveHrb": true
         },
         {
@@ -3738,9 +3918,9 @@ window.QE_DATA = {
           "player": "Justin Herbert",
           "team": "",
           "stat": "Rush Yds",
-          "hrb": 24.5,
+          "hrb": 25.5,
           "proj": 25.4,
-          "odds": -115,
+          "odds": -110,
           "fromLiveHrb": true
         },
         {
@@ -3748,8 +3928,18 @@ window.QE_DATA = {
           "player": "Sean Tucker",
           "team": "",
           "stat": "Rush Yds",
-          "hrb": 18.5,
+          "hrb": 17.5,
           "proj": 19.1,
+          "odds": -115,
+          "fromLiveHrb": true
+        },
+        {
+          "id": "hrb_keatonmitchell_player_rush_yds",
+          "player": "Keaton Mitchell",
+          "team": "",
+          "stat": "Rush Yds",
+          "hrb": 14.5,
+          "proj": 15.0,
           "odds": -115,
           "fromLiveHrb": true
         }
@@ -3777,7 +3967,7 @@ window.QE_DATA = {
       "hrbSpread": -17.0,
       "hrbTotal": 36.0,
       "hrbAwayML": 1000,
-      "hrbHomeML": -1800,
+      "hrbHomeML": -2000,
       "modelSpread": -3.0,
       "modelTotal": 47.5,
       "modelHomeWP": 0.56,
@@ -3803,10 +3993,10 @@ window.QE_DATA = {
       "homeEspnId": 22,
       "awayScore": 0,
       "homeScore": 0,
-      "hrbSpread": 4.5,
+      "hrbSpread": 4.0,
       "hrbTotal": 38.0,
-      "hrbAwayML": -220,
-      "hrbHomeML": 185,
+      "hrbAwayML": -210,
+      "hrbHomeML": 170,
       "modelSpread": -3.0,
       "modelTotal": 47.5,
       "modelHomeWP": 0.56,
@@ -3833,7 +4023,7 @@ window.QE_DATA = {
       "awayScore": 0,
       "homeScore": 0,
       "hrbSpread": -7.0,
-      "hrbTotal": 44.0,
+      "hrbTotal": 44.5,
       "hrbAwayML": 260,
       "hrbHomeML": -325,
       "modelSpread": -3.0,
@@ -3862,8 +4052,8 @@ window.QE_DATA = {
       "awayScore": 0,
       "homeScore": 0,
       "hrbSpread": 9.5,
-      "hrbTotal": 43.5,
-      "hrbAwayML": -500,
+      "hrbTotal": 44.0,
+      "hrbAwayML": -525,
       "hrbHomeML": 375,
       "modelSpread": -3.0,
       "modelTotal": 47.5,
@@ -3891,9 +4081,9 @@ window.QE_DATA = {
       "awayScore": 0,
       "homeScore": 0,
       "hrbSpread": 2.0,
-      "hrbTotal": 37.5,
-      "hrbAwayML": -135,
-      "hrbHomeML": 115,
+      "hrbTotal": 37.0,
+      "hrbAwayML": -130,
+      "hrbHomeML": 110,
       "modelSpread": -3.0,
       "modelTotal": 47.5,
       "modelHomeWP": 0.56,
@@ -3920,7 +4110,7 @@ window.QE_DATA = {
       "awayScore": 0,
       "homeScore": 0,
       "hrbSpread": -6.5,
-      "hrbTotal": 52.0,
+      "hrbTotal": 51.5,
       "hrbAwayML": 250,
       "hrbHomeML": -325,
       "modelSpread": -3.0,
