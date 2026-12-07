@@ -1,7 +1,7 @@
 /* QuantEdge Pro v4.8 — Auto-Updated Slate, HRB Odds, ESPN Headshots & Perf Baseline */
 window.QE_DATA = {
   "version": "4.8",
-  "snapshotTime": "Dec 6, 2026 \u2022 7:16 PM ET",
+  "snapshotTime": "Dec 7, 2026 \u2022 7:58 AM ET",
   "defaultApiKey": "83c9af42fb9a5f0fc23a9347f7a4a925",
   "nflGames": [
     {
@@ -4098,16 +4098,16 @@ window.QE_DATA = {
       "id": "nfl_car_min",
       "espnEventId": "401873106",
       "league": "NFL",
-      "time": "5:46 - 4th",
-      "status": "live",
+      "time": "Final",
+      "status": "final",
       "away": "CAR",
       "awayName": "Carolina Panthers",
-      "awayRec": "6-5",
+      "awayRec": "6-6",
       "awayColor": "#0085ca",
       "awayEspnId": 29,
       "home": "MIN",
       "homeName": "Minnesota Vikings",
-      "homeRec": "8-3",
+      "homeRec": "9-3",
       "homeColor": "#4f2683",
       "homeEspnId": 16,
       "awayScore": 17,
@@ -4208,16 +4208,16 @@ window.QE_DATA = {
       "id": "nfl_buf_ne",
       "espnEventId": "401873105",
       "league": "NFL",
-      "time": "3:52 - 4th",
-      "status": "live",
+      "time": "Final",
+      "status": "final",
       "away": "BUF",
       "awayName": "Buffalo Bills",
-      "awayRec": "10-1",
+      "awayRec": "10-2",
       "awayColor": "#00338d",
       "awayEspnId": 2,
       "home": "NE",
       "homeName": "New England Patriots",
-      "homeRec": "6-5",
+      "homeRec": "7-5",
       "homeColor": "#002a5c",
       "homeEspnId": 17,
       "awayScore": 24,
@@ -4408,20 +4408,20 @@ window.QE_DATA = {
       "id": "nfl_hou_pit",
       "espnEventId": "401873107",
       "league": "NFL",
-      "time": "12/6 - 8:20 PM EST",
-      "status": "pre",
+      "time": "Final",
+      "status": "final",
       "away": "HOU",
       "awayName": "Houston Texans",
-      "awayRec": "5-6",
+      "awayRec": "5-7",
       "awayColor": "#021018",
       "awayEspnId": 34,
       "home": "PIT",
       "homeName": "Pittsburgh Steelers",
-      "homeRec": "7-4",
+      "homeRec": "8-4",
       "homeColor": "#000000",
       "homeEspnId": 23,
-      "awayScore": 0,
-      "homeScore": 0,
+      "awayScore": 10,
+      "homeScore": 13,
       "hrbSpread": 2.5,
       "hrbTotal": 36.0,
       "hrbAwayML": -130,
@@ -4682,10 +4682,10 @@ window.QE_DATA = {
       "homeEspnId": 26,
       "awayScore": 0,
       "homeScore": 0,
-      "hrbSpread": -7.0,
-      "hrbTotal": 51.5,
-      "hrbAwayML": 260,
-      "hrbHomeML": -325,
+      "hrbSpread": -6.0,
+      "hrbTotal": 52.0,
+      "hrbAwayML": 250,
+      "hrbHomeML": -300,
       "modelSpread": -3.0,
       "modelTotal": 47.5,
       "modelHomeWP": 0.56,
@@ -4696,7 +4696,7 @@ window.QE_DATA = {
           "player": "Dak Prescott",
           "team": "",
           "stat": "Pass Yds",
-          "hrb": 255.5,
+          "hrb": 258.5,
           "proj": 264.4,
           "odds": -115,
           "fromLiveHrb": true
@@ -4706,7 +4706,7 @@ window.QE_DATA = {
           "player": "Sam Darnold",
           "team": "",
           "stat": "Pass Yds",
-          "hrb": 245.5,
+          "hrb": 246.5,
           "proj": 254.1,
           "odds": -115,
           "fromLiveHrb": true
@@ -4728,7 +4728,7 @@ window.QE_DATA = {
           "stat": "Rec Yds",
           "hrb": 22.5,
           "proj": 23.3,
-          "odds": -115,
+          "odds": -110,
           "fromLiveHrb": true
         },
         {
@@ -4736,7 +4736,7 @@ window.QE_DATA = {
           "player": "CeeDee Lamb",
           "team": "",
           "stat": "Rec Yds",
-          "hrb": 83.5,
+          "hrb": 84.5,
           "proj": 86.4,
           "odds": -115,
           "fromLiveHrb": true
@@ -4766,7 +4766,7 @@ window.QE_DATA = {
           "player": "Jaxon Smith-Njigba",
           "team": "",
           "stat": "Rec Yds",
-          "hrb": 115.5,
+          "hrb": 114.5,
           "proj": 119.5,
           "odds": -115,
           "fromLiveHrb": true
@@ -4788,7 +4788,7 @@ window.QE_DATA = {
           "stat": "Rec Yds",
           "hrb": 10.5,
           "proj": 10.9,
-          "odds": -115,
+          "odds": -120,
           "fromLiveHrb": true
         },
         {
@@ -4796,7 +4796,7 @@ window.QE_DATA = {
           "player": "George Pickens",
           "team": "",
           "stat": "Rec Yds",
-          "hrb": 63.5,
+          "hrb": 64.5,
           "proj": 65.7,
           "odds": -115,
           "fromLiveHrb": true
@@ -4806,9 +4806,9 @@ window.QE_DATA = {
           "player": "Tory Horton",
           "team": "",
           "stat": "Rec Yds",
-          "hrb": 3.5,
+          "hrb": 4.5,
           "proj": 3.6,
-          "odds": -120,
+          "odds": -115,
           "fromLiveHrb": true
         },
         {
@@ -4826,9 +4826,9 @@ window.QE_DATA = {
           "player": "Zach Charbonnet",
           "team": "",
           "stat": "Rush Yds",
-          "hrb": 79.5,
+          "hrb": 80.5,
           "proj": 82.3,
-          "odds": -120,
+          "odds": -115,
           "fromLiveHrb": true
         },
         {
@@ -4836,7 +4836,7 @@ window.QE_DATA = {
           "player": "Javonte Williams",
           "team": "",
           "stat": "Rush Yds",
-          "hrb": 57.5,
+          "hrb": 58.5,
           "proj": 59.5,
           "odds": -115,
           "fromLiveHrb": true
@@ -4856,9 +4856,9 @@ window.QE_DATA = {
           "player": "Sam Darnold",
           "team": "",
           "stat": "Rush Yds",
-          "hrb": 5.5,
+          "hrb": 6.5,
           "proj": 5.7,
-          "odds": -125,
+          "odds": -110,
           "fromLiveHrb": true
         },
         {
@@ -7171,6 +7171,141 @@ window.QE_DATA = {
       "odds": -110,
       "stake": 1.0,
       "result": "W",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
+    },
+    {
+      "id": "auto_nfl_car_min_spread",
+      "league": "NFL",
+      "game": "CAR @ MIN",
+      "market": "Spread",
+      "pick": "CAR +15.5",
+      "odds": -110,
+      "stake": 1.0,
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
+    },
+    {
+      "id": "auto_nfl_car_min_moneyline",
+      "league": "NFL",
+      "game": "CAR @ MIN",
+      "market": "Moneyline",
+      "pick": "CAR ML",
+      "odds": 260,
+      "stake": 1.0,
+      "result": "L",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
+    },
+    {
+      "id": "auto_nfl_car_min_total",
+      "league": "NFL",
+      "game": "CAR @ MIN",
+      "market": "Total",
+      "pick": "Under 53.5",
+      "odds": -110,
+      "stake": 1.0,
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
+    },
+    {
+      "id": "auto_nfl_buf_ne_spread",
+      "league": "NFL",
+      "game": "BUF @ NE",
+      "market": "Spread",
+      "pick": "NE +1.5",
+      "odds": -110,
+      "stake": 1.0,
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
+    },
+    {
+      "id": "auto_nfl_buf_ne_moneyline",
+      "league": "NFL",
+      "game": "BUF @ NE",
+      "market": "Moneyline",
+      "pick": "NE ML",
+      "odds": 210,
+      "stake": 1.0,
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
+    },
+    {
+      "id": "auto_nfl_buf_ne_total",
+      "league": "NFL",
+      "game": "BUF @ NE",
+      "market": "Total",
+      "pick": "Under 56.5",
+      "odds": -110,
+      "stake": 1.0,
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
+    },
+    {
+      "id": "auto_nfl_hou_pit_spread",
+      "league": "NFL",
+      "game": "HOU @ PIT",
+      "market": "Spread",
+      "pick": "PIT +2.5",
+      "odds": -110,
+      "stake": 1.0,
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
+    },
+    {
+      "id": "auto_nfl_hou_pit_moneyline",
+      "league": "NFL",
+      "game": "HOU @ PIT",
+      "market": "Moneyline",
+      "pick": "PIT ML",
+      "odds": 110,
+      "stake": 1.0,
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
+    },
+    {
+      "id": "auto_nfl_hou_pit_total",
+      "league": "NFL",
+      "game": "HOU @ PIT",
+      "market": "Total",
+      "pick": "Over 36",
+      "odds": -110,
+      "stake": 1.0,
+      "result": "L",
       "blends": [
         "1.0",
         "0.65",
