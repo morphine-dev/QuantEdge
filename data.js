@@ -1,7 +1,7 @@
 /* QuantEdge Pro v4.8 — Auto-Updated Slate, HRB Odds, ESPN Headshots & Perf Baseline */
 window.QE_DATA = {
   "version": "4.8",
-  "snapshotTime": "Dec 7, 2026 \u2022 7:58 AM ET",
+  "snapshotTime": "Dec 8, 2026 \u2022 8:03 AM ET",
   "defaultApiKey": "83c9af42fb9a5f0fc23a9347f7a4a925",
   "nflGames": [
     {
@@ -4668,20 +4668,20 @@ window.QE_DATA = {
       "id": "nfl_dal_sea",
       "espnEventId": "401873108",
       "league": "NFL",
-      "time": "12/7 - 8:15 PM EST",
-      "status": "pre",
+      "time": "Final",
+      "status": "final",
       "away": "DAL",
       "awayName": "Dallas Cowboys",
-      "awayRec": "5-7",
+      "awayRec": "5-8",
       "awayColor": "#002a5c",
       "awayEspnId": 6,
       "home": "SEA",
       "homeName": "Seattle Seahawks",
-      "homeRec": "6-5",
+      "homeRec": "7-5",
       "homeColor": "#002a5c",
       "homeEspnId": 26,
-      "awayScore": 0,
-      "homeScore": 0,
+      "awayScore": 10,
+      "homeScore": 36,
       "hrbSpread": -6.0,
       "hrbTotal": 52.0,
       "hrbAwayML": 250,
@@ -5375,15 +5375,15 @@ window.QE_DATA = {
       "homeRec": "8-3",
       "homeColor": "#CC0033",
       "homeEspnId": 12,
-      "hrbSpread": -8.5,
-      "hrbTotal": 53.5,
-      "hrbAwayML": 260,
-      "hrbHomeML": -350,
+      "hrbSpread": -5.5,
+      "hrbTotal": 51.5,
+      "hrbAwayML": 170,
+      "hrbHomeML": -210,
       "modelSpread": -6.2,
       "modelTotal": 57.0,
       "modelHomeWP": 0.692,
       "injuries": "",
-      "oddsEventId": "f825e4c4d512e1c0a6db6ac7d8bc0326"
+      "oddsEventId": "300f25965fc41a09de342864c6acebca"
     },
     {
       "id": "cfb_bay_hou",
@@ -7306,6 +7306,50 @@ window.QE_DATA = {
       "odds": -110,
       "stake": 1.0,
       "result": "L",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
+    },
+    {
+      "id": "auto_nfl_dal_sea_spread",
+      "league": "NFL",
+      "game": "DAL @ SEA",
+      "market": "Spread",
+      "pick": "DAL +6",
+      "odds": -110,
+      "stake": 1.0,
+      "result": "L",
+      "blends": [
+        "1.0",
+        "0.65"
+      ]
+    },
+    {
+      "id": "auto_nfl_dal_sea_moneyline",
+      "league": "NFL",
+      "game": "DAL @ SEA",
+      "market": "Moneyline",
+      "pick": "DAL ML",
+      "odds": 250,
+      "stake": 1.0,
+      "result": "L",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
+    },
+    {
+      "id": "auto_nfl_dal_sea_total",
+      "league": "NFL",
+      "game": "DAL @ SEA",
+      "market": "Total",
+      "pick": "Under 52",
+      "odds": -110,
+      "stake": 1.0,
+      "result": "W",
       "blends": [
         "1.0",
         "0.65",
