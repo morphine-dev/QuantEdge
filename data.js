@@ -1,7 +1,7 @@
 /* QuantEdge Pro v4.8 — Auto-Updated Slate, HRB Odds, ESPN Headshots & Perf Baseline */
 window.QE_DATA = {
   "version": "4.8",
-  "snapshotTime": "Dec 13, 2026 \u2022 7:26 PM ET",
+  "snapshotTime": "Dec 14, 2026 \u2022 8:40 AM ET",
   "defaultApiKey": "83c9af42fb9a5f0fc23a9347f7a4a925",
   "nflGames": [
     {
@@ -6643,16 +6643,16 @@ window.QE_DATA = {
       "id": "nfl_nyg_sea",
       "espnEventId": "401873121",
       "league": "NFL",
-      "time": "2:00 - 4th",
-      "status": "live",
+      "time": "Final",
+      "status": "final",
       "away": "NYG",
       "awayName": "New York Giants",
-      "awayRec": "7-4-1",
+      "awayRec": "7-5-1",
       "awayColor": "#003c7f",
       "awayEspnId": 19,
       "home": "SEA",
       "homeName": "Seattle Seahawks",
-      "homeRec": "7-5",
+      "homeRec": "8-5",
       "homeColor": "#002a5c",
       "homeEspnId": 26,
       "awayScore": 10,
@@ -6672,20 +6672,20 @@ window.QE_DATA = {
       "id": "nfl_buf_gb",
       "espnEventId": "401873122",
       "league": "NFL",
-      "time": "12/13 - 8:20 PM EST",
-      "status": "pre",
+      "time": "Final",
+      "status": "final",
       "away": "BUF",
       "awayName": "Buffalo Bills",
-      "awayRec": "10-2",
+      "awayRec": "11-2",
       "awayColor": "#00338d",
       "awayEspnId": 2,
       "home": "GB",
       "homeName": "Green Bay Packers",
-      "homeRec": "7-5",
+      "homeRec": "7-6",
       "homeColor": "#204e32",
       "homeEspnId": 9,
-      "awayScore": 0,
-      "homeScore": 0,
+      "awayScore": 40,
+      "homeScore": 37,
       "hrbSpread": 2.5,
       "hrbTotal": 51.0,
       "hrbAwayML": -140,
@@ -9619,6 +9619,95 @@ window.QE_DATA = {
         "1.0",
         "0.65",
         "0.35"
+      ]
+    },
+    {
+      "id": "auto_nfl_nyg_sea_spread",
+      "league": "NFL",
+      "game": "NYG @ SEA",
+      "market": "Spread",
+      "pick": "NYG +9",
+      "odds": -110,
+      "stake": 1.0,
+      "result": "L",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
+    },
+    {
+      "id": "auto_nfl_nyg_sea_moneyline",
+      "league": "NFL",
+      "game": "NYG @ SEA",
+      "market": "Moneyline",
+      "pick": "NYG ML",
+      "odds": 350,
+      "stake": 1.0,
+      "result": "L",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
+    },
+    {
+      "id": "auto_nfl_nyg_sea_total",
+      "league": "NFL",
+      "game": "NYG @ SEA",
+      "market": "Total",
+      "pick": "Over 39.5",
+      "odds": -110,
+      "stake": 1.0,
+      "result": "W",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
+    },
+    {
+      "id": "auto_nfl_buf_gb_spread",
+      "league": "NFL",
+      "game": "BUF @ GB",
+      "market": "Spread",
+      "pick": "GB +2.5",
+      "odds": -110,
+      "stake": 1.0,
+      "result": "L",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
+    },
+    {
+      "id": "auto_nfl_buf_gb_moneyline",
+      "league": "NFL",
+      "game": "BUF @ GB",
+      "market": "Moneyline",
+      "pick": "GB ML",
+      "odds": 120,
+      "stake": 1.0,
+      "result": "L",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
+    },
+    {
+      "id": "auto_nfl_buf_gb_total",
+      "league": "NFL",
+      "game": "BUF @ GB",
+      "market": "Total",
+      "pick": "Under 51",
+      "odds": -110,
+      "stake": 1.0,
+      "result": "L",
+      "blends": [
+        "1.0",
+        "0.65"
       ]
     }
   ],
