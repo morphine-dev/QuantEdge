@@ -1,7 +1,7 @@
 /* QuantEdge Pro v4.8 — Auto-Updated Slate, HRB Odds, ESPN Headshots & Perf Baseline */
 window.QE_DATA = {
   "version": "4.8",
-  "snapshotTime": "Dec 14, 2026 \u2022 8:40 AM ET",
+  "snapshotTime": "Dec 15, 2026 \u2022 8:21 AM ET",
   "defaultApiKey": "83c9af42fb9a5f0fc23a9347f7a4a925",
   "nflGames": [
     {
@@ -6701,20 +6701,20 @@ window.QE_DATA = {
       "id": "nfl_pit_jax",
       "espnEventId": "401873123",
       "league": "NFL",
-      "time": "12/14 - 8:15 PM EST",
-      "status": "pre",
+      "time": "Final",
+      "status": "final",
       "away": "PIT",
       "awayName": "Pittsburgh Steelers",
-      "awayRec": "8-4",
+      "awayRec": "8-5",
       "awayColor": "#000000",
       "awayEspnId": 23,
       "home": "JAX",
       "homeName": "Jacksonville Jaguars",
-      "homeRec": "8-4",
+      "homeRec": "9-4",
       "homeColor": "#007487",
       "homeEspnId": 30,
-      "awayScore": 0,
-      "homeScore": 0,
+      "awayScore": 9,
+      "homeScore": 27,
       "hrbSpread": -6.5,
       "hrbTotal": 38.5,
       "hrbAwayML": 250,
@@ -9708,6 +9708,50 @@ window.QE_DATA = {
       "blends": [
         "1.0",
         "0.65"
+      ]
+    },
+    {
+      "id": "auto_nfl_pit_jax_spread",
+      "league": "NFL",
+      "game": "PIT @ JAX",
+      "market": "Spread",
+      "pick": "PIT +6.5",
+      "odds": -110,
+      "stake": 1.0,
+      "result": "L",
+      "blends": [
+        "1.0",
+        "0.65"
+      ]
+    },
+    {
+      "id": "auto_nfl_pit_jax_moneyline",
+      "league": "NFL",
+      "game": "PIT @ JAX",
+      "market": "Moneyline",
+      "pick": "PIT ML",
+      "odds": 250,
+      "stake": 1.0,
+      "result": "L",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
+      ]
+    },
+    {
+      "id": "auto_nfl_pit_jax_total",
+      "league": "NFL",
+      "game": "PIT @ JAX",
+      "market": "Total",
+      "pick": "Over 38.5",
+      "odds": -110,
+      "stake": 1.0,
+      "result": "L",
+      "blends": [
+        "1.0",
+        "0.65",
+        "0.35"
       ]
     }
   ],
