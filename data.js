@@ -1,7 +1,7 @@
 /* QuantEdge Pro v4.8 — Auto-Updated Slate, HRB Odds, ESPN Headshots & Perf Baseline */
 window.QE_DATA = {
   "version": "4.8",
-  "snapshotTime": "Dec 19, 2026 \u2022 12:01 PM ET",
+  "snapshotTime": "Dec 19, 2026 \u2022 6:52 PM ET",
   "defaultApiKey": "83c9af42fb9a5f0fc23a9347f7a4a925",
   "nflGames": [
     {
@@ -6758,8 +6758,8 @@ window.QE_DATA = {
       "id": "nfl_sea_phi",
       "espnEventId": "401873125",
       "league": "NFL",
-      "time": "12/19 - 5:00 PM EST",
-      "status": "pre",
+      "time": "1:56 - 3rd",
+      "status": "live",
       "away": "SEA",
       "awayName": "Seattle Seahawks",
       "awayRec": "8-5",
@@ -6770,8 +6770,8 @@ window.QE_DATA = {
       "homeRec": "4-9",
       "homeColor": "#06424d",
       "homeEspnId": 21,
-      "awayScore": 0,
-      "homeScore": 0,
+      "awayScore": 9,
+      "homeScore": 17,
       "hrbSpread": -3.0,
       "hrbTotal": 47.5,
       "hrbAwayML": 130,
