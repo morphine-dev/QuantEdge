@@ -1,7 +1,7 @@
 /* QuantEdge Pro v4.8 — Auto-Updated Slate, HRB Odds, ESPN Headshots & Perf Baseline */
 window.QE_DATA = {
   "version": "4.8",
-  "snapshotTime": "Dec 26, 2026 \u2022 12:01 PM ET",
+  "snapshotTime": "Dec 26, 2026 \u2022 6:57 PM ET",
   "defaultApiKey": "83c9af42fb9a5f0fc23a9347f7a4a925",
   "nflGames": [
     {
@@ -7290,8 +7290,8 @@ window.QE_DATA = {
       "id": "nfl_cin_ind",
       "espnEventId": "401873145",
       "league": "NFL",
-      "time": "12/26 - 4:30 PM EST",
-      "status": "pre",
+      "time": "15:00 - 4th",
+      "status": "live",
       "away": "CIN",
       "awayName": "Cincinnati Bengals",
       "awayRec": "9-5",
@@ -7302,8 +7302,8 @@ window.QE_DATA = {
       "homeRec": "4-10",
       "homeColor": "#003b75",
       "homeEspnId": 11,
-      "awayScore": 0,
-      "homeScore": 0,
+      "awayScore": 34,
+      "homeScore": 16,
       "hrbSpread": -3.0,
       "hrbTotal": 47.5,
       "hrbAwayML": 130,
